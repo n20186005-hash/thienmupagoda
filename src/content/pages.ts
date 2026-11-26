@@ -1,6 +1,7 @@
 ﻿import type { Locale } from '../i18n';
 import { anHienDocs, anHienSlug } from './an-hien';
 import { hueMonuments, hueTickets, hueTouristMap, nearbyPlaces } from './nearby-places';
+import { heritageHours, monumentFees, monumentHours, pagodaListing, riverService, standardAdmission } from './visitor-sources';
 import { extraPageDocs } from './pages-extra';
 
 export type PageSection =
@@ -47,80 +48,63 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
     'entrance-fee': {
       path: 'entrance-fee',
       metaTitle: 'Vé tham quan Chùa Thiên Mụ – Có mất vé không? | Huế',
-      metaDescription: 'Chùa Thiên Mụ có thu vé không? Tư liệu du lịch phổ biến mô tả khuôn viên chùa vào cửa miễn phí. Các chi phí thuyền, gửi xe, hướng dẫn là dịch vụ riêng. Hãy xác nhận trước khi đi.',
+      metaDescription: "Danh mục HueTrip yêu cầu liên hệ về giá vé Chùa Thiên Mụ. Hỏi riêng giá thuyền, hướng dẫn và gửi xe.",
       ogTitle: 'Vé tham quan Chùa Thiên Mụ – Có mất vé không?',
-      ogDescription: 'Thông tin du lịch phổ biến thường mô tả khuôn viên chùa miễn phí, nhưng chưa xác minh được thông báo giá vé hiện hành của nhà chùa. Thuyền, gửi xe, hướng dẫn là dịch vụ riêng.',
+      ogDescription: "Danh mục HueTrip yêu cầu liên hệ về giá vé Chùa Thiên Mụ. Hỏi riêng giá thuyền, hướng dẫn và gửi xe.",
       breadcrumb: 'Chùa Thiên Mụ → Vé tham quan',
-      hero: { kicker: 'Cẩm nang tham quan · Huế', title: 'Vé tham quan Chùa Thiên Mụ', sub: 'Tư liệu du lịch phổ biến mô tả khuôn viên chùa vào cửa miễn phí, nhưng chưa xác minh được thông báo giá vé hiện hành của nhà chùa. Hãy tách biệt giá tour, thuyền, gửi xe với phí vào chùa.' },
+      hero: { kicker: 'Cẩm nang tham quan · Huế', title: 'Vé tham quan Chùa Thiên Mụ', sub: "Danh mục HueTrip yêu cầu liên hệ về giá vé Chùa Thiên Mụ. Hỏi riêng giá thuyền, hướng dẫn và gửi xe." },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'Chùa Thiên Mụ vẫn là nơi sinh hoạt Phật giáo. Thông tin du lịch phổ biến thường mô tả khuôn viên chùa vào cửa miễn phí, nhưng trang này chưa xác minh được một thông báo giá vé hiện hành, rõ ràng do nhà chùa phát hành. Hãy xác nhận từng dịch vụ riêng biệt trước khi đi.' },
-        { type: 'info', title: 'Thông tin nhanh về chi phí', rows: [
-          { label: 'Vào khuôn viên chùa', value: 'Thường miễn phí (theo thông tin du lịch phổ biến, chưa phải thông báo của nhà chùa)' },
-          { label: 'Tour, thuyền, gửi xe', value: 'Dịch vụ riêng, không tính là phí vào chùa' },
-          { label: 'Hướng dẫn viên', value: 'Dịch vụ riêng, hỏi nhà cung cấp' },
-          { label: 'Quyên góp', value: 'Tùy tâm, thường có hòm công đức' }
+        { type: "lead", body: "Danh mục du lịch HueTrip ghi “Liên hệ” ở mục giá vé Chùa Thiên Mụ. Mục này chưa xác nhận mức phí vào khuôn viên hoặc chính sách đặt trước của nhà chùa." },
+        { type: "info", title: "Các khoản cần hỏi riêng", rows: [
+          { label: "Vào khuôn viên", value: "Hỏi nhà chùa về điều kiện và phí vào cửa nếu có." },
+          { label: "Thuyền và hướng dẫn", value: "Hỏi nhà cung cấp giá, nội dung dịch vụ và cách đặt." },
+          { label: "Gửi xe", value: "Xem biển tại bãi và hỏi mức thu trước khi gửi." }
         ] },
-        { type: 'prose', title: 'Chùa Thiên Mụ có thu vé không?', html: 'Các nguồn du lịch phổ biến thường liệt kê việc tham quan chùa là miễn phí. Tuy nhiên, trang này <b>chưa xác minh</b> được một thông báo giá vé hiện hành, chính thức do nhà chùa phát hành. Do đó, hãy coi thông tin  miễn phí là tham khảo từ tư liệu du lịch, không phải xác nhận trực tiếp tại chùa.' },
-        { type: 'cards', kicker: 'Các khoản riêng biệt', title: 'Chi phí cần tách biệt', items: [
-          { title: 'Tour và thuyền', body: 'Giá tour hoặc thuyền trên sông Hương là dịch vụ của nhà cung cấp, không phải phí vào chùa. Hỏi giá, lịch trình và điều kiện trước.' },
-          { title: 'Gửi xe', body: 'Chưa xác minh bãi xe, giá hoặc chỗ trống hiện hành. Hỏi đơn vị vận chuyển và đọc biển tại chỗ.' },
-          { title: 'Hướng dẫn viên', body: 'Nếu dùng hướng dẫn, thỏa thuận giá và thời gian riêng; không xem là phí tham quan chùa.' },
-          { title: 'Quyên góp', body: 'Việc công đức là tự nguyện. Không bắt buộc và không thay thế cho bất kỳ phí dịch vụ nào.' }
-        ] },
-        { type: 'callout', tone: 'warn', title: 'Chưa xác minh giá hiện hành', body: 'Không coi giá tour, thuyền hay gửi xe là phí vào chùa. Xác nhận từng dịch vụ và điều kiện tiếp cận riêng biệt với nhà cung cấp hoặc nhà chùa trước khi đi, nhất là vào ngày lễ hoặc khóa lễ.' },
-        { type: 'map', note: 'Xác nhận điểm đến theo tên chùa trên bản đồ, không chỉ dựa vào một địa chỉ duy nhất.' }
+        { type: "callout", tone: "info", title: "Khi đặt dịch vụ", body: "Hỏi nhà cung cấp những gì đã nằm trong giá tour, kể cả lượt về nếu đi thuyền." },
+        { type: "map", note: "Tìm theo tên Chùa Thiên Mụ và xác nhận lối vào với người đưa đón." }
       ],
       faqs: [
-        ['Chùa Thiên Mụ có thu vé không?', 'Thông tin du lịch phổ biến thường mô tả khuôn viên chùa miễn phí, nhưng chưa xác minh được thông báo giá vé hiện hành của nhà chùa. Hãy xác nhận trực tiếp trước khi đi.'],
-        ['Có cần đặt trước không?', 'Tham quan chùa thường không yêu cầu đặt trước. Các dịch vụ thuyền hoặc hướng dẫn riêng mới cần hỏi nhà cung cấp.'],
-        ['Giá thuyền có bao gồm vào chùa không?', 'Không. Thuyền trên sông Hương là dịch vụ riêng của nhà cung cấp; không tính là phí vào chùa.'],
-        ['Gửi xe có mất phí không?', 'Chưa xác minh giá gửi xe hiện hành. Hỏi đơn vị vận chuyển và đọc biển tại chỗ.'],
-        ['Có nhận quyên góp không?', 'Có hòm công đức tùy tâm, nhưng việc này tự nguyện và không thay thế cho bất kỳ phí dịch vụ nào.']
+        ["Chùa có thu vé không?", "Danh mục HueTrip ghi “Liên hệ” về giá vé. Hãy hỏi nhà chùa để xác nhận mức phí nếu có."],
+        ["Có cần đặt trước không?", "Chưa xác minh yêu cầu đặt trước của nhà chùa. Nếu đặt thuyền hoặc hướng dẫn, hỏi riêng nhà cung cấp."],
+        ["Giá gửi xe có bao gồm trong vé không?", "Kiểm tra riêng khoản gửi xe và hỏi giá trước khi gửi."]
       ],
       sources: [
+        `<a class="underline" href="${pagodaListing}">HueTrip — thông tin Chùa Thiên Mụ</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí, tháp và bối cảnh lịch sử</a>',
         '<a class="underline" href="https://vietnam.travel/de/plan-your-trip/recommended-trip/heritage-sites-vietnam/">Vietnam Tourism — sông Hương và năm khởi dựng</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số của khuôn viên</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'opening-hours': {
       path: 'opening-hours',
       metaTitle: 'Giờ mở cửa Chùa Thiên Mụ – Mấy giờ mở và đóng? | Huế',
-      metaDescription: 'Chùa Thiên Mụ mở cửa mấy giờ? Google Maps hiển thị đóng cửa lúc 17:30 khi kiểm tra ngày 2026-11-10. Đây là ảnh chụp bên thứ ba, không phải lịch tuần do nhà chùa xác nhận. Hãy hỏi lại trước khi đi.',
+      metaDescription: "Danh mục HueTrip ghi Chùa Thiên Mụ 07:30–17:30. Xác nhận giờ ngày đi với nhà chùa, nhất là khi có nghi lễ.",
       ogTitle: 'Giờ mở cửa Chùa Thiên Mụ – Mấy giờ mở và đóng?',
-      ogDescription: 'Google Maps hiển thị đóng cửa lúc 17:30 khi kiểm tra ngày 2026-11-10. Đây chỉ là ảnh chụp thông tin bên thứ ba, không phải lịch hằng tuần được nhà chùa xác nhận.',
+      ogDescription: "Danh mục HueTrip ghi Chùa Thiên Mụ 07:30–17:30. Xác nhận giờ ngày đi với nhà chùa, nhất là khi có nghi lễ.",
       breadcrumb: 'Chùa Thiên Mụ → Giờ mở cửa',
-      hero: { kicker: 'Cẩm nang tham quan · Huế', title: 'Giờ mở cửa Chùa Thiên Mụ', sub: 'Google Maps hiển thị đóng cửa lúc 17:30 khi kiểm tra ngày 2026-11-10. Đây chỉ là ảnh chụp thông tin bên thứ ba, không phải lịch hằng tuần được nhà chùa xác nhận.' },
+      hero: { kicker: 'Cẩm nang tham quan · Huế', title: 'Giờ mở cửa Chùa Thiên Mụ', sub: "Danh mục HueTrip ghi Chùa Thiên Mụ 07:30–17:30. Xác nhận giờ ngày đi với nhà chùa, nhất là khi có nghi lễ." },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'Chùa là nơi sinh hoạt Phật giáo, nên giờ mở cửa có thể thay đổi theo nghi lễ, ngày lễ và bảo trì. Trang này không có lịch hằng tuần được nhà chùa xác nhận; hãy hỏi lại trước khi đi.' },
-        { type: 'info', title: 'Ảnh chụp thông tin hiện có', rows: [
-          { label: 'Maps ghi đóng cửa', value: '17:30 (ảnh chụp 2026-11-10)' },
-          { label: 'Nguồn', value: 'Google Maps – bên thứ ba' },
-          { label: 'Xác nhận', value: 'Chưa phải lịch do nhà chùa phát hành' }
+        { type: "lead", body: "Đối chiếu ngày 26/11/2026, danh mục du lịch thành phố HueTrip ghi 07:30–17:30 cho Chùa Thiên Mụ. Đây là khung giờ của danh mục. Nhà chùa chưa xác nhận lịch theo từng ngày trong tuần cho cẩm nang này." },
+        { type: "info", title: "Giờ tham khảo", rows: [
+          { label: "Danh mục HueTrip", value: "07:30–17:30" },
+          { label: "Trước khi đến", value: "Xác nhận giờ vào cổng và các khu vực đang đón khách." }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Không coi ảnh chụp là lịch chính thức', body: 'Ảnh chụp từ Maps chỉ phản ánh một thời điểm. Không dùng nó làm lịch đóng/mở cố định. Hỏi lại trước khi đi, nhất là vào ngày lễ, khóa lễ hoặc bảo trì.' },
-        { type: 'prose', title: 'Cuối tuần và ngày lễ có mở không?', html: 'Chùa thường mở đón khách tham quan, nhưng <b>chưa xác minh</b> được lịch cố định cho cuối tuần hay ngày lễ. Vào ngày lễ Phật giáo hoặc khóa lễ, một phần không gian thờ tự có thể ưu tiên cho sinh hoạt tôn giáo; hãy tôn trọng và xác nhận trước.' },
-        { type: 'cards', kicker: 'Thời điểm nên đến', title: 'Gợi ý khung giờ', items: [
-          { title: 'Sáng sớm', body: 'Thường mát hơn, ít đông và ánh sáng tốt cho chụp ảnh kiến trúc.' },
-          { title: 'Chiều', body: 'Có thể kết hợp hoàng hôn trên sông Hương, nhưng chú ý giờ đóng cửa theo ảnh chụp Maps.' },
-          { title: 'Ngày mưa', body: 'Tránh bậc thang trơn; kiểm tra dự báo trước khi đi.' }
-        ] },
-        { type: 'map', note: 'Xác nhận giờ thực tế qua nhà chùa hoặc nhà cung cấp vận chuyển khi đến gần.' }
+        { type: "callout", tone: "info", title: "Lên lịch tham quan", body: "Nếu dự định đến sát giờ đóng cửa, hỏi giờ nhận khách cuối. Khi có nghi lễ, làm theo biển báo và hướng dẫn tại chùa." },
+        { type: "map", note: "Tra tên Chùa Thiên Mụ để xác nhận điểm đến." }
       ],
       faqs: [
-        ['Mấy giờ Chùa Thiên Mụ mở cửa?', 'Google Maps hiển thị đóng cửa lúc 17:30 khi kiểm tra ngày 2026-11-10. Đây là ảnh chụp bên thứ ba, không phải lịch tuần do nhà chùa xác nhận. Hãy hỏi lại trước khi đi.'],
-        ['Mấy giờ đóng cửa?', 'Ảnh chụp Maps ghi 17:30 (2026-11-10). Chưa xác minh được lịch đóng cửa chính thức; xác nhận lại khi đến gần.'],
-        ['Cuối tuần có mở không?', 'Thường có đón khách, nhưng chưa xác minh lịch cố định. Vào ngày lễ hoặc khóa lễ, ưu tiên không gian thờ tự.'],
-        ['Có thể tham quan trong lễ Phật giáo không?', 'Có thể, nhưng một phần không gian dành cho nghi lễ. Tôn trọng sinh hoạt tôn giáo và xác nhận trước.']
+        ["Chùa mở và đóng cửa lúc nào?", "HueTrip niêm yết 07:30–17:30. Hỏi nhà chùa về ngày định đi và giờ nhận khách cuối."],
+        ["Cuối tuần hoặc ngày lễ có mở không?", "Danh mục chưa xác nhận lịch riêng theo ngày. Hãy hỏi lại khi có ngày lễ hoặc khóa lễ."]
       ],
       sources: [
+        `<a class="underline" href="${pagodaListing}">HueTrip — thông tin Chùa Thiên Mụ</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí, tháp và bối cảnh lịch sử</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số của khuôn viên</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'how-to-get-there': {
       path: 'how-to-get-there',
@@ -294,8 +278,9 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
         { type: 'lead', body: 'Hoàng thành Huế nằm bên trong Kinh thành và thuộc Quần thể di tích Cố đô Huế được UNESCO ghi danh. Đây là di tích riêng, không thuộc khuôn viên chùa; hãy kiểm tra vé, giờ và lộ trình riêng.' },
         { type: 'info', title: 'Thông tin cơ bản', rows: [
           { label: 'Di sản', value: 'UNESCO (Quần thể di tích Cố đô Huế)' },
-          { label: 'Vé', value: 'Riêng — chưa xác minh, xem nguồn chính thức' },
-          { label: 'Giờ', value: 'Riêng — chưa xác minh' },
+          { label: "Vé lẻ theo Nghị quyết 55/2025/NQ-HĐND", value: standardAdmission.imperialCity.vi },
+          { label: "Mùa hè", value: heritageHours.vi.summer },
+          { label: "Mùa đông", value: heritageHours.vi.winter },
           { label: 'Vị trí', value: 'Phía đông chùa, qua trung tâm Huế' }
         ] },
         { type: 'cards', kicker: 'Điểm nhấn', title: 'Xem gì', items: [
@@ -309,23 +294,25 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Trưa', body: 'Đi về phía tây dọc sông Hương.' },
           { title: 'Chiều', body: 'Thăm Chùa Thiên Mụ và bờ sông.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Vé và giờ riêng', body: 'Kinh thành có vé, giờ và quy định riêng, độc lập với chùa. Kiểm tra nguồn chính thức hoặc tại chỗ trước khi đi.' },
+        { type: 'callout', tone: 'info', title: "Lịch tham quan công bố", body: "Khung giờ theo mùa của di tích áp dụng từ 04/01/2026. Hỏi Trung tâm Bảo tồn về thông báo riêng cho điểm và ngày bạn định đến." },
         { type: 'map', note: 'Tìm Ngọ Môn ở phía nam Hoàng thành (Đại Nội). Xác nhận cổng đón khách và vé với Trung tâm Bảo tồn.' }
       ],
       faqs: [
         ['Kinh thành có gần chùa không?', 'Một khoảng ngắn về phía đông qua trung tâm Huế; thường gộp chung một hành trình.'],
-        ['Có cần vé riêng không?', 'Có. Kinh thành có vé riêng, chưa xác minh tại đây; xem nguồn chính thức.'],
+        ["Vé lẻ bao nhiêu?", standardAdmission.imperialCity.vi],
         ['Đi từ chùa sao?', 'Đi về phía đông dọc bờ bắc sông Hương, tìm Ngọ Môn ở phía nam Hoàng thành. Xác nhận cổng đang đón khách trước khi đi.'],
-        ['Mất bao lâu?', 'Kinh thành rộng; thường nửa ngày. Giờ cố định chưa xác minh.']
+        ['Mất bao lâu?', 'Đại Nội rộng, có thể dành nửa ngày tùy tuyến tham quan.']
       ],
       sources: [
+        `<a class="underline" href="${monumentFees}">Cơ sở dữ liệu quốc gia — Nghị quyết 55/2025/NQ-HĐND</a>`,
+        `<a class="underline" href="${monumentHours}">Huế — lịch bán vé và đóng cổng di tích theo mùa</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí, tháp và bối cảnh lịch sử</a>',
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Quần thể di tích Cố đô Huế</a>',
         `<a class="underline" href="${hueMonuments}">Cục Di sản văn hóa — Hoàng thành và Ngọ Môn</a>`,
         `<a class="underline" href="${hueTickets}">Trung tâm Bảo tồn — vé tham quan Đại Nội</a>`,
         `<a class="underline" href="${hueTouristMap}">Du lịch Huế — bản đồ bờ bắc sông Hương</a>`
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'itineraries/perfume-river-boat-trip': {
       path: 'itineraries/perfume-river-boat-trip',
@@ -334,15 +321,15 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
       ogTitle: 'Sông Hương & Chùa Thiên Mụ bằng thuyền – Hành trình Huế',
       ogDescription: 'Tuyến đường sông từ Huế đến bến chùa, tham quan và quay lại. Lên kế hoạch thời gian và hỏi nhà cung cấp.',
       breadcrumb: 'Chùa Thiên Mụ → Hành trình → Thuyền sông Hương',
-      hero: { kicker: 'Hành trình · Huế', title: 'Sông Hương & Chùa Thiên Mụ bằng thuyền', sub: 'Tuyến kết hợp sông và chùa: xuôi sông Hương đến bến chùa, tham quan rồi quay lại. Xác nhận lịch thuyền và điều kiện với nhà cung cấp.' },
+      hero: { kicker: 'Hành trình · Huế', title: 'Sông Hương & Chùa Thiên Mụ bằng thuyền', sub: 'Tuyến kết hợp sông và chùa: đi thuyền trên sông Hương đến bến trước chùa nếu tuyến có điểm dừng này. Xác nhận lịch thuyền và điều kiện với nhà cung cấp.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
         { type: 'lead', body: 'Chùa Thiên Mụ nằm bên sông Hương, nên thuyền là cách đến mang tính biểu tượng. Bến sông chùa có trong tư liệu du lịch số, nhưng dịch vụ thuyền cần xác nhận với nhà cung cấp.' },
         { type: 'steps', kicker: 'Tuyến gợi ý', title: 'Huế đến chùa bằng thuyền', items: [
-          { title: 'Khởi hành', body: 'Lên thuyền tại bến trung tâm Huế. Xác nhận giờ và giá với nhà cung cấp.' },
-          { title: 'Xuôi sông', body: 'Ngắm sông Hương và hai bờ trước khi đến chùa.' },
-          { title: 'Bến chùa', body: 'Thuyền neo trong khuôn viên; đi lên bậc thang.' },
-          { title: 'Thăm & quay lại', body: 'Tham quan chùa rồi quay lại trung tâm bằng thuyền.' }
+          { title: 'Khởi hành', body: 'Công an TP Huế ghi nhận Bến Tòa Khâm là điểm xuất phát chính của các tuyến thuyền rồng. Hỏi nhà cung cấp bến thực tế, giờ và giá.' },
+          { title: 'Trên sông Hương', body: 'Ngắm sông Hương và hai bờ trước khi đến chùa.' },
+          { title: 'Bến chùa', body: 'Bến Thiên Mụ nằm trước chùa, bên sông Hương. Từ bến có các bậc thang lên chùa.' },
+          { title: 'Thăm & quay lại', body: 'Hỏi trước chuyến về có nằm trong hành trình hay cần phương tiện đường bộ.' }
         ] },
         { type: 'info', title: 'Bối cảnh sông Hương', rows: [
           { label: 'Vị trí chùa', value: 'Đồi Hà Khê, bờ sông' },
@@ -361,94 +348,79 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
       faqs: [
         ['Có thuyền từ Huế đến chùa không?', 'Bến chùa có trong tư liệu du lịch số. Hỏi nhà cung cấp về lịch, giá và điều kiện; không mặc định hằng ngày.'],
         ['Mất bao lâu?', 'Tùy tuyến thuyền và thời gian tham quan chùa; lịch cố định chưa xác minh.'],
-        ['Giá thuyền gồm vé chùa?', 'Không. Thuyền là dịch vụ riêng; tham quan chùa thường miễn phí theo nguồn du lịch.'],
+        ['Giá thuyền gồm vé chùa?', 'Chi phí thuyền do nhà cung cấp báo. Danh mục HueTrip yêu cầu liên hệ về giá vé chùa.'],
         ['An toàn cho trẻ em?', 'Hỏi nhà cung cấp về áo phao và an toàn; chú ý bậc thang lên chùa.']
       ],
       sources: [
+        `<a class="underline" href="${riverService}">Công an TP Huế — hoạt động thuyền rồng ở Bến Tòa Khâm</a>`,
+        `<a class="underline" href="${pagodaListing}">HueTrip — thông tin Chùa Thiên Mụ</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí, tháp và bối cảnh lịch sử</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số của khuôn viên</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     }
   },
   en: {
     'entrance-fee': {
       path: 'entrance-fee',
       metaTitle: 'Thien Mu Pagoda Entrance Fee – Is It Free? | Hue',
-      metaDescription: 'Does Thien Mu Pagoda charge admission? General tourism information lists the temple grounds as free to visit. Boat trips, parking and guides are separate services. Verify before you go.',
+      metaDescription: "HueTrip asks visitors to enquire about Thien Mu Pagoda admission. Confirm boat, guide and parking costs separately.",
       ogTitle: 'Thien Mu Pagoda Entrance Fee – Is It Free?',
-      ogDescription: 'General tourism information commonly describes the pagoda grounds as free to enter, but no pagoda-specific current admission notice was verified. Boat, parking and guide are separate services.',
+      ogDescription: "HueTrip asks visitors to enquire about Thien Mu Pagoda admission. Confirm boat, guide and parking costs separately.",
       breadcrumb: 'Thien Mu Pagoda → Entrance Fee',
-      hero: { kicker: 'Visitor guide · Hue', title: 'Thien Mu Pagoda Entrance Fee', sub: 'General tourism information commonly describes the pagoda grounds as free to enter, but no pagoda-specific current admission notice was verified. Keep tour, boat and parking prices separate from temple admission.' },
+      hero: { kicker: 'Visitor guide · Hue', title: 'Thien Mu Pagoda Entrance Fee', sub: "HueTrip asks visitors to enquire about Thien Mu Pagoda admission. Confirm boat, guide and parking costs separately." },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'Thien Mu Pagoda remains a working Buddhist site. General tourism information commonly describes the grounds as free to enter, but this guide has not verified a current, clearly pagoda-issued admission notice. Confirm each service separately before travelling.' },
-        { type: 'info', title: 'Quick cost facts', rows: [
-          { label: 'Pagoda grounds', value: 'Usually free (per general tourism info, not a verified pagoda notice)' },
-          { label: 'Tours, boats, parking', value: 'Separate services, not temple admission' },
-          { label: 'Guide', value: 'Separate service — ask provider' },
-          { label: 'Donations', value: 'Voluntary, often a donation box' }
+        { type: "lead", body: "The HueTrip listing asks visitors to enquire about admission to Thien Mu Pagoda. It gives neither a confirmed price for entering the grounds nor a booking policy from the pagoda." },
+        { type: "info", title: "Costs to check separately", rows: [
+          { label: "Pagoda grounds", value: "Ask the pagoda about entry and any admission charge." },
+          { label: "Boats and guides", value: "Ask the provider about price, what is included and how to book." },
+          { label: "Parking", value: "Follow on-site signs and ask about the charge before leaving your vehicle." }
         ] },
-        { type: 'prose', title: 'Is there an admission charge?', html: 'General tourism sources often list visiting the pagoda as free. However, this page <b>has not verified</b> a current, official admission notice issued by the pagoda. Treat  free as reference information from tourism sources, not direct on-site confirmation.' },
-        { type: 'cards', kicker: 'Separate costs', title: 'Costs to keep apart', items: [
-          { title: 'Tours and boats', body: 'A Perfume River boat or tour price is the provider\'s service, not temple admission. Ask about price, route and conditions first.' },
-          { title: 'Parking', body: 'Current parking locations, tariffs and availability were not verified. Ask your transport provider and follow on-site signs.' },
-          { title: 'Guides', body: 'If you use a guide, agree on price and duration separately; it is not a pagoda entry fee.' },
-          { title: 'Donations', body: 'Donations are voluntary and do not replace any service fee.' }
-        ] },
-        { type: 'callout', tone: 'warn', title: 'Current tariff unverified', body: 'Do not treat a tour, boat or parking price as temple admission. Confirm each service and its access conditions separately with the provider or pagoda, especially around ceremonies or holidays.' },
-        { type: 'map', note: 'Confirm the destination by the pagoda\'s name on the map, not a single assumed address.' }
+        { type: "callout", tone: "info", title: "When booking a service", body: "Ask the provider what the quoted price includes, including the return leg of any boat trip." },
+        { type: "map", note: "Find Thien Mu Pagoda by name and confirm the entrance with your driver." }
       ],
       faqs: [
-        ['Is there an entrance fee?', 'General tourism information often describes the grounds as free, but no current pagoda-issued admission notice was verified. Confirm directly before visiting.'],
-        ['Do I need to book?', 'Visiting the pagoda usually does not require booking. Separate boat or guide services may need arrangement with a provider.'],
-        ['Is the boat price included?', 'No. A Perfume River boat is the provider\'s separate service; it is not temple admission.'],
-        ['Is parking free?', 'Current parking tariff was not verified. Ask your transport provider and read on-site signs.'],
-        ['Are donations accepted?', 'Yes, voluntary donation boxes exist, but this is optional and does not replace any service fee.']
+        ["Does the pagoda charge admission?", "HueTrip asks visitors to enquire. Check with the pagoda about any admission charge."],
+        ["Do I need to book?", "No pagoda booking requirement was verified. Arrange any boat or guide separately with the provider."],
+        ["Does admission include parking?", "Check parking separately and ask about any charge before leaving your vehicle."]
       ],
       sources: [
+        `<a class="underline" href="${pagodaListing}">HueTrip — Thien Mu Pagoda listing (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location, tower and historical setting</a>',
         '<a class="underline" href="https://vietnam.travel/de/plan-your-trip/recommended-trip/heritage-sites-vietnam/">Vietnam Tourism — riverside setting and founding date</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — digital tourism record of the compound</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'opening-hours': {
       path: 'opening-hours',
       metaTitle: 'Thien Mu Pagoda Opening Hours – When to Visit | Hue',
-      metaDescription: 'What time does Thien Mu Pagoda open and close? Google Maps showed closing at 17:30 when checked on 2026-11-10. That is a third-party snapshot, not a weekly schedule confirmed by the pagoda. Confirm before visiting.',
+      metaDescription: "HueTrip lists Thien Mu Pagoda at 07:30–17:30. Confirm your visit date and last entry with the pagoda, especially around ceremonies.",
       ogTitle: 'Thien Mu Pagoda Opening Hours – When to Visit',
-      ogDescription: 'Google Maps showed closing at 17:30 when checked on 2026-11-10. This is a third-party snapshot, not a weekly schedule confirmed by the pagoda.',
+      ogDescription: "HueTrip lists Thien Mu Pagoda at 07:30–17:30. Confirm your visit date and last entry with the pagoda, especially around ceremonies.",
       breadcrumb: 'Thien Mu Pagoda → Opening Hours',
-      hero: { kicker: 'Visitor guide · Hue', title: 'Thien Mu Pagoda Opening Hours', sub: 'Google Maps showed closing at 17:30 when checked on 2026-11-10. This is a third-party snapshot, not a weekly schedule confirmed by the pagoda.' },
+      hero: { kicker: 'Visitor guide · Hue', title: 'Thien Mu Pagoda Opening Hours', sub: "HueTrip lists Thien Mu Pagoda at 07:30–17:30. Confirm your visit date and last entry with the pagoda, especially around ceremonies." },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'The pagoda is a working Buddhist site, so opening times can shift with ceremonies, holidays and maintenance. This page has no weekly schedule confirmed by the pagoda; check again before travelling.' },
-        { type: 'info', title: 'Available snapshot', rows: [
-          { label: 'Maps closing time', value: '17:30 (snapshot 2026-11-10)' },
-          { label: 'Source', value: 'Google Maps — third party' },
-          { label: 'Confirmation', value: 'Not a pagoda-issued schedule' }
+        { type: "lead", body: "Checked on 26 November 2026, the city’s HueTrip directory lists Thien Mu Pagoda at 07:30–17:30. The pagoda has not confirmed a day-by-day schedule for this guide." },
+        { type: "info", title: "Listed hours", rows: [
+          { label: "HueTrip directory", value: "07:30–17:30" },
+          { label: "Before visiting", value: "Check entrance hours and which areas are receiving visitors." }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Do not treat the snapshot as official hours', body: 'The Maps snapshot reflects one moment. Do not use it as a fixed open/close timetable. Check again before travelling, especially around ceremonies, holidays or maintenance.' },
-        { type: 'prose', title: 'Open on weekends and holidays?', html: 'The pagoda generally welcomes visitors, but a <b>fixed weekend or holiday timetable was not verified</b>. On Buddhist holidays or during ceremonies, part of the worship space may be reserved for religious activity; be respectful and confirm ahead.' },
-        { type: 'cards', kicker: 'When to go', title: 'Suggested windows', items: [
-          { title: 'Early morning', body: 'Usually cooler, less crowded and good light for architecture photos.' },
-          { title: 'Afternoon', body: 'Can combine with a Perfume River sunset, but watch the Maps closing snapshot.' },
-          { title: 'Rainy days', body: 'Avoid slippery steps; check the forecast before going.' }
-        ] },
-        { type: 'map', note: 'Confirm actual hours through the pagoda or your transport provider when nearby.' }
+        { type: "callout", tone: "info", title: "Planning your visit", body: "If arriving late in the day, ask about last entry. Follow signs and staff guidance during ceremonies." },
+        { type: "map", note: "Find Thien Mu Pagoda by name and confirm your destination." }
       ],
       faqs: [
-        ['What time does it open?', 'Google Maps showed closing at 17:30 when checked on 2026-11-10. This is a third-party snapshot, not a pagoda-confirmed weekly schedule. Check again before visiting.'],
-        ['What time does it close?', 'The Maps snapshot shows 17:30 (2026-11-10). Official closing hours were not verified; reconfirm when nearby.'],
-        ['Open on weekends?', 'Generally open to visitors, but a fixed timetable was not verified. During holidays or ceremonies, worship space takes priority.'],
-        ['Can I visit during Buddhist ceremonies?', 'Yes, but part of the space is for rituals. Respect religious activity and confirm ahead.']
+        ["What time does the pagoda open and close?", "HueTrip lists 07:30–17:30. Ask the pagoda about your date and last entry."],
+        ["Does it open on weekends or holidays?", "The listing gives no separate day-by-day timetable. Reconfirm around holidays or ceremonies."]
       ],
       sources: [
+        `<a class="underline" href="${pagodaListing}">HueTrip — Thien Mu Pagoda listing (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location, tower and historical setting</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — digital tourism record of the compound</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'how-to-get-there': {
       path: 'how-to-get-there',
@@ -478,7 +450,7 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
         ['How do I get there from the Imperial City?', 'Head west along the north bank of the Perfume River to Hà Khê Hill. Confirm the drop-off near the gate with your driver.'],
         ['From the train station?', 'The station is near the centre; take a taxi or motorbike southwest along the river. Agree on price before boarding.'],
         ['Can I take a boat?', 'The pagoda\'s river landing is in the digital tourism record. Ask a provider about departures, price and conditions; do not assume daily operation.'],
-        ['Should I ride a motorbike myself?', 'Yes, flexible via the bridge and riverside. Mind parking and traffic safety.']
+        ['Should I ride a motorbike myself?', 'Choose a route from your starting point. From the Imperial City, the north-bank riverside roads link the two sites.']
       ],
       sources: [
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location, tower and historical setting</a>',
@@ -622,8 +594,9 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
         { type: 'lead', body: 'The Hue Imperial City is the heart of the former capital, part of the UNESCO World Heritage complex. It is a separate site, not part of the pagoda compound; check its own tickets, hours and route.' },
         { type: 'info', title: 'Basic facts', rows: [
           { label: 'Heritage', value: 'UNESCO (Complex of Hué Monuments)' },
-          { label: 'Tickets', value: 'Separate — unverified, see official source' },
-          { label: 'Hours', value: 'Separate — unverified' },
+          { label: "Standard single-site ticket under Resolution 55/2025/NQ-HĐND", value: standardAdmission.imperialCity.en },
+          { label: "Summer", value: heritageHours.en.summer },
+          { label: "Winter", value: heritageHours.en.winter },
           { label: 'Position', value: 'East of the pagoda, via central Huế' }
         ] },
         { type: 'cards', kicker: 'Highlights', title: 'What to see', items: [
@@ -637,23 +610,25 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Midday', body: 'Travel west along the Perfume River.' },
           { title: 'Afternoon', body: 'Visit Thien Mu Pagoda and the riverside.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Separate tickets and hours', body: 'The Imperial City has its own tickets, hours and rules, independent of the pagoda. Check the official source or on site before going.' },
+        { type: 'callout', tone: 'info', title: "Published visitor hours", body: "The published seasonal schedule applies from 4 January 2026. Check with the conservation centre for any changes at the site on your date." },
         { type: 'map', note: 'Locate Ngọ Môn on the south side of the Imperial City. Confirm visitor entrances and admission with the conservation centre.' }
       ],
       faqs: [
         ['Is the Imperial City near the pagoda?', 'A short distance east via central Huế; often combined in one itinerary.'],
-        ['Does it need a separate ticket?', 'Yes. The Imperial City has its own ticket, unverified here; check the official source.'],
+        ["How much is a single-site ticket?", standardAdmission.imperialCity.en],
         ['How do I get from the pagoda?', 'Follow the north bank of the Perfume River east to Ngọ Môn, the south gate of the Imperial City. Check which gate is accepting visitors before setting out.'],
-        ['How long to visit?', 'The citadel is large; usually half a day. Fixed hours were not verified.']
+        ['How long to visit?', 'The Imperial City is extensive. Allow around half a day, depending on what you want to see.']
       ],
       sources: [
+        `<a class="underline" href="${monumentFees}">National legislation database — Resolution 55/2025/NQ-HĐND (Vietnamese)</a>`,
+        `<a class="underline" href="${monumentHours}">Hue authorities — seasonal ticket counter and gate hours (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location, tower and historical setting</a>',
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Complex of Hué Monuments</a>',
         `<a class="underline" href="${hueMonuments}">Department of Cultural Heritage — Imperial City and Ngọ Môn (Vietnamese)</a>`,
         `<a class="underline" href="${hueTickets}">Hue Monuments Conservation Centre — Imperial City admission</a>`,
         `<a class="underline" href="${hueTouristMap}">Hue Tourism — map of the north bank</a>`
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'itineraries/perfume-river-boat-trip': {
       path: 'itineraries/perfume-river-boat-trip',
@@ -662,15 +637,15 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
       ogTitle: 'Perfume River & Thien Mu Pagoda Boat Trip – Hue Itinerary',
       ogDescription: 'A river route from Huế to the pagoda\'s landing, a visit and the return. Plan timing and what to ask providers.',
       breadcrumb: 'Thien Mu Pagoda → Itineraries → Perfume River Boat',
-      hero: { kicker: 'Itineraries · Hue', title: 'Perfume River & Thien Mu Pagoda Boat Trip', sub: 'A route that combines river and temple: drift down the Perfume River to the pagoda\'s landing, visit, then return. Confirm boat schedule and conditions with a provider.' },
+      hero: { kicker: 'Itineraries · Hue', title: 'Perfume River & Thien Mu Pagoda Boat Trip', sub: 'A route that combines river and temple: ask whether the boat itinerary stops at the pagoda landing. Confirm boat schedule and conditions with a provider.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
         { type: 'lead', body: 'Thien Mu Pagoda stands on the Perfume River, so a boat is a symbolic way to arrive. The pagoda\'s river landing appears in the digital tourism record, but boat service should be confirmed with a provider.' },
         { type: 'steps', kicker: 'Suggested route', title: 'Huế to the pagoda by boat', items: [
-          { title: 'Depart', body: 'Board at a central Huế riverside pier. Confirm time and price with the provider.' },
-          { title: 'Down the river', body: 'Enjoy the Perfume River and both banks before reaching the pagoda.' },
-          { title: 'Pagoda landing', body: 'The boat docks within the compound; walk up the steps.' },
-          { title: 'Visit & return', body: 'Tour the pagoda, then return by boat to the centre.' }
+          { title: 'Depart', body: 'Hue City Police identifies Tòa Khâm as the main dragon-boat departure pier. Confirm your actual pier, departure and price with the provider.' },
+          { title: 'Along the river', body: 'Enjoy the Perfume River and both banks before reaching the pagoda.' },
+          { title: 'Pagoda landing', body: 'Thiên Mụ landing is on the river in front of the pagoda. Steps lead uphill from the landing.' },
+          { title: 'Visit & return', body: 'Check whether the booking includes a return trip or whether you need transport by road.' }
         ] },
         { type: 'info', title: 'Perfume River context', rows: [
           { label: 'Pagoda setting', value: 'Hà Khê Hill, riverbank' },
@@ -689,14 +664,16 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
       faqs: [
         ['Is there a boat from Huế to the pagoda?', 'The pagoda\'s landing is in the digital tourism record. Ask a provider about departures, price and conditions; do not assume daily operation.'],
         ['How long does it take?', 'Depends on the boat route and pagoda visit; a fixed timetable was not verified.'],
-        ['Is the boat price included in admission?', 'No. The boat is a separate service; pagoda visiting is usually free per tourism sources.'],
+        ['Is the boat price included in admission?', 'Confirm the boat cost with your operator. HueTrip asks visitors to enquire about pagoda admission.'],
         ['Is it safe for children?', 'Ask the provider about life jackets and safety; mind the steps up to the pagoda.']
       ],
       sources: [
+        `<a class="underline" href="${riverService}">Hue City Police — dragon-boat services at Tòa Khâm (Vietnamese)</a>`,
+        `<a class="underline" href="${pagodaListing}">HueTrip — Thien Mu Pagoda listing (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location, tower and historical setting</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — digital tourism record of the compound</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     }
   }
 };

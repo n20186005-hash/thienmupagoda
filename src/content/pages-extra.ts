@@ -2,6 +2,8 @@
 import type { PageDoc } from './pages';
 import { dongBaSource, hueMonuments, hueTickets, nearbyPlaces } from './nearby-places';
 
+import { cityParking, heritageHours, heritageRail, lodgingDirectory, marketListing, monumentFees, monumentHours, pagodaListing, parkingResponse, riverService, standardAdmission, vegetarianGuide } from './visitor-sources';
+
 const daNangHueDirections = 'https://www.google.com/maps/dir/?api=1&origin=Da+Nang%2C+Vietnam&destination=Hue%2C+Vietnam';
 
 export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
@@ -9,32 +11,32 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     'parking': {
       path: 'parking',
       metaTitle: 'Bãi đỗ xe Chùa Thiên Mụ – Gửi xe & lối vào | Huế',
-      metaDescription: 'Gửi xe tại Chùa Thiên Mụ: chỗ để xe máy, xe đạp, ô tô, lối đi bộ lên chùa và lưu ý an toàn. Chưa có nguồn chính thức, hãy xác nhận khi đến.',
+      metaDescription: "Hồ sơ quy hoạch của Huế ghi tên bãi đỗ xe Thiên Mụ. Kiểm tra lối vào, loại xe được nhận và giá khi đến.",
       ogTitle: 'Bãi đỗ xe Chùa Thiên Mụ – Gửi xe & lối vào',
-      ogDescription: 'Chỗ để xe, lối đi bộ lên chùa và lưu ý gửi xe tại Chùa Thiên Mụ, Huế.',
+      ogDescription: "Hồ sơ quy hoạch của Huế ghi tên bãi đỗ xe Thiên Mụ. Kiểm tra lối vào, loại xe được nhận và giá khi đến.",
       breadcrumb: 'Chùa Thiên Mụ → Gửi xe',
-      hero: { kicker: 'Tham quan · Huế', title: 'Bãi đỗ xe Chùa Thiên Mụ', sub: 'Chùa nằm trên đồi Hà Khê bên sông Hương. Khu vực gửi xe thường ở chân đồi; hãy xác nhận chỗ và giá với người trông xe khi đến.' },
+      hero: { kicker: 'Tham quan · Huế', title: 'Bãi đỗ xe Chùa Thiên Mụ', sub: "Hồ sơ quy hoạch của Huế ghi tên bãi đỗ xe Thiên Mụ. Kiểm tra lối vào, loại xe được nhận và giá khi đến." },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'Chùa Thiên Mụ không có bãi đỗ xe chính thức được xác minh. Du khách thường gửi xe máy, xe đạp và ô tô ở khu vực chân đồi gần cổng, do người dân địa phương trông xe.' },
-        { type: 'info', title: 'Thông tin cần biết', rows: [
-          { label: 'Xe máy / xe đạp', value: 'Gửi ở chân đồi; giá nhỏ, chưa xác minh' },
-          { label: 'Ô tô', value: 'Đỗ khu vực gần cổng; xác nhận chỗ khi đến' },
-          { label: 'Lối lên chùa', value: 'Bậc thang từ chân đồi lên khuôn viên' }
+        { type: "lead", body: "Hồ sơ quy hoạch sử dụng đất của Huế ghi tên bãi đỗ xe du lịch Thiên Mụ. Phản hồi trên Hue-S cũng ghi nhận việc kiểm tra thu phí tự phát tại khu vực. Hãy theo biển chỉ dẫn tại chỗ." },
+        { type: "info", title: "Trước khi gửi xe", rows: [
+          { label: "Vị trí", value: "Xác nhận lối vào bãi đang hoạt động và loại xe được nhận." },
+          { label: "Giá", value: "Hỏi giá và biên nhận trước khi gửi." },
+          { label: "Đi bộ", value: "Tư liệu du lịch số ghi nhận bậc thang từ phía bến sông lên chùa." }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Chưa xác minh', body: 'Không có nguồn chính thức về bãi đỗ xe và giá. Hãy hỏi người trông xe và nhà cung cấp di chuyển khi đến.' },
-        { type: 'map', note: 'Mở Google Maps theo tên chùa để xem khu vực chân đồi và lối vào.' }
+        { type: "map", note: "Mở bản đồ Chùa Thiên Mụ và kiểm tra biển chỉ bãi xe khi đến." }
       ],
       faqs: [
-        ['Có bãi đỗ xe ô tô không?', 'Chưa có xác nhận chính thức; ô tô thường đỗ khu vực gần cổng. Hỏi người trông xe khi đến.'],
-        ['Giá gửi xe bao nhiêu?', 'Giá gửi xe nhỏ do người dân trông, chưa xác minh. Xác nhận trực tiếp khi gửi.'],
-        ['Đi từ bãi xe lên chùa xa không?', 'Lên chùa bằng bậc thang từ chân đồi; khoảng cách ngắn nhưng có độ dốc.']
+        ["Có bãi đỗ xe ô tô không?", "Hồ sơ thành phố có ghi bãi đỗ xe Thiên Mụ. Xác nhận chỗ trống và loại xe được nhận khi đến."],
+        ["Giá gửi xe bao nhiêu?", "Chưa xác minh mức thu hiện hành. Hỏi giá trước và xin biên nhận."]
       ],
       sources: [
+        `<a class="underline" href="${cityParking}">UBND Huế — hồ sơ quy hoạch ghi tên bãi đỗ xe Thiên Mụ</a>`,
+        `<a class="underline" href="${parkingResponse}">Hue-S — phản hồi của cơ quan quản lý về bãi đỗ xe</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'best-time-to-visit-hue': {
       path: 'best-time-to-visit-hue',
@@ -130,32 +132,30 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     'facilities-restrooms': {
       path: 'facilities-restrooms',
       metaTitle: 'Tiện ích Chùa Thiên Mụ – Nhà vệ sinh & nghỉ chân | Huế',
-      metaDescription: 'Tiện ích tại Chùa Thiên Mụ: nhà vệ sinh, chỗ nghỉ chân, nước uống. Thông tin chưa xác minh, hãy hỏi ban quản lý khi đến.',
+      metaDescription: "Tư liệu số của Huế ghi nhận sân chùa và bậc lên từ bến sông. Hỏi nhà chùa về nhà vệ sinh, chỗ ngồi và nước uống.",
       ogTitle: 'Tiện ích Chùa Thiên Mụ – Nhà vệ sinh & nghỉ chân',
-      ogDescription: 'Nhà vệ sinh, nghỉ chân và lưu ý tiện ích khi thăm chùa ở Huế.',
+      ogDescription: "Tư liệu số của Huế ghi nhận sân chùa và bậc lên từ bến sông. Hỏi nhà chùa về nhà vệ sinh, chỗ ngồi và nước uống.",
       breadcrumb: 'Chùa Thiên Mụ → Tiện ích',
-      hero: { kicker: 'Tham quan · Huế', title: 'Tiện ích tại chùa', sub: 'Chùa Thiên Mụ là khuôn viên rộng trên đồi Hà Khê. Các tiện ích cơ bản thường có nhưng chưa được xác minh chính thức.' },
+      hero: { kicker: 'Tham quan · Huế', title: 'Tiện ích tại chùa', sub: "Tư liệu số của Huế ghi nhận sân chùa và bậc lên từ bến sông. Hỏi nhà chùa về nhà vệ sinh, chỗ ngồi và nước uống." },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'Du khách hỏi nhiều về nhà vệ sinh và chỗ nghỉ chân. Các công trình này thường có trong khuôn viên chùa, nhưng tình trạng cụ thể chưa xác minh.' },
-        { type: 'info', title: 'Tiện ích thường có', rows: [
-          { label: 'Nhà vệ sinh', value: 'Thường có trong khuôn viên; chưa xác minh' },
-          { label: 'Nghỉ chân', value: 'Sân chùa, ghế đá ven sông' },
-          { label: 'Nước uống', value: 'Mang theo; không hứa có bán tại chỗ' }
+        { type: "lead", body: "Tư liệu số của Huế ghi nhận sân chùa và bậc lên từ bến sông. Hỏi nhà chùa về nhà vệ sinh, chỗ ngồi và nước uống." },
+        { type: "info", title: "Trước khi đến", rows: [
+          { label: "Nhà vệ sinh", value: "Hỏi nhà chùa về vị trí và khả năng tiếp cận." },
+          { label: "Nghỉ chân", value: "Tư liệu số cho thấy sân chùa; hỏi nơi có chỗ ngồi." },
+          { label: "Nước uống", value: "Mang nước theo nếu cần." }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Chưa xác minh', body: 'Không có nguồn chính thức về nhà vệ sinh và tiện ích. Hãy hỏi ban quản lý hoặc hướng dẫn viên khi đến.' },
-        { type: 'map', note: 'Xác nhận lối đi và công trình phụ theo tên chùa trên bản đồ.' }
+        { type: "map", note: "Xác nhận lối vào và tiện ích với nhà chùa." }
       ],
       faqs: [
-        ['Có nhà vệ sinh không?', 'Thường có trong khuôn viên chùa, nhưng chưa xác minh tình trạng và vị trí cụ thể.'],
-        ['Có chỗ nghỉ chân không?', 'Có sân chùa và ghế đá ven sông Hương để nghỉ.'],
-        ['Có bán nước không?', 'Chưa xác minh; nên tự mang nước uống theo.']
+        ["Có nhà vệ sinh không?", "Chưa xác minh vị trí, tình trạng mở cửa hoặc có buồng tiếp cận. Hỏi nhà chùa trước chuyến đi."],
+        ["Có bán nước không?", "Chưa xác minh điểm bán nước trong chùa."]
       ],
       sources: [
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'accessibility': {
       path: 'accessibility',
@@ -328,13 +328,14 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       faqs: [
         ['Chiếc xe gắn với ai?', 'Thường được nhắc gắn với Hòa thượng Thích Quảng Đức.'],
         ['Có phải xe nguyên bản không?', 'Chưa xác minh; xem bảng trình bày tại chùa.'],
-        ['Vào xem có mất phí không?', 'Tham quan chùa thường miễn phí; chi tiết xem trang tổng quan.']
+        ['Vào xem có mất phí không?', 'HueTrip yêu cầu liên hệ về giá vé chùa; hỏi nhà chùa về điều kiện tham quan.']
       ],
       sources: [
+        `<a class="underline" href="${pagodaListing}">HueTrip — thông tin Chùa Thiên Mụ</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'the-bell': {
       path: 'the-bell',
@@ -426,9 +427,9 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       path: 'nearby/tomb-of-tu-duc',
       subject: nearbyPlaces.tuDuc,
       metaTitle: 'Khiêm Lăng (Vua Tự Đức) gần Chùa Thiên Mụ | Huế',
-      metaDescription: 'Khiêm Lăng – lăng Tự Đức, di sản Huế gần Chùa Thiên Mụ. Tìm hiểu vị trí, cảnh quan và lưu ý vé/giờ chưa xác minh.',
+      metaDescription: 'Khiêm Lăng – lăng Tự Đức, di sản Huế gần Chùa Thiên Mụ. Tìm hiểu vị trí, cảnh quan và lưu ý vé lẻ và giờ theo mùa.',
       ogTitle: 'Khiêm Lăng (Vua Tự Đức) gần Chùa Thiên Mụ',
-      ogDescription: 'Lăng Tự Đức, di sản UNESCO gần chùa; vé và giờ chưa xác minh.',
+      ogDescription: 'Lăng Tự Đức, di sản UNESCO gần chùa; vé lẻ và giờ theo mùa.',
       breadcrumb: 'Chùa Thiên Mụ → Lân cận → Khiêm Lăng',
       hero: { kicker: 'Lân cận · Huế', title: 'Khiêm Lăng (Vua Tự Đức)', sub: 'Lăng Tự Đức là di tích riêng thuộc quần thể cố đô Huế, thường được kết hợp với Chùa Thiên Mụ trong hành trình Huế.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
@@ -436,7 +437,9 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         { type: 'lead', body: 'Khiêm Lăng là nơi an táng vua Tự Đức, nằm trong quần thể di sản cố đô Huế. Đây là di tích riêng, không thuộc khuôn viên chùa.' },
         { type: 'info', title: 'Thông tin cơ bản', rows: [
           { label: 'Di sản', value: 'UNESCO (Cố đô Huế)' },
-          { label: 'Vé / giờ', value: 'Riêng — chưa xác minh, xem nguồn chính thức' },
+          { label: "Vé lẻ theo Nghị quyết 55/2025/NQ-HĐND", value: standardAdmission.royalTomb.vi },
+          { label: "Mùa hè", value: heritageHours.vi.summer },
+          { label: "Mùa đông", value: heritageHours.vi.winter },
           { label: 'Vị trí', value: 'Gần chùa, phía tây Huế' }
         ] },
         { type: 'cards', kicker: 'Điểm nhấn', title: 'Xem gì', items: [
@@ -444,29 +447,31 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Điện thờ', body: 'Khu thờ vua và hoàng hậu.' },
           { title: 'Vườn thông', body: 'Không gian xanh quanh lăng.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Vé và giờ riêng', body: 'Lăng có vé, giờ riêng độc lập với chùa. Kiểm tra nguồn chính thức trước khi đi.' },
+        { type: 'callout', tone: 'info', title: "Lịch tham quan công bố", body: "Khung giờ theo mùa của di tích áp dụng từ 04/01/2026. Hỏi Trung tâm Bảo tồn về thông báo riêng cho điểm và ngày bạn định đến." },
         { type: 'map', note: 'Tìm Khiêm Lăng trên bản đồ; xác nhận cổng vào và vé riêng.' }
       ],
       faqs: [
         ['Khiêm Lăng gần chùa không?', 'Một quãng ngắn về phía tây Huế; thường gộp chung hành trình.'],
-        ['Có vé riêng không?', 'Có, lăng có vé riêng chưa xác minh; xem nguồn chính thức.'],
+        ["Vé lẻ bao nhiêu?", standardAdmission.royalTomb.vi],
         ['Đi từ chùa sao?', 'Taxi hoặc xe máy về phía tây Huế; xác nhận tuyến với tài xế.']
       ],
       sources: [
+        `<a class="underline" href="${monumentFees}">Cơ sở dữ liệu quốc gia — Nghị quyết 55/2025/NQ-HĐND</a>`,
+        `<a class="underline" href="${monumentHours}">Huế — lịch bán vé và đóng cổng di tích theo mùa</a>`,
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Quần thể di tích Cố đô Huế</a>',
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         `<a class="underline" href="${hueMonuments}">Cục Di sản văn hóa — hồ sơ lăng tẩm</a>`,
         `<a class="underline" href="${hueTickets}">Trung tâm Bảo tồn — vé tham quan các lăng</a>`
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'nearby/tomb-of-khai-dinh': {
       path: 'nearby/tomb-of-khai-dinh',
       subject: nearbyPlaces.khaiDinh,
       metaTitle: 'Ứng Lăng (Vua Khải Định) gần Chùa Thiên Mụ | Huế',
-      metaDescription: 'Ứng Lăng – lăng Khải Định, di sản Huế gần Chùa Thiên Mụ. Kiến trúc pha trộn Đông Tây; vé/giờ chưa xác minh.',
+      metaDescription: 'Ứng Lăng – lăng Khải Định, di sản Huế gần Chùa Thiên Mụ. Kiến trúc pha trộn Đông Tây; vé lẻ và giờ theo mùa.',
       ogTitle: 'Ứng Lăng (Vua Khải Định) gần Chùa Thiên Mụ',
-      ogDescription: 'Lăng Khải Định, di sản UNESCO gần chùa; vé và giờ chưa xác minh.',
+      ogDescription: 'Lăng Khải Định, di sản UNESCO gần chùa; vé lẻ và giờ theo mùa.',
       breadcrumb: 'Chùa Thiên Mụ → Lân cận → Ứng Lăng',
       hero: { kicker: 'Lân cận · Huế', title: 'Ứng Lăng (Vua Khải Định)', sub: 'Lăng Khải Định nổi bật với kiến trúc pha trộn Đông – Tây, nằm trong quần thể di sản cố đô Huế.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
@@ -474,7 +479,9 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         { type: 'lead', body: 'Ứng Lăng là nơi an táng vua Khải Định, một trong những lăng tẩm Huế với phong cách eclectic Đông – Tây.' },
         { type: 'info', title: 'Thông tin cơ bản', rows: [
           { label: 'Di sản', value: 'UNESCO (Cố đô Huế)' },
-          { label: 'Vé / giờ', value: 'Riêng — chưa xác minh' },
+          { label: "Vé lẻ theo Nghị quyết 55/2025/NQ-HĐND", value: standardAdmission.royalTomb.vi },
+          { label: "Mùa hè", value: heritageHours.vi.summer },
+          { label: "Mùa đông", value: heritageHours.vi.winter },
           { label: 'Vị trí', value: 'Phía nam trung tâm Huế' }
         ] },
         { type: 'cards', kicker: 'Điểm nhấn', title: 'Xem gì', items: [
@@ -482,29 +489,31 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Sảnh chính', body: 'Trang trí tranh sành sứ, pha trộn phong cách.' },
           { title: 'Tượng đá', body: 'Hàng tượng quan viên hai bên.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Vé và giờ riêng', body: 'Lăng có vé, giờ riêng độc lập với chùa. Kiểm tra nguồn chính thức trước khi đi.' },
+        { type: 'callout', tone: 'info', title: "Lịch tham quan công bố", body: "Khung giờ theo mùa của di tích áp dụng từ 04/01/2026. Hỏi Trung tâm Bảo tồn về thông báo riêng cho điểm và ngày bạn định đến." },
         { type: 'map', note: 'Tìm Ứng Lăng trên bản đồ; xác nhận cổng vào và vé riêng.' }
       ],
       faqs: [
         ['Ứng Lăng có gần chùa không?', 'Cách chùa một đoạn về phía nam Huế; gộp chung hành trình được.'],
-        ['Có vé riêng không?', 'Có, vé riêng chưa xác minh; xem nguồn chính thức.'],
+        ["Vé lẻ bao nhiêu?", standardAdmission.royalTomb.vi],
         ['Kiến trúc đặc biệt gì?', 'Pha trộn Đông – Tây, nổi bật với sảnh trang trí sành sứ.']
       ],
       sources: [
+        `<a class="underline" href="${monumentFees}">Cơ sở dữ liệu quốc gia — Nghị quyết 55/2025/NQ-HĐND</a>`,
+        `<a class="underline" href="${monumentHours}">Huế — lịch bán vé và đóng cổng di tích theo mùa</a>`,
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Quần thể di tích Cố đô Huế</a>',
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         `<a class="underline" href="${hueMonuments}">Cục Di sản văn hóa — hồ sơ lăng tẩm</a>`,
         `<a class="underline" href="${hueTickets}">Trung tâm Bảo tồn — vé tham quan các lăng</a>`
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'nearby/tomb-of-minh-mang': {
       path: 'nearby/tomb-of-minh-mang',
       subject: nearbyPlaces.minhMang,
       metaTitle: 'Hiếu Lăng (Vua Minh Mạng) gần Chùa Thiên Mụ | Huế',
-      metaDescription: 'Hiếu Lăng – lăng Minh Mạng, di sản Huế gần Chùa Thiên Mụ. Bố cục hài hòa giữa hồ và đồi; vé/giờ chưa xác minh.',
+      metaDescription: 'Hiếu Lăng – lăng Minh Mạng, di sản Huế gần Chùa Thiên Mụ. Bố cục hài hòa giữa hồ và đồi; vé lẻ và giờ theo mùa.',
       ogTitle: 'Hiếu Lăng (Vua Minh Mạng) gần Chùa Thiên Mụ',
-      ogDescription: 'Lăng Minh Mạng, di sản UNESCO gần chùa; vé và giờ chưa xác minh.',
+      ogDescription: 'Lăng Minh Mạng, di sản UNESCO gần chùa; vé lẻ và giờ theo mùa.',
       breadcrumb: 'Chùa Thiên Mụ → Lân cận → Hiếu Lăng',
       hero: { kicker: 'Lân cận · Huế', title: 'Hiếu Lăng (Vua Minh Mạng)', sub: 'Hiếu Lăng nổi bật với bố cục cân đối giữa mặt nước và đồi núi, thuộc quần thể di sản cố đô Huế.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
@@ -512,7 +521,9 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         { type: 'lead', body: 'Hiếu Lăng là nơi an táng vua Minh Mạng, được đánh giá là một trong những lăng tẩm cân đối và đẹp nhất Huế.' },
         { type: 'info', title: 'Thông tin cơ bản', rows: [
           { label: 'Di sản', value: 'UNESCO (Cố đô Huế)' },
-          { label: 'Vé / giờ', value: 'Riêng — chưa xác minh' },
+          { label: "Vé lẻ theo Nghị quyết 55/2025/NQ-HĐND", value: standardAdmission.royalTomb.vi },
+          { label: "Mùa hè", value: heritageHours.vi.summer },
+          { label: "Mùa đông", value: heritageHours.vi.winter },
           { label: 'Vị trí', value: 'Phía nam Huế, ven sông' }
         ] },
         { type: 'cards', kicker: 'Điểm nhấn', title: 'Xem gì', items: [
@@ -520,29 +531,31 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Cổng và điện', body: 'Trục kiến trúc đối xứng.' },
           { title: 'Cây xanh', body: 'Không gian rợp bóng.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Vé và giờ riêng', body: 'Lăng có vé, giờ riêng độc lập với chùa. Kiểm tra nguồn chính thức trước khi đi.' },
+        { type: 'callout', tone: 'info', title: "Lịch tham quan công bố", body: "Khung giờ theo mùa của di tích áp dụng từ 04/01/2026. Hỏi Trung tâm Bảo tồn về thông báo riêng cho điểm và ngày bạn định đến." },
         { type: 'map', note: 'Tìm Hiếu Lăng trên bản đồ; xác nhận cổng vào và vé riêng.' }
       ],
       faqs: [
         ['Hiếu Lăng có gần chùa không?', 'Cách chùa một đoạn về phía nam Huế; gộp hành trình được.'],
-        ['Có vé riêng không?', 'Có, vé riêng chưa xác minh; xem nguồn chính thức.'],
+        ["Vé lẻ bao nhiêu?", standardAdmission.royalTomb.vi],
         ['Lăng nào đẹp nhất?', 'Tùy sở thích; Hiếu Lăng thường được khen cân đối.']
       ],
       sources: [
+        `<a class="underline" href="${monumentFees}">Cơ sở dữ liệu quốc gia — Nghị quyết 55/2025/NQ-HĐND</a>`,
+        `<a class="underline" href="${monumentHours}">Huế — lịch bán vé và đóng cổng di tích theo mùa</a>`,
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Quần thể di tích Cố đô Huế</a>',
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         `<a class="underline" href="${hueMonuments}">Cục Di sản văn hóa — hồ sơ lăng tẩm</a>`,
         `<a class="underline" href="${hueTickets}">Trung tâm Bảo tồn — vé tham quan các lăng</a>`
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'nearby/dong-ba-market': {
       path: 'nearby/dong-ba-market',
       subject: nearbyPlaces.dongBa,
       metaTitle: 'Chợ Đông Ba gần Chùa Thiên Mụ | Ẩm thực & mua sắm Huế',
-      metaDescription: 'Chợ Đông Ba – chợ truyền thống Huế gần Chùa Thiên Mụ. Mua sắm, ẩm thực đường phố và đặc sản; giờ chưa xác minh.',
+      metaDescription: "HueTrip ghi Chợ Đông Ba mở 06:30–19:00. Xác nhận riêng giờ quầy hàng bạn muốn ghé.",
       ogTitle: 'Chợ Đông Ba gần Chùa Thiên Mụ | Ẩm thực & mua sắm',
-      ogDescription: 'Chợ truyền thống Huế: ẩm thực, đặc sản và mua sắm.',
+      ogDescription: "HueTrip ghi Chợ Đông Ba mở 06:30–19:00. Xác nhận riêng giờ quầy hàng bạn muốn ghé.",
       breadcrumb: 'Chùa Thiên Mụ → Lân cận → Chợ Đông Ba',
       hero: { kicker: 'Lân cận · Huế', title: 'Chợ Đông Ba', sub: 'Chợ Đông Ba là chợ truyền thống lớn bên sông Hương, nơi tập trung ẩm thực đường phố và đặc sản Huế.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
@@ -553,20 +566,21 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Đặc sản', body: 'Mắm, trái cây và quà Huế.' },
           { title: 'Mua sắm', body: 'Đồ lưu niệm và vải vóc.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Giờ chưa xác minh', body: 'Giờ chợ có thể thay đổi; hỏi hoặc xem nguồn địa phương khi đến.' },
+        { type: 'callout', tone: 'info', title: "Giờ trong danh mục HueTrip", body: "HueTrip ghi Chợ Đông Ba mở 06:30–19:00. Xác nhận riêng giờ quầy hàng bạn muốn ghé." },
         { type: 'map', note: 'Tìm Chợ Đông Ba trên bản đồ; xác nhận lối vào gần cầu Trường Tiền.' }
       ],
       faqs: [
         ['Chợ gần chùa không?', 'Cách chùa qua trung tâm, gần cầu Trường Tiền.'],
         ['Có ăn uống không?', 'Có, nhiều quán ẩm thực đường phố trong chợ.'],
-        ['Giờ mở cửa?', 'Chưa xác minh; chợ thường nhộn nhịp ban ngày.']
+        ["Chợ mở cửa lúc nào?", "HueTrip ghi Chợ Đông Ba mở 06:30–19:00. Xác nhận riêng giờ quầy hàng bạn muốn ghé."]
       ],
       sources: [
+        `<a class="underline" href="${marketListing}">HueTrip — giờ trong danh mục chợ Đông Ba</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>',
         `<a class="underline" href="${dongBaSource}">HueTrip — địa chỉ và lịch sử chợ Đông Ba</a>`
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'nearby/perfume-river': {
       path: 'nearby/perfume-river',
@@ -585,49 +599,44 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Bờ sông', body: 'Dạo bờ, chụp ảnh hoàng hôn.' },
           { title: 'Âm nhạc', body: 'Ca Huế trên sông vào một số dịp.' }
         ] },
-        { type: 'callout', tone: 'info', title: 'Thuyền chưa mặc định', body: 'Dịch vụ thuyền cần xác nhận với nhà cung cấp; xem trang hành trình sông.' },
+        { type: 'callout', tone: 'info', title: 'Thuyền chưa mặc định', body: 'Công an TP Huế ghi nhận các tuyến thuyền rồng xuất phát chủ yếu từ Bến Tòa Khâm. Hỏi đơn vị vận chuyển bến thực tế và điểm dừng.' },
         { type: 'map', note: 'Xem đoạn sông Hương qua Huế. Nếu đi thuyền, xác nhận tên bến và điểm hẹn với đơn vị vận chuyển.' }
       ],
       faqs: [
         ['Sông Hương ở đâu?', 'Chảy qua trung tâm và chân đồi Hà Khê, bên chùa.'],
-        ['Có đi thuyền không?', 'Có dịch vụ nhưng cần xác nhận; xem trang lộ trình.'],
+        ['Có đi thuyền không?', 'Có dịch vụ thuyền rồng trên sông Hương. Hỏi lịch, giá và điểm dừng của chuyến bạn định đi.'],
         ['Hoàng hôn đẹp không?', 'Chiều tà trên sông và tháp Phước Duyên rất đẹp.']
       ],
       sources: [
+        `<a class="underline" href="${riverService}">Công an TP Huế — hoạt động thuyền rồng ở Bến Tòa Khâm</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'food/vegetarian-food-at-pagoda': {
       path: 'food/vegetarian-food-at-pagoda',
-      metaTitle: 'Ăn chay tại Chùa Thiên Mụ – Cơm chay Huế | Ẩm thực',
-      metaDescription: 'Ăn chay tại Chùa Thiên Mụ: cơm chay ngày rằm, món chay Huế. Thông tin quán/chỗ ăn chưa xác minh, hãy hỏi ban quản lý.',
-      ogTitle: 'Ăn chay tại Chùa Thiên Mụ – Cơm chay Huế',
-      ogDescription: 'Cơm chay và món chay Huế quanh chùa; xác nhận khi đến.',
+      metaTitle: "Ăn chay gần Chùa Thiên Mụ và ở Huế",
+      metaDescription: "Tìm món chay ở Huế sau khi thăm Chùa Thiên Mụ. Chưa xác minh dịch vụ ăn uống trong chùa.",
+      ogTitle: "Ăn chay gần Chùa Thiên Mụ và ở Huế",
+      ogDescription: "Tìm món chay ở Huế sau khi thăm Chùa Thiên Mụ. Chưa xác minh dịch vụ ăn uống trong chùa.",
       breadcrumb: 'Chùa Thiên Mụ → Ẩm thực → Ăn chay',
-      hero: { kicker: 'Ẩm thực · Huế', title: 'Ăn chay quanh chùa', sub: 'Huế nổi tiếng món chay. Quanh Chùa Thiên Mụ thường có cơm chay vào ngày rằm, nhưng chỗ cụ thể chưa xác minh.' },
+      hero: { kicker: 'Ẩm thực · Huế', title: 'Ăn chay quanh chùa', sub: "Tìm món chay ở Huế sau khi thăm Chùa Thiên Mụ. Chưa xác minh dịch vụ ăn uống trong chùa." },
       heroImage: '/images/thien-mu-main-hall-real.jpg',
       sections: [
-        { type: 'lead', body: 'Ẩm thực chay là nét riêng của Huế. Du khách thắc mắc về ăn chay tại chùa, nhưng thông tin quán/chỗ ăn cụ thể chưa được xác minh.' },
-        { type: 'info', title: 'Góc chay Huế', rows: [
-          { label: 'Ngày rằm', value: 'Nhiều nơi phục vụ cơm chay' },
-          { label: 'Món', value: 'Chay Huế đa dạng, nhẹ nhàng' },
-          { label: 'Tại chùa', value: 'Chưa xác minh quán cụ thể' }
-        ] },
-        { type: 'callout', tone: 'warn', title: 'Chưa xác minh', body: 'Không có nguồn chính thức về quán ăn chay tại chùa. Hãy hỏi ban quản lý hoặc tìm quanh khu vực.' },
-        { type: 'map', note: 'Tìm quán chay quanh chùa theo tên trên bản đồ.', query: 'Quán chay gần Chùa Thiên Mụ, Huế' }
+        { type: "lead", body: "Vietnam Tourism giới thiệu các lựa chọn ăn chay ở Huế. Nếu cần món thuần chay, hỏi quán về nước dùng, nước chấm và nguyên liệu trước khi gọi." },
+        { type: "callout", tone: "info", title: "Tại chùa", body: "Chưa tìm được thông báo của nhà chùa về phục vụ cơm chay hoặc lịch phục vụ vào ngày rằm." },
+        { type: "map", note: "Tìm quán chay quanh chùa và xác nhận trực tiếp.", query: "Quán chay gần Chùa Thiên Mụ, Huế" }
       ],
       faqs: [
-        ['Chùa có bán cơm chay không?', 'Chưa xác minh; hỏi ban quản lý khi đến.'],
-        ['Ăn chay ở đâu gần chùa?', 'Khu vực quanh chùa có quán; xác nhận trực tiếp.'],
-        ['Ngày nào có cơm chay?', 'Thường ngày rằm; lịch cụ thể chưa xác minh.']
+        ["Chùa có phục vụ cơm chay không?", "Chưa xác minh dịch vụ hoặc lịch. Nếu cần bữa chay, xác nhận trực tiếp với quán ở Huế."]
       ],
       sources: [
+        `<a class="underline" href="${vegetarianGuide}">Vietnam Tourism — hướng dẫn ẩm thực chay</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'food/hue-cuisine': {
       path: 'food/hue-cuisine',
@@ -708,7 +717,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Trưa', body: 'Kinh thành Huế trước giờ nóng.' },
           { title: 'Chiều', body: 'Dạo bờ sông Hương hoặc chợ Đông Ba.' }
         ] },
-        { type: 'callout', tone: 'info', title: 'Thời gian linh hoạt', body: 'Giờ mở cửa từng nơi chưa xác minh; sắp xếp theo ngày thực tế.' },
+        { type: 'callout', tone: 'info', title: 'Thời gian linh hoạt', body: 'Đối chiếu giờ bán vé theo mùa của Đại Nội. Với Chùa Thiên Mụ, hỏi nhà chùa về ngày đi.' },
         { type: 'map', note: 'Xác nhận tuyến và điểm đỗ theo tên chùa trên bản đồ.' }
       ],
       faqs: [
@@ -717,10 +726,12 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         ['Có kịp chụp ảnh?', 'Có, sáng và chiều ánh sáng đẹp.']
       ],
       sources: [
+        `<a class="underline" href="${monumentHours}">Huế — lịch bán vé và đóng cổng di tích theo mùa</a>`,
+        `<a class="underline" href="${pagodaListing}">HueTrip — thông tin Chùa Thiên Mụ</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'itineraries/hue-2-day-itinerary': {
       path: 'itineraries/hue-2-day-itinerary',
@@ -739,7 +750,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Ngày 2', body: 'Khiêm Lăng, Ứng Lăng, dạo sông Hương.' },
           { title: 'Ẩm thực', body: 'Dành bữa chay và bún bò Huế.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Vé lăng riêng', body: 'Các lăng có vé riêng chưa xác minh; xem nguồn chính thức.' },
+        { type: 'callout', tone: 'warn', title: 'Vé lăng riêng', body: 'Vé lẻ mỗi lăng Tự Đức, Khải Định hoặc Minh Mạng là 150.000 đồng/người lớn và 30.000 đồng/trẻ 7–12 tuổi. Kiểm tra loại vé phù hợp với các điểm bạn chọn.' },
         { type: 'map', note: 'Xác nhận tuyến giữa các điểm trên bản đồ.', query: 'Huế, Việt Nam' }
       ],
       faqs: [
@@ -748,10 +759,11 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         ['Ăn gì?', 'Bún bò, cơm chay và chè Huế.']
       ],
       sources: [
+        `<a class="underline" href="${monumentFees}">Cơ sở dữ liệu quốc gia — Nghị quyết 55/2025/NQ-HĐND</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Quần thể di tích Cố đô Huế</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'itineraries/sunset-itinerary': {
       path: 'itineraries/sunset-itinerary',
@@ -770,19 +782,21 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Chập tối', body: 'Bờ sông Hương ngắm phản chiếu.' },
           { title: 'Tối', body: 'Chợ đêm Huế hoặc cà phê sông.' }
         ] },
-        { type: 'callout', tone: 'info', title: 'Thời gian linh hoạt', body: 'Giờ hoàng hôn thay đổi theo mùa; xem dự báo khi đến.' },
+        { type: 'callout', tone: 'info', title: 'Thời gian linh hoạt', body: 'Kiểm tra giờ vào chùa trước khi lên lịch hoàng hôn. Nếu đi thuyền chiều, hỏi đơn vị vận chuyển thời điểm và bến xuất phát.' },
         { type: 'map', note: 'Xác nhận bến sông và chùa trên bản đồ.' }
       ],
       faqs: [
         ['Giờ nào đẹp nhất?', 'Gần hoàng hôn, khi ánh sáng mềm.'],
-        ['Có đi thuyền chiều không?', 'Có dịch vụ nhưng cần xác nhận; xem trang lộ trình sông.'],
+        ['Có đi thuyền chiều không?', 'Có dịch vụ thuyền rồng trên sông Hương; xác nhận riêng chuyến chiều hoặc tối.'],
         ['Tối có gì chơi?', 'Chợ đêm Huế và cà phê bờ sông.']
       ],
       sources: [
+        `<a class="underline" href="${pagodaListing}">HueTrip — thông tin Chùa Thiên Mụ</a>`,
+        `<a class="underline" href="${riverService}">Công an TP Huế — hoạt động thuyền rồng ở Bến Tòa Khâm</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'itineraries/hue-day-trip-from-da-nang': {
       path: 'itineraries/hue-day-trip-from-da-nang',
@@ -807,13 +821,14 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       faqs: [
         ['Mất bao lâu đi Đà Nẵng?', 'Khoảng 2–3 giờ tùy đường và giao thông.'],
         ['Có kịp thăm chùa?', 'Có, dành 1–2 giờ tại chùa là đủ.'],
-        ['Nên đi phương tiện nào?', 'Xe riêng, xe khách hoặc tour đều được.']
+        ['Nên đi phương tiện nào?', 'Có thể đi đường bộ hoặc xem tàu kết nối di sản Huế–Đà Nẵng của Đường sắt Việt Nam. Kiểm tra giờ theo ngày và chặng về trước khi chốt lịch.']
       ],
       sources: [
+        `<a class="underline" href="${heritageRail}">Đường sắt Việt Nam — tàu Huế–Đà Nẵng</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'stay/where-to-stay-in-hue': {
       path: 'stay/where-to-stay-in-hue',
@@ -841,25 +856,26 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         ['Giá thế nào?', 'Đa dạng; so sánh trên nền tảng đặt phòng.']
       ],
       sources: [
+        `<a class="underline" href="${lodgingDirectory}">HueTrip — danh mục cơ sở lưu trú</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'stay/best-hotels-near-pagoda': {
       path: 'stay/best-hotels-near-pagoda',
       subject: null,
       metaTitle: 'Khách sạn gần Chùa Thiên Mụ – Gợi ý khu vực | Huế',
-      metaDescription: 'Gợi ý khu vực khách sạn gần Chùa Thiên Mụ: bờ tây sông Hương, trung tâm Huế. Không xác nhận tên khách sạn cụ thể.',
+      metaDescription: 'So sánh khu vực bờ bắc sông Hương gần Chùa Thiên Mụ với trung tâm Huế và tra cơ sở lưu trú trong danh mục HueTrip.',
       ogTitle: 'Khách sạn gần Chùa Thiên Mụ – Gợi ý khu vực',
       ogDescription: 'Khu vực lưu trú gần chùa; không xác nhận tên cụ thể.',
       breadcrumb: 'Chùa Thiên Mụ → Lưu trú → Gần chùa',
-      hero: { kicker: 'Lưu trú · Huế', title: 'Khách sạn gần chùa', sub: 'Khu vực bờ tây sông Hương và trung tâm Huế là gợi ý cho ai muốn ở gần Chùa Thiên Mụ.' },
+      hero: { kicker: 'Lưu trú · Huế', title: 'Khách sạn gần chùa', sub: 'Khu vực bờ bắc sông Hương gần chùa và trung tâm Huế là gợi ý cho ai muốn ở gần Chùa Thiên Mụ.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'Chùa nằm phía tây trung tâm, nên các khách sạn bờ tây sông Hương thường thuận tiện.' },
+        { type: 'lead', body: 'Chùa nằm ở bờ bắc sông Hương, phía tây trung tâm Huế. So sánh đường đi thực tế từ cơ sở lưu trú đến cổng chùa.' },
         { type: 'info', title: 'Góc lưu trú', rows: [
-          { label: 'Bờ tây', value: 'Gần chùa, ngắm sông' },
+          { label: 'Bờ bắc', value: 'Gần chùa, ngắm sông' },
           { label: 'Trung tâm', value: 'Ăn uống, di chuyển tiện' },
           { label: 'Xác nhận', value: 'So sánh giá trên nền tảng' }
         ] },
@@ -867,15 +883,16 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         { type: 'map', note: 'Tìm nơi lưu trú quanh chùa trên bản đồ.', query: 'Khách sạn gần Chùa Thiên Mụ, Huế' }
       ],
       faqs: [
-        ['Khu nào gần chùa nhất?', 'Bờ tây sông Hương, phía tây trung tâm.'],
-        ['Có khách sạn sát chùa không?', 'Có vài lựa chọn quanh khu vực; so sánh khi đặt.'],
+        ['Khu nào gần chùa nhất?', 'Bờ bắc sông Hương, phía tây trung tâm.'],
+        ['Có khách sạn sát chùa không?', 'Tra danh mục HueTrip theo khu vực và xác nhận khoảng cách, tiện ích và giá với cơ sở lưu trú.'],
         ['Nên đặt trước?', 'Nên, nhất là mùa cao điểm.']
       ],
       sources: [
+        `<a class="underline" href="${lodgingDirectory}">HueTrip — danh mục cơ sở lưu trú</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'stay/is-thien-mu-worth-visiting': {
       path: 'stay/is-thien-mu-worth-visiting',
@@ -893,7 +910,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Biểu tượng', body: 'Tháp Phước Duyên bảy tầng đặc trưng.' },
           { title: 'Tĩnh lặng', body: 'Không gian tu hành còn sống.' }
         ] },
-        { type: 'callout', tone: 'info', title: 'Lưu ý thực tế', body: 'Chùa thường miễn phí tham quan theo tư liệu, nhưng giờ và điều kiện chưa xác minh. Kết hợp với Kinh thành hoặc sông Hương cho trọn vẹn.' },
+        { type: 'callout', tone: 'info', title: 'Lưu ý thực tế', body: "HueTrip ghi giờ tham khảo 07:30–17:30 và yêu cầu liên hệ về giá vé chùa. Hỏi nhà chùa về ngày định đi." },
         { type: 'map', note: 'Xác nhận lối vào theo tên chùa trên bản đồ.' }
       ],
       faqs: [
@@ -902,10 +919,11 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         ['Kết hợp với đâu?', 'Kinh thành Huế hoặc hành trình thuyền sông Hương.']
       ],
       sources: [
+        `<a class="underline" href="${pagodaListing}">HueTrip — thông tin Chùa Thiên Mụ</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'stay/hue-travel-guide': {
       path: 'stay/hue-travel-guide',
@@ -943,32 +961,32 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     'parking': {
       path: 'parking',
       metaTitle: 'Thien Mu Pagoda Parking – Where to Park & Entrance | Hue',
-      metaDescription: 'Parking at Thien Mu Pagoda: motorcycle, bicycle and car parking, walking path up the hill and safety notes. No official data confirmed; verify on arrival.',
+      metaDescription: "Hue’s planning record names a Thien Mu car park. Check its entrance, accepted vehicles and charges on arrival.",
       ogTitle: 'Thien Mu Pagoda Parking – Where to Park & Entrance',
-      ogDescription: 'Where to park, the walking path up the hill and parking notes at Thien Mu Pagoda, Hue.',
+      ogDescription: "Hue’s planning record names a Thien Mu car park. Check its entrance, accepted vehicles and charges on arrival.",
       breadcrumb: 'Thien Mu Pagoda → Parking',
-      hero: { kicker: 'Visit · Hue', title: 'Parking at Thien Mu Pagoda', sub: 'The pagoda sits on Ha Khe Hill by the Perfume River. Parking is usually at the foot of the hill; confirm the spot and fee with the attendant on arrival.' },
+      hero: { kicker: 'Visit · Hue', title: 'Parking at Thien Mu Pagoda', sub: "Hue’s planning record names a Thien Mu car park. Check its entrance, accepted vehicles and charges on arrival." },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'Thien Mu Pagoda has no verified official parking lot. Visitors typically leave motorbikes, bicycles and cars near the foot of the hill by the gate, looked after by local attendants.' },
-        { type: 'info', title: 'What to know', rows: [
-          { label: 'Motorbike / bicycle', value: 'Park at the foot of the hill; small fee, unverified' },
-          { label: 'Car', value: 'Park near the gate area; confirm space on arrival' },
-          { label: 'Path to pagoda', value: 'Stone steps from the foot up to the grounds' }
+        { type: "lead", body: "Hue’s land-use planning record names a Thien Mu visitor car park. A municipal response on Hue-S also records action on informal parking charges in the area. Follow signs on arrival." },
+        { type: "info", title: "Before leaving your vehicle", rows: [
+          { label: "Location", value: "Check which entrance is in use and which vehicles it accepts." },
+          { label: "Charges", value: "Ask the price and request a receipt before parking." },
+          { label: "Walking", value: "Hue’s digital tour documents steps from the riverside toward the pagoda." }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Not verified', body: 'There is no official source for the parking lot or fees. Ask the attendant and your transport provider on arrival.' },
-        { type: 'map', note: 'Open Google Maps by the pagoda name to see the foot-of-hill area and entrance.' }
+        { type: "map", note: "Find Thien Mu Pagoda on the map and follow the posted parking signs." }
       ],
       faqs: [
-        ['Is there car parking?', 'No official confirmation; cars usually park near the gate. Ask the attendant on arrival.'],
-        ['How much is parking?', 'A small fee handled by locals, unverified. Confirm directly when you park.'],
-        ['Is it far from the car to the pagoda?', 'You climb stone steps from the foot of the hill; the distance is short but sloped.']
+        ["Is there car parking?", "The city records a Thien Mu car park. Confirm availability and accepted vehicles on arrival."],
+        ["How much is parking?", "The current charge was not verified. Ask the price beforehand and request a receipt."]
       ],
       sources: [
+        `<a class="underline" href="${cityParking}">Hue authorities — planning record listing the Thien Mu car park (Vietnamese)</a>`,
+        `<a class="underline" href="${parkingResponse}">Hue-S — municipal response about the parking area (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'best-time-to-visit-hue': {
       path: 'best-time-to-visit-hue',
@@ -1064,32 +1082,30 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     'facilities-restrooms': {
       path: 'facilities-restrooms',
       metaTitle: 'Thien Mu Pagoda Facilities – Toilets & Rest Areas | Hue',
-      metaDescription: 'Facilities at Thien Mu Pagoda: toilets, rest areas, drinking water. Not officially verified; ask management on arrival.',
+      metaDescription: "Huế’s digital tour documents the courtyard and riverside steps. Ask the pagoda about toilets, seating and drinking water.",
       ogTitle: 'Thien Mu Pagoda Facilities – Toilets & Rest Areas',
-      ogDescription: 'Toilets, rest areas and facility notes when visiting the pagoda in Hue.',
+      ogDescription: "Huế’s digital tour documents the courtyard and riverside steps. Ask the pagoda about toilets, seating and drinking water.",
       breadcrumb: 'Thien Mu Pagoda → Facilities',
-      hero: { kicker: 'Visit · Hue', title: 'Facilities at the pagoda', sub: 'The pagoda is a large hillside grounds on Ha Khe Hill. Basic facilities usually exist but are not officially verified.' },
+      hero: { kicker: 'Visit · Hue', title: 'Facilities at the pagoda', sub: "Huế’s digital tour documents the courtyard and riverside steps. Ask the pagoda about toilets, seating and drinking water." },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'Visitors often ask about toilets and rest areas. These are usually within the grounds, but the specifics are not verified.' },
-        { type: 'info', title: 'Common facilities', rows: [
-          { label: 'Toilets', value: 'Usually in the grounds; unverified' },
-          { label: 'Rest areas', value: 'Courtyard and riverside stone benches' },
-          { label: 'Drinking water', value: 'Bring your own; no guaranteed on-site sale' }
+        { type: "lead", body: "Huế’s digital tour documents the courtyard and riverside steps. Ask the pagoda about toilets, seating and drinking water." },
+        { type: "info", title: "Before visiting", rows: [
+          { label: "Toilets", value: "Ask the pagoda about location and accessibility." },
+          { label: "Rest stops", value: "The digital tour shows the courtyard. Ask where seating is available." },
+          { label: "Drinking water", value: "Bring water if you need it." }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Not verified', body: 'There is no official source for toilets and facilities. Ask management or a guide on arrival.' },
-        { type: 'map', note: 'Confirm the path and amenities by the pagoda name on the map.' }
+        { type: "map", note: "Confirm the entrance and facilities with the pagoda." }
       ],
       faqs: [
-        ['Are there toilets?', 'Usually within the grounds, but location and condition are unverified.'],
-        ['Are there rest areas?', 'Yes, the courtyard and riverside stone benches for resting.'],
-        ['Is water sold there?', 'Unverified; bring your own drinking water.']
+        ["Are there toilets?", "Location, opening and accessible facilities have not been verified. Check with the pagoda."],
+        ["Is drinking water sold on site?", "A place to buy water inside the pagoda has not been verified."]
       ],
       sources: [
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'accessibility': {
       path: 'accessibility',
@@ -1262,13 +1278,14 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       faqs: [
         ['Who is the car linked to?', 'Often mentioned in connection with Venerable Thich Quang Duc.'],
         ['Is it the original car?', 'Unverified; check the on-site plaque.'],
-        ['Is entry free?', 'Pagoda visits are usually free; see the overview page for details.']
+        ['Is entry free?', 'HueTrip asks visitors to enquire about pagoda admission. Confirm entry with the pagoda.']
       ],
       sources: [
+        `<a class="underline" href="${pagodaListing}">HueTrip — Thien Mu Pagoda listing (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'the-bell': {
       path: 'the-bell',
@@ -1360,9 +1377,9 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       path: 'nearby/tomb-of-tu-duc',
       subject: nearbyPlaces.tuDuc,
       metaTitle: 'Tomb of Tu Duc (Khiem Lang) near Thien Mu Pagoda | Hue',
-      metaDescription: 'Khiem Lang – Emperor Tu Duc’s tomb, a Hue heritage site near Thien Mu Pagoda. Location, scenery and separate ticket/hours (unverified).',
+      metaDescription: 'Khiem Lang – Emperor Tu Duc’s tomb, a Hue heritage site near Thien Mu Pagoda. Location, scenery and single-site admission and seasonal hours.',
       ogTitle: 'Tomb of Tu Duc (Khiem Lang) near Thien Mu Pagoda',
-      ogDescription: 'Tu Duc’s tomb, a UNESCO site near the pagoda; ticket and hours unverified.',
+      ogDescription: 'Tu Duc’s tomb, a UNESCO site near the pagoda; single-site admission and seasonal hours.',
       breadcrumb: 'Thien Mu Pagoda → Nearby → Khiem Lang',
       hero: { kicker: 'Nearby · Hue', title: 'Khiem Lang (Emperor Tu Duc)', sub: 'Tu Duc’s tomb is a separate monument in the Hue heritage complex, often paired with Thien Mu Pagoda on a Hue itinerary.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
@@ -1370,7 +1387,9 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         { type: 'lead', body: 'Khiem Lang is the burial site of Emperor Tu Duc, part of the Hue Monument Complex. It is a separate site, not part of the pagoda grounds.' },
         { type: 'info', title: 'Basics', rows: [
           { label: 'Heritage', value: 'UNESCO (Hue Monument Complex)' },
-          { label: 'Ticket / hours', value: 'Separate — unverified, check official source' },
+          { label: "Standard single-site ticket under Resolution 55/2025/NQ-HĐND", value: standardAdmission.royalTomb.en },
+          { label: "Summer", value: heritageHours.en.summer },
+          { label: "Winter", value: heritageHours.en.winter },
           { label: 'Location', value: 'West of Hue, near the pagoda' }
         ] },
         { type: 'cards', kicker: 'Highlights', title: 'What to see', items: [
@@ -1378,29 +1397,31 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Worship hall', body: 'Hall honoring the emperor and empress.' },
           { title: 'Pine garden', body: 'Green, calm grounds.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Separate ticket & hours', body: 'The tomb has its own ticket and hours, independent of the pagoda. Check the official source before going.' },
+        { type: 'callout', tone: 'info', title: "Published visitor hours", body: "The published seasonal schedule applies from 4 January 2026. Check with the conservation centre for any changes at the site on your date." },
         { type: 'map', note: 'Find Khiem Lang on the map; confirm the gate and separate ticket.' }
       ],
       faqs: [
         ['Is it near the pagoda?', 'A short distance west of Hue; often combined in one trip.'],
-        ['Is there a separate ticket?', 'Yes, the tomb has its own ticket (unverified); check the official source.'],
+        ["How much is a single-site ticket?", standardAdmission.royalTomb.en],
         ['How to get from the pagoda?', 'Taxi or motorbike west of Hue; confirm the route with your driver.']
       ],
       sources: [
+        `<a class="underline" href="${monumentFees}">National legislation database — Resolution 55/2025/NQ-HĐND (Vietnamese)</a>`,
+        `<a class="underline" href="${monumentHours}">Hue authorities — seasonal ticket counter and gate hours (Vietnamese)</a>`,
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Hue Monument Complex</a>',
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         `<a class="underline" href="${hueMonuments}">Department of Cultural Heritage — royal tombs (Vietnamese)</a>`,
         `<a class="underline" href="${hueTickets}">Hue Monuments Conservation Centre — tomb admission</a>`
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'nearby/tomb-of-khai-dinh': {
       path: 'nearby/tomb-of-khai-dinh',
       subject: nearbyPlaces.khaiDinh,
       metaTitle: 'Tomb of Khai Dinh (Ung Lang) near Thien Mu Pagoda | Hue',
-      metaDescription: 'Ung Lang – Emperor Khai Dinh’s tomb, a Hue heritage site near Thien Mu Pagoda. East–West blended architecture; ticket/hours unverified.',
+      metaDescription: 'Ung Lang – Emperor Khai Dinh’s tomb, a Hue heritage site near Thien Mu Pagoda. East–West blended architecture; single-site admission and seasonal hours.',
       ogTitle: 'Tomb of Khai Dinh (Ung Lang) near Thien Mu Pagoda',
-      ogDescription: 'Khai Dinh’s tomb, a UNESCO site near the pagoda; ticket and hours unverified.',
+      ogDescription: 'Khai Dinh’s tomb, a UNESCO site near the pagoda; single-site admission and seasonal hours.',
       breadcrumb: 'Thien Mu Pagoda → Nearby → Ung Lang',
       hero: { kicker: 'Nearby · Hue', title: 'Ung Lang (Emperor Khai Dinh)', sub: 'Khai Dinh’s tomb stands out with East–West blended architecture, within the Hue heritage complex.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
@@ -1408,7 +1429,9 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         { type: 'lead', body: 'Ung Lang is the burial site of Emperor Khai Dinh, one of the Hue tombs with an eclectic East–West style.' },
         { type: 'info', title: 'Basics', rows: [
           { label: 'Heritage', value: 'UNESCO (Hue Monument Complex)' },
-          { label: 'Ticket / hours', value: 'Separate — unverified' },
+          { label: "Standard single-site ticket under Resolution 55/2025/NQ-HĐND", value: standardAdmission.royalTomb.en },
+          { label: "Summer", value: heritageHours.en.summer },
+          { label: "Winter", value: heritageHours.en.winter },
           { label: 'Location', value: 'South of central Hue' }
         ] },
         { type: 'cards', kicker: 'Highlights', title: 'What to see', items: [
@@ -1416,29 +1439,31 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Main hall', body: 'Porcelain mosaic decor, blended style.' },
           { title: 'Stone statues', body: 'Rows of courtier statues on both sides.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Separate ticket & hours', body: 'The tomb has its own ticket and hours, independent of the pagoda. Check the official source before going.' },
+        { type: 'callout', tone: 'info', title: "Published visitor hours", body: "The published seasonal schedule applies from 4 January 2026. Check with the conservation centre for any changes at the site on your date." },
         { type: 'map', note: 'Find Ung Lang on the map; confirm the gate and separate ticket.' }
       ],
       faqs: [
         ['Is Ung Lang near the pagoda?', 'Some distance south of Hue; combinable in one trip.'],
-        ['Is there a separate ticket?', 'Yes, a separate ticket (unverified); check the official source.'],
+        ["How much is a single-site ticket?", standardAdmission.royalTomb.en],
         ['What is special architecturally?', 'An East–West blend, notably the mosaic-decorated hall.']
       ],
       sources: [
+        `<a class="underline" href="${monumentFees}">National legislation database — Resolution 55/2025/NQ-HĐND (Vietnamese)</a>`,
+        `<a class="underline" href="${monumentHours}">Hue authorities — seasonal ticket counter and gate hours (Vietnamese)</a>`,
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Hue Monument Complex</a>',
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         `<a class="underline" href="${hueMonuments}">Department of Cultural Heritage — royal tombs (Vietnamese)</a>`,
         `<a class="underline" href="${hueTickets}">Hue Monuments Conservation Centre — tomb admission</a>`
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'nearby/tomb-of-minh-mang': {
       path: 'nearby/tomb-of-minh-mang',
       subject: nearbyPlaces.minhMang,
       metaTitle: 'Tomb of Minh Mang (Hieu Lang) near Thien Mu Pagoda | Hue',
-      metaDescription: 'Hieu Lang – Emperor Minh Mang’s tomb, a Hue heritage site near Thien Mu Pagoda. Balanced layout between lake and hill; ticket/hours unverified.',
+      metaDescription: 'Hieu Lang – Emperor Minh Mang’s tomb, a Hue heritage site near Thien Mu Pagoda. Balanced layout between lake and hill; single-site admission and seasonal hours.',
       ogTitle: 'Tomb of Minh Mang (Hieu Lang) near Thien Mu Pagoda',
-      ogDescription: 'Minh Mang’s tomb, a UNESCO site near the pagoda; ticket and hours unverified.',
+      ogDescription: 'Minh Mang’s tomb, a UNESCO site near the pagoda; single-site admission and seasonal hours.',
       breadcrumb: 'Thien Mu Pagoda → Nearby → Hieu Lang',
       hero: { kicker: 'Nearby · Hue', title: 'Hieu Lang (Emperor Minh Mang)', sub: 'Hieu Lang is noted for its balanced layout between water and hill, within the Hue heritage complex.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
@@ -1446,7 +1471,9 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         { type: 'lead', body: 'Hieu Lang is the burial site of Emperor Minh Mang, regarded as one of the most balanced and beautiful of the Hue tombs.' },
         { type: 'info', title: 'Basics', rows: [
           { label: 'Heritage', value: 'UNESCO (Hue Monument Complex)' },
-          { label: 'Ticket / hours', value: 'Separate — unverified' },
+          { label: "Standard single-site ticket under Resolution 55/2025/NQ-HĐND", value: standardAdmission.royalTomb.en },
+          { label: "Summer", value: heritageHours.en.summer },
+          { label: "Winter", value: heritageHours.en.winter },
           { label: 'Location', value: 'South of Hue, by the river' }
         ] },
         { type: 'cards', kicker: 'Highlights', title: 'What to see', items: [
@@ -1454,29 +1481,31 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Gate & hall', body: 'A symmetrical architectural axis.' },
           { title: 'Shade', body: 'A leafy, calm setting.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Separate ticket & hours', body: 'The tomb has its own ticket and hours, independent of the pagoda. Check the official source before going.' },
+        { type: 'callout', tone: 'info', title: "Published visitor hours", body: "The published seasonal schedule applies from 4 January 2026. Check with the conservation centre for any changes at the site on your date." },
         { type: 'map', note: 'Find Hieu Lang on the map; confirm the gate and separate ticket.' }
       ],
       faqs: [
         ['Is Hieu Lang near the pagoda?', 'Some distance south of Hue; combinable in one trip.'],
-        ['Is there a separate ticket?', 'Yes, a separate ticket (unverified); check the official source.'],
+        ["How much is a single-site ticket?", standardAdmission.royalTomb.en],
         ['Which tomb is most beautiful?', 'A matter of taste; Hieu Lang is often praised for balance.']
       ],
       sources: [
+        `<a class="underline" href="${monumentFees}">National legislation database — Resolution 55/2025/NQ-HĐND (Vietnamese)</a>`,
+        `<a class="underline" href="${monumentHours}">Hue authorities — seasonal ticket counter and gate hours (Vietnamese)</a>`,
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Hue Monument Complex</a>',
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         `<a class="underline" href="${hueMonuments}">Department of Cultural Heritage — royal tombs (Vietnamese)</a>`,
         `<a class="underline" href="${hueTickets}">Hue Monuments Conservation Centre — tomb admission</a>`
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'nearby/dong-ba-market': {
       path: 'nearby/dong-ba-market',
       subject: nearbyPlaces.dongBa,
       metaTitle: 'Dong Ba Market near Thien Mu Pagoda | Food & Shopping Hue',
-      metaDescription: 'Dong Ba Market – a traditional Hue market near Thien Mu Pagoda. Street food, specialties and shopping; hours unverified.',
+      metaDescription: "HueTrip lists Dong Ba Market at 06:30–19:00. Check individual stall hours before your visit.",
       ogTitle: 'Dong Ba Market near Thien Mu Pagoda | Food & Shopping',
-      ogDescription: 'A traditional Hue market: street food, specialties and shopping.',
+      ogDescription: "HueTrip lists Dong Ba Market at 06:30–19:00. Check individual stall hours before your visit.",
       breadcrumb: 'Thien Mu Pagoda → Nearby → Dong Ba Market',
       hero: { kicker: 'Nearby · Hue', title: 'Dong Ba Market', sub: 'Dong Ba is a large traditional market by the Perfume River, a hub of Hue street food and specialties.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
@@ -1487,20 +1516,21 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Specialties', body: 'Fermented shrimp, fruit and Hue gifts.' },
           { title: 'Shopping', body: 'Souvenirs and fabrics.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Hours unverified', body: 'Market hours may vary; ask or check a local source on arrival.' },
+        { type: 'callout', tone: 'info', title: "Hours listed by HueTrip", body: "HueTrip lists Dong Ba Market at 06:30–19:00. Check individual stall hours before your visit." },
         { type: 'map', note: 'Find Dong Ba Market on the map; confirm the entrance near Trang Tien Bridge.' }
       ],
       faqs: [
         ['Is the market near the pagoda?', 'Across the center from the pagoda, near Trang Tien Bridge.'],
         ['Is there food?', 'Yes, many street-food stalls inside the market.'],
-        ['What are the hours?', 'Unverified; the market is usually lively by day.']
+        ["What are the market hours?", "HueTrip lists Dong Ba Market at 06:30–19:00. Check individual stall hours before your visit."]
       ],
       sources: [
+        `<a class="underline" href="${marketListing}">HueTrip — Dong Ba Market directory hours (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>',
         `<a class="underline" href="${dongBaSource}">HueTrip — Dong Ba Market address and history (Vietnamese)</a>`
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'nearby/perfume-river': {
       path: 'nearby/perfume-river',
@@ -1519,49 +1549,44 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'The bank', body: 'Stroll the bank, photograph the sunset.' },
           { title: 'Music', body: 'Hue folk music on the river on some occasions.' }
         ] },
-        { type: 'callout', tone: 'info', title: 'Boats not assumed', body: 'Boat services need confirmation with a provider; see the river itinerary page.' },
+        { type: 'callout', tone: 'info', title: 'Boats not assumed', body: 'Hue City Police identifies Tòa Khâm as the main pier for dragon-boat routes. Ask your operator about the actual pier and stops.' },
         { type: 'map', note: 'Find the Perfume River in Huế. If taking a boat, confirm the pier and meeting point with your operator.' }
       ],
       faqs: [
         ['Where is the river?', 'It flows through the center and past Ha Khe Hill by the pagoda.'],
-        ['Are there boat trips?', 'Yes, but confirm with a provider; see the itinerary page.'],
+        ['Are there boat trips?', 'Dragon-boat services operate on the river. Ask the operator about your departure, price and stops.'],
         ['Is the sunset nice?', 'Late afternoon over the river and Phuoc Duyen Tower is beautiful.']
       ],
       sources: [
+        `<a class="underline" href="${riverService}">Hue City Police — dragon-boat services at Tòa Khâm (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'food/vegetarian-food-at-pagoda': {
       path: 'food/vegetarian-food-at-pagoda',
-      metaTitle: 'Vegetarian Food at Thien Mu Pagoda – Hue Vegan Meals | Food',
-      metaDescription: 'Vegetarian food at Thien Mu Pagoda: vegan meals on full-moon days, Hue vegetarian cuisine. Restaurant details unverified; ask management.',
-      ogTitle: 'Vegetarian Food at Thien Mu Pagoda – Hue Vegan Meals',
-      ogDescription: 'Vegan meals and Hue vegetarian cuisine near the pagoda; verify on arrival.',
+      metaTitle: "Vegetarian Food Near Thien Mu Pagoda and in Huế",
+      metaDescription: "Find vegetarian food in Huế after visiting Thien Mu Pagoda. Meal service at the pagoda has not been verified.",
+      ogTitle: "Vegetarian Food Near Thien Mu Pagoda and in Huế",
+      ogDescription: "Find vegetarian food in Huế after visiting Thien Mu Pagoda. Meal service at the pagoda has not been verified.",
       breadcrumb: 'Thien Mu Pagoda → Food → Vegetarian',
-      hero: { kicker: 'Food · Hue', title: 'Vegetarian food near the pagoda', sub: 'Hue is famous for vegetarian cuisine. Around Thien Mu Pagoda there is often vegetarian food on full-moon days, but specific spots are unverified.' },
+      hero: { kicker: 'Food · Hue', title: 'Vegetarian food near the pagoda', sub: "Find vegetarian food in Huế after visiting Thien Mu Pagoda. Meal service at the pagoda has not been verified." },
       heroImage: '/images/thien-mu-main-hall-real.jpg',
       sections: [
-        { type: 'lead', body: 'Vegetarian dining is a Hue specialty. Visitors ask about food at the pagoda, but specific restaurant details are not verified.' },
-        { type: 'info', title: 'Hue vegetarian notes', rows: [
-          { label: 'Full-moon days', value: 'Many places serve vegetarian meals' },
-          { label: 'Dishes', value: 'Diverse, light Hue vegetarian food' },
-          { label: 'At the pagoda', value: 'Specific spot unverified' }
-        ] },
-        { type: 'callout', tone: 'warn', title: 'Not verified', body: 'There is no official source for a vegetarian eatery at the pagoda. Ask management or look around the area.' },
-        { type: 'map', note: 'Find vegetarian spots around the pagoda by name on the map.', query: 'Quán chay gần Chùa Thiên Mụ, Huế' }
+        { type: "lead", body: "Vietnam Tourism describes vegetarian options in Huế. If you need a vegan meal, ask the restaurant about stocks, sauces and ingredients before ordering." },
+        { type: "callout", tone: "info", title: "At the pagoda", body: "No notice from the pagoda was found confirming vegetarian meal service or a full-moon meal schedule." },
+        { type: "map", note: "Search for vegetarian restaurants near the pagoda and confirm directly.", query: "Quán chay gần Chùa Thiên Mụ, Huế" }
       ],
       faqs: [
-        ['Does the pagoda sell meals?', 'Unverified; ask management on arrival.'],
-        ['Where to eat vegetarian nearby?', 'Options around the pagoda; confirm directly.'],
-        ['Which days have meals?', 'Usually full-moon days; specific schedule unverified.']
+        ["Does the pagoda serve vegetarian meals?", "Meal service and its schedule have not been verified. If you need a vegetarian meal, confirm with a restaurant in Huế."]
       ],
       sources: [
+        `<a class="underline" href="${vegetarianGuide}">Vietnam Tourism — vegetarian food guide</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'food/hue-cuisine': {
       path: 'food/hue-cuisine',
@@ -1642,7 +1667,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Midday', body: 'Imperial City before the heat.' },
           { title: 'Afternoon', body: 'Stroll the Perfume River or Dong Ba Market.' }
         ] },
-        { type: 'callout', tone: 'info', title: 'Flexible timing', body: 'Opening hours of each site are unverified; arrange by the actual day.' },
+        { type: 'callout', tone: 'info', title: 'Flexible timing', body: 'Check the Imperial City’s seasonal ticket hours. Ask Thien Mu Pagoda about access for your date.' },
         { type: 'map', note: 'Confirm the route and drop-off by the pagoda name on the map.' }
       ],
       faqs: [
@@ -1651,10 +1676,12 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         ['Time for photos?', 'Yes, morning and afternoon light are nice.']
       ],
       sources: [
+        `<a class="underline" href="${monumentHours}">Hue authorities — seasonal ticket counter and gate hours (Vietnamese)</a>`,
+        `<a class="underline" href="${pagodaListing}">HueTrip — Thien Mu Pagoda listing (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'itineraries/hue-2-day-itinerary': {
       path: 'itineraries/hue-2-day-itinerary',
@@ -1673,7 +1700,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Day 2', body: 'Khiem Lang, Ung Lang, Perfume River stroll.' },
           { title: 'Food', body: 'Save a meal for vegetarian and bun bo Hue.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Tombs have separate tickets', body: 'The tombs have their own tickets (unverified); check the official source.' },
+        { type: 'callout', tone: 'warn', title: 'Tombs have separate tickets', body: 'A single-site ticket for each of the Tu Duc, Khai Dinh or Minh Mang tombs is VND 150,000 per adult and VND 30,000 per child aged 7–12. Choose the ticket that covers your planned stops.' },
         { type: 'map', note: 'Confirm the route between sites on the map.', query: 'Huế, Việt Nam' }
       ],
       faqs: [
@@ -1682,10 +1709,11 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         ['What to eat?', 'Bun bo, vegetarian meals and Hue che.']
       ],
       sources: [
+        `<a class="underline" href="${monumentFees}">National legislation database — Resolution 55/2025/NQ-HĐND (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Hue Monument Complex</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'itineraries/sunset-itinerary': {
       path: 'itineraries/sunset-itinerary',
@@ -1709,14 +1737,16 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       ],
       faqs: [
         ['When is light best?', 'Near sunset, when the light is soft.'],
-        ['Are there evening boat trips?', 'Services exist but confirm; see the river itinerary page.'],
+        ['Are there evening boat trips?', 'Dragon boats operate on the river. Check evening departures with your operator.'],
         ['What to do at night?', 'Hue night market and riverside coffee.']
       ],
       sources: [
+        `<a class="underline" href="${pagodaListing}">HueTrip — Thien Mu Pagoda listing (Vietnamese)</a>`,
+        `<a class="underline" href="${riverService}">Hue City Police — dragon-boat services at Tòa Khâm (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'itineraries/hue-day-trip-from-da-nang': {
       path: 'itineraries/hue-day-trip-from-da-nang',
@@ -1741,13 +1771,14 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       faqs: [
         ['How long from Da Nang?', 'About 2–3 hours depending on road and traffic.'],
         ['Enough time for the pagoda?', 'Yes, 1–2 hours at the pagoda is enough.'],
-        ['Which transport?', 'Private car, coach or a tour all work.']
+        ['Which transport?', 'You can travel by road or check Vietnam Railways’ Huế–Đà Nẵng heritage train. Confirm the timetable and your return trip before booking.']
       ],
       sources: [
+        `<a class="underline" href="${heritageRail}">Vietnam Railways — Huế–Đà Nẵng heritage train (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'stay/where-to-stay-in-hue': {
       path: 'stay/where-to-stay-in-hue',
@@ -1775,25 +1806,26 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         ['What about price?', 'Varied; compare on a booking platform.']
       ],
       sources: [
+        `<a class="underline" href="${lodgingDirectory}">HueTrip — accommodation directory (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'stay/best-hotels-near-pagoda': {
       path: 'stay/best-hotels-near-pagoda',
       subject: null,
       metaTitle: 'Hotels near Thien Mu Pagoda – Area Tips | Hue',
-      metaDescription: 'Hotel areas near Thien Mu Pagoda: west bank of the Perfume River, central Hue. No specific hotel names claimed.',
+      metaDescription: 'Compare the north bank near Thien Mu Pagoda with central Huế and find properties in the HueTrip directory.',
       ogTitle: 'Hotels near Thien Mu Pagoda – Area Tips',
       ogDescription: 'Lodging areas near the pagoda; no specific names claimed.',
       breadcrumb: 'Thien Mu Pagoda → Stay → Near pagoda',
-      hero: { kicker: 'Stay · Hue', title: 'Hotels near the pagoda', sub: 'The west bank of the Perfume River and central Hue are suggestions for staying near Thien Mu Pagoda.' },
+      hero: { kicker: 'Stay · Hue', title: 'Hotels near the pagoda', sub: 'Compare places on the north bank near the pagoda with accommodation in central Huế.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'The pagoda is west of the center, so west-bank riverside hotels are usually convenient.' },
+        { type: 'lead', body: 'The pagoda stands on the north bank of the Perfume River, west of central Huế. Compare actual routes from the property to the pagoda entrance.' },
         { type: 'info', title: 'Lodging notes', rows: [
-          { label: 'West bank', value: 'Near pagoda, river views' },
+          { label: 'North bank', value: 'Near pagoda, river views' },
           { label: 'Center', value: 'Dining and transport handy' },
           { label: 'Confirm', value: 'Compare prices on a platform' }
         ] },
@@ -1801,15 +1833,16 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         { type: 'map', note: 'Find lodging around the pagoda on the map.', query: 'Khách sạn gần Chùa Thiên Mụ, Huế' }
       ],
       faqs: [
-        ['Which area is closest?', 'West bank of the Perfume River, west of center.'],
-        ['Are there hotels right by the pagoda?', 'A few options around the area; compare when booking.'],
+        ['Which area is closest?', 'Look on the north bank of the Perfume River west of central Huế, then check the route from your property.'],
+        ['Are there hotels right by the pagoda?', 'Use HueTrip’s accommodation directory and confirm distance, amenities and price with the property.'],
         ['Book ahead?', 'Yes, especially in peak season.']
       ],
       sources: [
+        `<a class="underline" href="${lodgingDirectory}">HueTrip — accommodation directory (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'stay/is-thien-mu-worth-visiting': {
       path: 'stay/is-thien-mu-worth-visiting',
@@ -1827,7 +1860,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Icon', body: 'The seven-tier Phuoc Duyen Tower is distinctive.' },
           { title: 'Calm', body: 'A living monastic space.' }
         ] },
-        { type: 'callout', tone: 'info', title: 'Practical note', body: 'Pagoda visits are usually free per sources, but hours and conditions are unverified. Pair it with the Citadel or river.' },
+        { type: 'callout', tone: 'info', title: 'Practical note', body: "HueTrip lists 07:30–17:30 and asks visitors to enquire about admission. Confirm with the pagoda for your date." },
         { type: 'map', note: 'Confirm the entrance by the pagoda name on the map.' }
       ],
       faqs: [
@@ -1836,10 +1869,11 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
         ['What to combine with?', 'The Imperial City or a Perfume River boat trip.']
       ],
       sources: [
+        `<a class="underline" href="${pagodaListing}">HueTrip — Thien Mu Pagoda listing (Vietnamese)</a>`,
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
         '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>'
       ],
-      updated: '2026-11-10'
+      updated: '2026-11-26'
     },
     'stay/hue-travel-guide': {
       path: 'stay/hue-travel-guide',
