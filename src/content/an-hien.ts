@@ -7,7 +7,7 @@ const path = `nearby/${anHienSlug}`;
 const name = 'Nhà vườn An Hiên';
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+v%C6%B0%E1%BB%9Dn+An+Hi%C3%AAn%2C+58+Nguy%E1%BB%85n+Ph%C3%BAc+Nguy%C3%AAn%2C+Hu%E1%BA%BF';
 const hueTrip = 'https://huetripo.hue.gov.vn/diem-tham-quan/di-tich/nha-vuon-an-hien-128645';
-const shared = { path, heroImage: null, subject: { name }, updated: '2026-11-26' };
+const shared = { path, heroImage: null, subject: { type: 'TouristAttraction' as const, name }, updated: '2026-11-26' };
 
 export const anHienDocs: Record<Locale, PageDoc> = {
   vi: {

@@ -21,6 +21,10 @@ const rootUrl = root;
 const entityId = `${root}/#attraction`;
 const heroImage = doc.heroImage === undefined ? HERO_IMAGE : doc.heroImage;
 
+const subject = doc.subject === undefined
+  ? { '@type': 'BuddhistTemple', '@id': entityId, name: ATTRACTION.name, address: { '@type': 'PostalAddress', addressLocality: 'Huế', addressCountry: 'VN' } }
+  : doc.subject && { '@type': doc.subject.type, name: doc.subject.name };
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -29,8 +33,15 @@ const jsonLd = {
   name: doc.metaTitle,
   description: doc.metaDescription,
   inLanguage: locale,
-  about: doc.subject ? { '@type': 'TouristAttraction', name: doc.subject.name } : { '@type': 'BuddhistTemple', '@id': entityId, name: ATTRACTION.name, address: { '@type': 'PostalAddress', addressLocality: 'Huế', addressCountry: 'VN' } }
+  ...(subject && { about: subject })
 };
+
+function mapUrl(section: { url?: string; query?: string }) {
+  const query = section.query ?? doc?.subject?.mapQuery;
+  return section.url ?? (query
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+    : ATTRACTION.mapsUrl);
+}
 
 const crumbs = doc.breadcrumb.split('→').map((s) => s.trim());
 const homeHref = pagePath(locale);
@@ -173,7 +184,7 @@ const faqLd = doc.faqs
               <div class="rounded-[2rem] border border-white/30 p-7">
                 <h2 class="text-2xl">{locale === 'vi' ? 'Bản đồ tham khảo' : 'Map reference'}</h2>
                 {s.note && <p class="mt-4 leading-7 text-white/78">{s.note}</p>}
-                <a class="mt-6 inline-block rounded-full bg-[#f5efe2] px-6 py-3 font-semibold text-[#16231c]" href={s.url ?? ATTRACTION.mapsUrl} target="_blank" rel="noopener noreferrer">{locale === 'vi' ? 'Mở Google Maps' : 'Open Google Maps'} ↗</a>
+                <a class="mt-6 inline-block rounded-full bg-[#f5efe2] px-6 py-3 font-semibold text-[#16231c]" href={mapUrl(s)} target="_blank" rel="noopener noreferrer">{locale === 'vi' ? 'Mở Google Maps' : 'Open Google Maps'} ↗</a>
               </div>
             </div>
           </section>

@@ -1,5 +1,6 @@
 ﻿import type { Locale } from '../i18n';
 import { anHienDocs, anHienSlug } from './an-hien';
+import { hueMonuments, hueTickets, hueTouristMap, nearbyPlaces } from './nearby-places';
 import { extraPageDocs } from './pages-extra';
 
 export type PageSection =
@@ -9,7 +10,13 @@ export type PageSection =
   | { type: 'info'; title?: string; rows: { label: string; value: string }[] }
   | { type: 'steps'; kicker?: string; title?: string; items: { title: string; body: string }[] }
   | { type: 'callout'; tone?: 'info' | 'warn'; title?: string; body: string }
-  | { type: 'map'; note?: string; url?: string };
+  | { type: 'map'; note?: string; url?: string; query?: string };
+
+export interface PageSubject {
+  type: 'TouristAttraction' | 'Place' | 'BodyOfWater';
+  name: string;
+  mapQuery?: string;
+}
 
 export interface PageDoc {
   path: string;
@@ -20,7 +27,7 @@ export interface PageDoc {
   breadcrumb: string;
   hero: { kicker: string; title: string; sub: string };
   heroImage?: string | null;
-  subject?: { name: string };
+  subject?: PageSubject | null;
   sections: PageSection[];
   faqs?: [string, string][];
   sources?: string[];
@@ -127,23 +134,23 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
       sections: [
         { type: 'lead', body: 'Chùa cách trung tâm Huế một đoạn ngắn về phía tây, ven sông Hương. Không hứa thời gian hay khoảng cách cố định từ mọi điểm; hãy xác nhận lối vào và điểm trả khách với nhà cung cấp.' },
         { type: 'steps', kicker: 'Từ các điểm xuất phát', title: 'Ba lộ trình thường gặp', items: [
-          { title: 'Từ Kinh thành Huế', body: 'Di chuyển về phía tây qua cầu Trường Tiền và men theo sông Hương đến đồi Hà Khê. Hỏi tài xế điểm trả khách gần cổng chùa.' },
+          { title: 'Từ Kinh thành Huế', body: 'Di chuyển về phía tây men theo bờ bắc sông Hương đến đồi Hà Khê. Hỏi tài xế điểm trả khách gần cổng chùa.' },
           { title: 'Từ ga Huế', body: 'Ga nằm gần trung tâm; đi taxi hoặc xe máy về phía tây nam dọc sông Hương đến chùa. Xác nhận giá trước khi lên xe.' },
           { title: 'Từ trung tâm thành phố', body: 'Các khách sạn khu vực trung tâm thường cách chùa một quãng ngắn; taxi, Grab, xe máy hoặc xe đạp đều tiếp cận được.' }
         ] },
         { type: 'cards', kicker: 'Lựa chọn phương tiện', title: 'Cách di chuyển', items: [
           { title: 'Taxi / Grab', body: 'Thuận tiện nhất; thỏa thuận hoặc xem giá trên ứng dụng, xác nhận điểm trả khách gần cổng chùa.' },
-          { title: 'Xe máy / xe đạp', body: 'Linh hoạt, phù hợp đi qua cầu Trường Tiền và ven sông. Chú ý gửi xe và an toàn.' },
+          { title: 'Xe máy / xe đạp', body: 'Có thể đi dọc bờ bắc sông Hương từ Đại Nội. Chú ý gửi xe và an toàn.' },
           { title: 'Thuyền sông Hương', body: 'Bến sông của chùa xuất hiện trong tư liệu du lịch số; hỏi nhà cung cấp về chuyến, giá và điều kiện, không mặc định có chuyến hằng ngày.' }
         ] },
         { type: 'callout', tone: 'info', title: 'Xác nhận lối vào', body: 'Maps ghi Kim Long, Huế là tham chiếu khu vực, không phải địa chỉ bưu chính hay cổng vào chính xác. Tìm theo tên chùa và xác nhận điểm đến với đơn vị vận chuyển.' },
         { type: 'map', note: 'Mở Google Maps theo tên chùa để xem lối vào và tuyến đường thực tế.' }
       ],
       faqs: [
-        ['Từ Kinh thành Huế đi sao?', 'Di chuyển về phía tây qua cầu Trường Tiền và men theo sông Hương đến đồi Hà Khê. Xác nhận điểm trả khách gần cổng chùa với tài xế.'],
+        ['Từ Kinh thành Huế đi sao?', 'Di chuyển về phía tây men theo bờ bắc sông Hương đến đồi Hà Khê. Xác nhận điểm trả khách gần cổng chùa với tài xế.'],
         ['Từ ga Huế đi sao?', 'Ga gần trung tâm; đi taxi hoặc xe máy về phía tây nam dọc sông Hương. Xác nhận giá trước khi lên xe.'],
         ['Có đi thuyền được không?', 'Bến sông chùa có trong tư liệu du lịch số. Hỏi nhà cung cấp về chuyến, giá và điều kiện; không mặc định có chuyến hằng ngày.'],
-        ['Có nên tự lái xe máy?', 'Có, linh hoạt qua cầu Trường Tiền và ven sông. Chú ý gửi xe và an toàn giao thông.']
+        ['Có nên tự lái xe máy?', 'Có thể đi theo đường ven sông; chọn lộ trình phù hợp điểm xuất phát. Chú ý gửi xe và an toàn giao thông.']
       ],
       sources: [
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí, tháp và bối cảnh lịch sử</a>',
@@ -275,15 +282,16 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'nearby/hue-imperial-city': {
       path: 'nearby/hue-imperial-city',
-      metaTitle: 'Kinh thành Huế – Gần Chùa Thiên Mụ | Cẩm nang',
-      metaDescription: 'Kinh thành Huế, di sản UNESCO, kết hợp tự nhiên với Chùa Thiên Mụ. Tìm hiểu điểm nhấn, cách đi và gộp hai nơi.',
-      ogTitle: 'Kinh thành Huế – Gần Chùa Thiên Mụ',
-      ogDescription: 'Di sản UNESCO, Kinh thành Huế là di tích riêng, thường được kết hợp với Chùa Thiên Mụ trong hành trình Huế.',
-      breadcrumb: 'Chùa Thiên Mụ → Lân cận → Kinh thành Huế',
-      hero: { kicker: 'Lân cận · Huế', title: 'Kinh thành Huế', sub: 'Di sản UNESCO và di tích riêng, thường được gộp với Chùa Thiên Mụ trong hành trình Huế. Kiểm tra vé, giờ và lối vào riêng của nó.' },
+      subject: nearbyPlaces.imperialCity,
+      metaTitle: 'Đại Nội Huế – Gần Chùa Thiên Mụ | Cẩm nang',
+      metaDescription: 'Ghé Đại Nội Huế qua Ngọ Môn: xem điểm nhấn của Hoàng thành, nơi tra vé và cách đi từ Chùa Thiên Mụ.',
+      ogTitle: 'Đại Nội Huế – Gần Chùa Thiên Mụ',
+      ogDescription: 'Đại Nội là một phần của Quần thể di tích Cố đô Huế. Tìm Ngọ Môn và đối chiếu vé trước chuyến đi.',
+      breadcrumb: 'Chùa Thiên Mụ → Lân cận → Hoàng thành Huế',
+      hero: { kicker: 'Lân cận · Huế', title: 'Hoàng thành Huế (Đại Nội)', sub: 'Từ Ngọ Môn đến điện Thái Hòa, Đại Nội là một điểm tham quan riêng ở bờ bắc sông Hương.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'Kinh thành Huế là trung tâm của cố đô, thuộc quần thể di sản UNESCO. Đây là di tích riêng, không thuộc khuôn viên chùa; hãy kiểm tra vé, giờ và lộ trình riêng.' },
+        { type: 'lead', body: 'Hoàng thành Huế nằm bên trong Kinh thành và thuộc Quần thể di tích Cố đô Huế được UNESCO ghi danh. Đây là di tích riêng, không thuộc khuôn viên chùa; hãy kiểm tra vé, giờ và lộ trình riêng.' },
         { type: 'info', title: 'Thông tin cơ bản', rows: [
           { label: 'Di sản', value: 'UNESCO (Quần thể di tích Cố đô Huế)' },
           { label: 'Vé', value: 'Riêng — chưa xác minh, xem nguồn chính thức' },
@@ -302,17 +310,20 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Chiều', body: 'Thăm Chùa Thiên Mụ và bờ sông.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Vé và giờ riêng', body: 'Kinh thành có vé, giờ và quy định riêng, độc lập với chùa. Kiểm tra nguồn chính thức hoặc tại chỗ trước khi đi.' },
-        { type: 'map', note: 'Tìm Kinh thành Huế trên bản đồ; xác nhận cổng vào và vé riêng.' }
+        { type: 'map', note: 'Tìm Ngọ Môn ở phía nam Hoàng thành (Đại Nội). Xác nhận cổng đón khách và vé với Trung tâm Bảo tồn.' }
       ],
       faqs: [
         ['Kinh thành có gần chùa không?', 'Một khoảng ngắn về phía đông qua trung tâm Huế; thường gộp chung một hành trình.'],
         ['Có cần vé riêng không?', 'Có. Kinh thành có vé riêng, chưa xác minh tại đây; xem nguồn chính thức.'],
-        ['Đi từ chùa sao?', 'Đi về phía đông dọc sông Hương qua cầu Trường Tiền; taxi hoặc xe máy đều được.'],
+        ['Đi từ chùa sao?', 'Đi về phía đông dọc bờ bắc sông Hương, tìm Ngọ Môn ở phía nam Hoàng thành. Xác nhận cổng đang đón khách trước khi đi.'],
         ['Mất bao lâu?', 'Kinh thành rộng; thường nửa ngày. Giờ cố định chưa xác minh.']
       ],
       sources: [
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí, tháp và bối cảnh lịch sử</a>',
-        '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Quần thể di tích Cố đô Huế</a>'
+        '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Quần thể di tích Cố đô Huế</a>',
+        `<a class="underline" href="${hueMonuments}">Cục Di sản văn hóa — Hoàng thành và Ngọ Môn</a>`,
+        `<a class="underline" href="${hueTickets}">Trung tâm Bảo tồn — vé tham quan Đại Nội</a>`,
+        `<a class="underline" href="${hueTouristMap}">Du lịch Huế — bản đồ bờ bắc sông Hương</a>`
       ],
       updated: '2026-11-10'
     },
@@ -451,20 +462,20 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
       sections: [
         { type: 'lead', body: 'The pagoda is a short distance west of central Huế, along the Perfume River. No fixed journey time or distance is promised from every point; confirm the entrance and drop-off with your provider.' },
         { type: 'steps', kicker: 'From common start points', title: 'Three typical routes', items: [
-          { title: 'From Hue Imperial City', body: 'Head west across Trường Tiền Bridge and follow the Perfume River to Hà Khê Hill. Ask the driver for the drop-off near the pagoda gate.' },
+          { title: 'From Hue Imperial City', body: 'Head west along the north bank of the Perfume River to Hà Khê Hill. Ask the driver for the drop-off near the pagoda gate.' },
           { title: 'From Hue train station', body: 'The station is near the centre; take a taxi or motorbike southwest along the river to the pagoda. Agree on price before boarding.' },
           { title: 'From the city centre', body: 'Hotels in the centre are a short distance away; taxi, Grab, motorbike or bicycle all reach the pagoda.' }
         ] },
         { type: 'cards', kicker: 'Transport options', title: 'How to travel', items: [
           { title: 'Taxi / Grab', body: 'Most convenient; agree or check the app price and confirm the drop-off near the gate.' },
-          { title: 'Motorbike / bicycle', body: 'Flexible, good via Trường Tiền Bridge and the riverside. Mind parking and safety.' },
+          { title: 'Motorbike / bicycle', body: 'From the Imperial City, follow the north-bank riverside roads. Mind parking and safety.' },
           { title: 'Perfume River boat', body: 'The pagoda\'s river landing appears in the digital tourism record; ask a provider about departures, price and conditions — do not assume daily operation.' }
         ] },
         { type: 'callout', tone: 'info', title: 'Confirm the entrance', body: 'Maps lists Kim Long, Huế as a place reference, not a verified postal address or exact entrance. Search by the pagoda\'s name and confirm the destination with your transport provider.' },
         { type: 'map', note: 'Open Google Maps by the pagoda\'s name to see the entrance and actual route.' }
       ],
       faqs: [
-        ['How do I get there from the Imperial City?', 'Head west across Trường Tiền Bridge and follow the Perfume River to Hà Khê Hill. Confirm the drop-off near the gate with your driver.'],
+        ['How do I get there from the Imperial City?', 'Head west along the north bank of the Perfume River to Hà Khê Hill. Confirm the drop-off near the gate with your driver.'],
         ['From the train station?', 'The station is near the centre; take a taxi or motorbike southwest along the river. Agree on price before boarding.'],
         ['Can I take a boat?', 'The pagoda\'s river landing is in the digital tourism record. Ask a provider about departures, price and conditions; do not assume daily operation.'],
         ['Should I ride a motorbike myself?', 'Yes, flexible via the bridge and riverside. Mind parking and traffic safety.']
@@ -599,12 +610,13 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'nearby/hue-imperial-city': {
       path: 'nearby/hue-imperial-city',
+      subject: nearbyPlaces.imperialCity,
       metaTitle: 'Hue Imperial City – Near Thien Mu Pagoda | Visitor Guide',
-      metaDescription: 'The Hue Imperial City, a UNESCO World Heritage site, pairs naturally with Thien Mu Pagoda. Read about its highlights, access and how to combine the two.',
+      metaDescription: 'Visit Hue Imperial City via Ngọ Môn. See the highlights, find official admission information and plan the route from Thien Mu Pagoda.',
       ogTitle: 'Hue Imperial City – Near Thien Mu Pagoda',
-      ogDescription: 'A UNESCO World Heritage site, the Imperial City is a separate monument that pairs conveniently with Thien Mu Pagoda in a Hue itinerary.',
+      ogDescription: 'Hue Imperial City is part of the UNESCO-listed Complex of Hué Monuments. Locate Ngọ Môn and check admission before visiting.',
       breadcrumb: 'Thien Mu Pagoda → Nearby → Hue Imperial City',
-      hero: { kicker: 'Nearby · Hue', title: 'Hue Imperial City', sub: 'A UNESCO World Heritage site and a separate monument, often paired with Thien Mu Pagoda in a Hue itinerary. Check its own tickets, hours and access.' },
+      hero: { kicker: 'Nearby · Hue', title: 'Hue Imperial City', sub: 'From Ngọ Môn to Thái Hòa Palace, the Imperial City is a separate stop on the north bank of the Perfume River.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
         { type: 'lead', body: 'The Hue Imperial City is the heart of the former capital, part of the UNESCO World Heritage complex. It is a separate site, not part of the pagoda compound; check its own tickets, hours and route.' },
@@ -626,17 +638,20 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Afternoon', body: 'Visit Thien Mu Pagoda and the riverside.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Separate tickets and hours', body: 'The Imperial City has its own tickets, hours and rules, independent of the pagoda. Check the official source or on site before going.' },
-        { type: 'map', note: 'Find the Hue Imperial City on the map; confirm its entrance and separate ticket.' }
+        { type: 'map', note: 'Locate Ngọ Môn on the south side of the Imperial City. Confirm visitor entrances and admission with the conservation centre.' }
       ],
       faqs: [
         ['Is the Imperial City near the pagoda?', 'A short distance east via central Huế; often combined in one itinerary.'],
         ['Does it need a separate ticket?', 'Yes. The Imperial City has its own ticket, unverified here; check the official source.'],
-        ['How do I get from the pagoda?', 'Travel east along the Perfume River across Trường Tiền Bridge; taxi or motorbike both work.'],
+        ['How do I get from the pagoda?', 'Follow the north bank of the Perfume River east to Ngọ Môn, the south gate of the Imperial City. Check which gate is accepting visitors before setting out.'],
         ['How long to visit?', 'The citadel is large; usually half a day. Fixed hours were not verified.']
       ],
       sources: [
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location, tower and historical setting</a>',
-        '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Complex of Hué Monuments</a>'
+        '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Complex of Hué Monuments</a>',
+        `<a class="underline" href="${hueMonuments}">Department of Cultural Heritage — Imperial City and Ngọ Môn (Vietnamese)</a>`,
+        `<a class="underline" href="${hueTickets}">Hue Monuments Conservation Centre — Imperial City admission</a>`,
+        `<a class="underline" href="${hueTouristMap}">Hue Tourism — map of the north bank</a>`
       ],
       updated: '2026-11-10'
     },

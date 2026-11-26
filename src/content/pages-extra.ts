@@ -1,5 +1,8 @@
 ﻿import type { Locale } from '../i18n';
 import type { PageDoc } from './pages';
+import { dongBaSource, hueMonuments, hueTickets, nearbyPlaces } from './nearby-places';
+
+const daNangHueDirections = 'https://www.google.com/maps/dir/?api=1&origin=Da+Nang%2C+Vietnam&destination=Hue%2C+Vietnam';
 
 export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
   vi: {
@@ -35,6 +38,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'best-time-to-visit-hue': {
       path: 'best-time-to-visit-hue',
+      subject: null,
       metaTitle: 'Thời điểm đẹp nhất đến Huế & Chùa Thiên Mụ | Du lịch',
       metaDescription: 'Nên đi Huế và Chùa Thiên Mụ khi nào: mùa khô tháng 2–8, sáng sớm và chiều muộn đẹp nhất. Lưu ý mùa mưa và lễ hội.',
       ogTitle: 'Thời điểm đẹp nhất đến Huế & Chùa Thiên Mụ',
@@ -420,6 +424,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'nearby/tomb-of-tu-duc': {
       path: 'nearby/tomb-of-tu-duc',
+      subject: nearbyPlaces.tuDuc,
       metaTitle: 'Khiêm Lăng (Vua Tự Đức) gần Chùa Thiên Mụ | Huế',
       metaDescription: 'Khiêm Lăng – lăng Tự Đức, di sản Huế gần Chùa Thiên Mụ. Tìm hiểu vị trí, cảnh quan và lưu ý vé/giờ chưa xác minh.',
       ogTitle: 'Khiêm Lăng (Vua Tự Đức) gần Chùa Thiên Mụ',
@@ -449,12 +454,15 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       ],
       sources: [
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Quần thể di tích Cố đô Huế</a>',
-        '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>'
+        '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
+        `<a class="underline" href="${hueMonuments}">Cục Di sản văn hóa — hồ sơ lăng tẩm</a>`,
+        `<a class="underline" href="${hueTickets}">Trung tâm Bảo tồn — vé tham quan các lăng</a>`
       ],
       updated: '2026-11-10'
     },
     'nearby/tomb-of-khai-dinh': {
       path: 'nearby/tomb-of-khai-dinh',
+      subject: nearbyPlaces.khaiDinh,
       metaTitle: 'Ứng Lăng (Vua Khải Định) gần Chùa Thiên Mụ | Huế',
       metaDescription: 'Ứng Lăng – lăng Khải Định, di sản Huế gần Chùa Thiên Mụ. Kiến trúc pha trộn Đông Tây; vé/giờ chưa xác minh.',
       ogTitle: 'Ứng Lăng (Vua Khải Định) gần Chùa Thiên Mụ',
@@ -484,12 +492,15 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       ],
       sources: [
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Quần thể di tích Cố đô Huế</a>',
-        '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>'
+        '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
+        `<a class="underline" href="${hueMonuments}">Cục Di sản văn hóa — hồ sơ lăng tẩm</a>`,
+        `<a class="underline" href="${hueTickets}">Trung tâm Bảo tồn — vé tham quan các lăng</a>`
       ],
       updated: '2026-11-10'
     },
     'nearby/tomb-of-minh-mang': {
       path: 'nearby/tomb-of-minh-mang',
+      subject: nearbyPlaces.minhMang,
       metaTitle: 'Hiếu Lăng (Vua Minh Mạng) gần Chùa Thiên Mụ | Huế',
       metaDescription: 'Hiếu Lăng – lăng Minh Mạng, di sản Huế gần Chùa Thiên Mụ. Bố cục hài hòa giữa hồ và đồi; vé/giờ chưa xác minh.',
       ogTitle: 'Hiếu Lăng (Vua Minh Mạng) gần Chùa Thiên Mụ',
@@ -519,12 +530,15 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       ],
       sources: [
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Quần thể di tích Cố đô Huế</a>',
-        '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>'
+        '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
+        `<a class="underline" href="${hueMonuments}">Cục Di sản văn hóa — hồ sơ lăng tẩm</a>`,
+        `<a class="underline" href="${hueTickets}">Trung tâm Bảo tồn — vé tham quan các lăng</a>`
       ],
       updated: '2026-11-10'
     },
     'nearby/dong-ba-market': {
       path: 'nearby/dong-ba-market',
+      subject: nearbyPlaces.dongBa,
       metaTitle: 'Chợ Đông Ba gần Chùa Thiên Mụ | Ẩm thực & mua sắm Huế',
       metaDescription: 'Chợ Đông Ba – chợ truyền thống Huế gần Chùa Thiên Mụ. Mua sắm, ẩm thực đường phố và đặc sản; giờ chưa xác minh.',
       ogTitle: 'Chợ Đông Ba gần Chùa Thiên Mụ | Ẩm thực & mua sắm',
@@ -549,12 +563,14 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       ],
       sources: [
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — vị trí và bối cảnh</a>',
-        '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>'
+        '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Huế — tư liệu du lịch số</a>',
+        `<a class="underline" href="${dongBaSource}">HueTrip — địa chỉ và lịch sử chợ Đông Ba</a>`
       ],
       updated: '2026-11-10'
     },
     'nearby/perfume-river': {
       path: 'nearby/perfume-river',
+      subject: nearbyPlaces.perfumeRiver,
       metaTitle: 'Sông Hương & Chùa Thiên Mụ – Cảnh quan Huế | Du lịch',
       metaDescription: 'Sông Hương chảy qua Chùa Thiên Mụ: ngắm cảnh từ thuyền, bờ sông và hoàng hôn. Tìm hiểu giá trị cảnh quan sông.',
       ogTitle: 'Sông Hương & Chùa Thiên Mụ – Cảnh quan Huế',
@@ -570,7 +586,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Âm nhạc', body: 'Ca Huế trên sông vào một số dịp.' }
         ] },
         { type: 'callout', tone: 'info', title: 'Thuyền chưa mặc định', body: 'Dịch vụ thuyền cần xác nhận với nhà cung cấp; xem trang hành trình sông.' },
-        { type: 'map', note: 'Xác nhận bến sông theo tên chùa trên bản đồ.' }
+        { type: 'map', note: 'Xem đoạn sông Hương qua Huế. Nếu đi thuyền, xác nhận tên bến và điểm hẹn với đơn vị vận chuyển.' }
       ],
       faqs: [
         ['Sông Hương ở đâu?', 'Chảy qua trung tâm và chân đồi Hà Khê, bên chùa.'],
@@ -600,7 +616,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { label: 'Tại chùa', value: 'Chưa xác minh quán cụ thể' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Chưa xác minh', body: 'Không có nguồn chính thức về quán ăn chay tại chùa. Hãy hỏi ban quản lý hoặc tìm quanh khu vực.' },
-        { type: 'map', note: 'Tìm quán chay quanh chùa theo tên trên bản đồ.' }
+        { type: 'map', note: 'Tìm quán chay quanh chùa theo tên trên bản đồ.', query: 'Quán chay gần Chùa Thiên Mụ, Huế' }
       ],
       faqs: [
         ['Chùa có bán cơm chay không?', 'Chưa xác minh; hỏi ban quản lý khi đến.'],
@@ -615,6 +631,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'food/hue-cuisine': {
       path: 'food/hue-cuisine',
+      subject: null,
       metaTitle: 'Ẩm thực Huế – Món phải thử gần Chùa Thiên Mụ | Du lịch',
       metaDescription: 'Ẩm thực Huế: bún bò Huế, bánh bèo, chè, cơm chay. Gợi ý món và lưu ý quán chưa xác minh.',
       ogTitle: 'Ẩm thực Huế – Món phải thử gần Chùa Thiên Mụ',
@@ -630,7 +647,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Chè Huế', body: 'Nhiều loại chè ngọt thanh.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Quán chưa xác minh', body: 'Tên quán cụ thể không được liệt kê để tránh xác nhận sai. Hãy tìm quanh chợ Đông Ba và trung tâm.' },
-        { type: 'map', note: 'Tìm quán ăn quanh chùa và chợ Đông Ba trên bản đồ.' }
+        { type: 'map', note: 'Tìm quán ăn quanh chợ Đông Ba trên bản đồ.', query: 'Quán ăn gần Chợ Đông Ba, Huế' }
       ],
       faqs: [
         ['Món nào phải thử?', 'Bún bò Huế, bánh bèo, chè và cơm chay.'],
@@ -645,6 +662,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'food/coffee-by-perfume-river': {
       path: 'food/coffee-by-perfume-river',
+      subject: null,
       metaTitle: 'Cà phê bờ sông Hương gần Chùa Thiên Mụ | Huế',
       metaDescription: 'Cà phê bờ sông Hương: không gian thư giãn ngắm chùa và sông. Quán cụ thể chưa xác minh, hãy tìm theo tên trên bản đồ.',
       ogTitle: 'Cà phê bờ sông Hương gần Chùa Thiên Mụ',
@@ -660,7 +678,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Yên tĩnh', body: 'Tránh giờ đông nếu muốn vắng.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Quán chưa xác minh', body: 'Không liệt kê tên quán cụ thể để tránh xác nhận sai; hãy tìm theo tên trên bản đồ.' },
-        { type: 'map', note: 'Tìm quán cà phê bờ sông Hương trên bản đồ.' }
+        { type: 'map', note: 'Tìm quán cà phê bờ sông Hương trên bản đồ.', query: 'Quán cà phê ven sông Hương, Huế' }
       ],
       faqs: [
         ['Có quán cà phê sông không?', 'Nhiều quán ven sông; tìm theo tên trên bản đồ.'],
@@ -675,6 +693,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'itineraries/half-day-hue': {
       path: 'itineraries/half-day-hue',
+      subject: null,
       metaTitle: 'Lịch trình nửa ngày Huế – Chùa Thiên Mụ & cố đô | Du lịch',
       metaDescription: 'Lộ trình nửa ngày Huế: Chùa Thiên Mụ, Kinh thành và sông Hương. Gợi ý trình tự và thời gian linh hoạt.',
       ogTitle: 'Lịch trình nửa ngày Huế – Chùa Thiên Mụ & cố đô',
@@ -705,6 +724,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'itineraries/hue-2-day-itinerary': {
       path: 'itineraries/hue-2-day-itinerary',
+      subject: null,
       metaTitle: 'Lịch trình 2 ngày Huế – Chùa, lăng tẩm & sông Hương | Du lịch',
       metaDescription: 'Lộ trình 2 ngày Huế: Chùa Thiên Mụ, các lăng tẩm, Kinh thành và ẩm thực. Gợi ý chia ngày linh hoạt.',
       ogTitle: 'Lịch trình 2 ngày Huế – Chùa, lăng tẩm & sông Hương',
@@ -720,7 +740,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Ẩm thực', body: 'Dành bữa chay và bún bò Huế.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Vé lăng riêng', body: 'Các lăng có vé riêng chưa xác minh; xem nguồn chính thức.' },
-        { type: 'map', note: 'Xác nhận tuyến giữa các điểm trên bản đồ.' }
+        { type: 'map', note: 'Xác nhận tuyến giữa các điểm trên bản đồ.', query: 'Huế, Việt Nam' }
       ],
       faqs: [
         ['2 ngày có đủ?', 'Đủ cho chùa, lăng và ẩm thực chính.'],
@@ -735,6 +755,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'itineraries/sunset-itinerary': {
       path: 'itineraries/sunset-itinerary',
+      subject: null,
       metaTitle: 'Lộ trình hoàng hôn Huế – Chùa Thiên Mụ & sông Hương | Du lịch',
       metaDescription: 'Lộ trình chiều tà Huế: Chùa Thiên Mụ, bờ sông Hương và chợ đêm. Gợi ý ngắm hoàng hôn bên chùa.',
       ogTitle: 'Lộ trình hoàng hôn Huế – Chùa Thiên Mụ & sông Hương',
@@ -765,6 +786,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'itineraries/hue-day-trip-from-da-nang': {
       path: 'itineraries/hue-day-trip-from-da-nang',
+      subject: null,
       metaTitle: 'Đi Huế trong ngày từ Đà Nẵng – Chùa Thiên Mụ | Du lịch',
       metaDescription: 'Lộ trình Huế một ngày từ Đà Nẵng: đường đi, chùa, kinh thành và về lại. Gợi ý thời gian và phương tiện.',
       ogTitle: 'Đi Huế trong ngày từ Đà Nẵng – Chùa Thiên Mụ',
@@ -780,7 +802,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Chiều', body: 'Trở lại Đà Nẵng trước tối.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Thời gian di chuyển', body: 'Giờ di chuyển thay đổi theo giao thông; không hứa lịch cố định.' },
-        { type: 'map', note: 'Xác nhận tuyến đường Đà Nẵng – Huế trên bản đồ.' }
+        { type: 'map', note: 'Xem tuyến Đà Nẵng – Huế; chọn lại điểm đón và điểm trả phù hợp.', url: daNangHueDirections }
       ],
       faqs: [
         ['Mất bao lâu đi Đà Nẵng?', 'Khoảng 2–3 giờ tùy đường và giao thông.'],
@@ -795,6 +817,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'stay/where-to-stay-in-hue': {
       path: 'stay/where-to-stay-in-hue',
+      subject: null,
       metaTitle: 'Nên ở đâu khi đi Huế – Khu vực & gợi ý | Du lịch',
       metaDescription: 'Nên ở khu vực nào khi đi Huế: trung tâm, bờ sông Hương hay gần chùa. Gợi ý chọn nơi ở, không xác nhận khách sạn cụ thể.',
       ogTitle: 'Nên ở đâu khi đi Huế – Khu vực & gợi ý',
@@ -810,7 +833,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Gần chùa', body: 'Tiện nếu ưu tiên Chùa Thiên Mụ.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Không xác nhận cụ thể', body: 'Trang không liệt kê tên khách sạn cụ thể để tránh xác nhận sai. Hãy so sánh trên nền tảng đặt phòng.' },
-        { type: 'map', note: 'Tìm khu vực lưu trú theo tên chùa trên bản đồ.' }
+        { type: 'map', note: 'So sánh các khu vực lưu trú ở Huế trên bản đồ.', query: 'Khách sạn ở Huế' }
       ],
       faqs: [
         ['Nên ở khu nào?', 'Trung tâm hoặc bờ sông tùy sở thích.'],
@@ -825,6 +848,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'stay/best-hotels-near-pagoda': {
       path: 'stay/best-hotels-near-pagoda',
+      subject: null,
       metaTitle: 'Khách sạn gần Chùa Thiên Mụ – Gợi ý khu vực | Huế',
       metaDescription: 'Gợi ý khu vực khách sạn gần Chùa Thiên Mụ: bờ tây sông Hương, trung tâm Huế. Không xác nhận tên khách sạn cụ thể.',
       ogTitle: 'Khách sạn gần Chùa Thiên Mụ – Gợi ý khu vực',
@@ -840,7 +864,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { label: 'Xác nhận', value: 'So sánh giá trên nền tảng' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Không xác nhận cụ thể', body: 'Trang không nêu tên khách sạn để tránh xác nhận sai. Hãy tự so sánh.' },
-        { type: 'map', note: 'Tìm nơi lưu trú quanh chùa trên bản đồ.' }
+        { type: 'map', note: 'Tìm nơi lưu trú quanh chùa trên bản đồ.', query: 'Khách sạn gần Chùa Thiên Mụ, Huế' }
       ],
       faqs: [
         ['Khu nào gần chùa nhất?', 'Bờ tây sông Hương, phía tây trung tâm.'],
@@ -885,6 +909,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'stay/hue-travel-guide': {
       path: 'stay/hue-travel-guide',
+      subject: null,
       metaTitle: 'Cẩm nang du lịch Huế – Tổng quan & kết hợp Chùa Thiên Mụ | Huế',
       metaDescription: 'Cẩm nang Huế: thời điểm, di chuyển, điểm chính và cách gộp Chùa Thiên Mụ. Tổng quan cho chuyến đi đầu tiên.',
       ogTitle: 'Cẩm nang du lịch Huế – Tổng quan & kết hợp Chùa Thiên Mụ',
@@ -900,7 +925,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Ẩm thực', body: 'Bún bò, cơm chay và chè Huế.' }
         ] },
         { type: 'callout', tone: 'info', title: 'Di chuyển', body: 'Taxi, Grab, xe máy hoặc thuyền sông đều dùng được; xác nhận lối vào chùa theo tên trên bản đồ.' },
-        { type: 'map', note: 'Xem tổng quan các điểm trên bản đồ Huế.' }
+        { type: 'map', note: 'Xem tổng quan các điểm trên bản đồ Huế.', query: 'Huế, Việt Nam' }
       ],
       faqs: [
         ['Mấy ngày ở Huế?', '2–3 ngày đủ cho chùa, lăng và ẩm thực.'],
@@ -947,6 +972,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'best-time-to-visit-hue': {
       path: 'best-time-to-visit-hue',
+      subject: null,
       metaTitle: 'Best Time to Visit Hue & Thien Mu Pagoda | Travel',
       metaDescription: 'When to visit Hue and Thien Mu Pagoda: dry season Feb–Aug, early morning and late afternoon are best. Note the rainy season and festivals.',
       ogTitle: 'Best Time to Visit Hue & Thien Mu Pagoda',
@@ -1332,6 +1358,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'nearby/tomb-of-tu-duc': {
       path: 'nearby/tomb-of-tu-duc',
+      subject: nearbyPlaces.tuDuc,
       metaTitle: 'Tomb of Tu Duc (Khiem Lang) near Thien Mu Pagoda | Hue',
       metaDescription: 'Khiem Lang – Emperor Tu Duc’s tomb, a Hue heritage site near Thien Mu Pagoda. Location, scenery and separate ticket/hours (unverified).',
       ogTitle: 'Tomb of Tu Duc (Khiem Lang) near Thien Mu Pagoda',
@@ -1361,12 +1388,15 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       ],
       sources: [
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Hue Monument Complex</a>',
-        '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>'
+        '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
+        `<a class="underline" href="${hueMonuments}">Department of Cultural Heritage — royal tombs (Vietnamese)</a>`,
+        `<a class="underline" href="${hueTickets}">Hue Monuments Conservation Centre — tomb admission</a>`
       ],
       updated: '2026-11-10'
     },
     'nearby/tomb-of-khai-dinh': {
       path: 'nearby/tomb-of-khai-dinh',
+      subject: nearbyPlaces.khaiDinh,
       metaTitle: 'Tomb of Khai Dinh (Ung Lang) near Thien Mu Pagoda | Hue',
       metaDescription: 'Ung Lang – Emperor Khai Dinh’s tomb, a Hue heritage site near Thien Mu Pagoda. East–West blended architecture; ticket/hours unverified.',
       ogTitle: 'Tomb of Khai Dinh (Ung Lang) near Thien Mu Pagoda',
@@ -1396,12 +1426,15 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       ],
       sources: [
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Hue Monument Complex</a>',
-        '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>'
+        '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
+        `<a class="underline" href="${hueMonuments}">Department of Cultural Heritage — royal tombs (Vietnamese)</a>`,
+        `<a class="underline" href="${hueTickets}">Hue Monuments Conservation Centre — tomb admission</a>`
       ],
       updated: '2026-11-10'
     },
     'nearby/tomb-of-minh-mang': {
       path: 'nearby/tomb-of-minh-mang',
+      subject: nearbyPlaces.minhMang,
       metaTitle: 'Tomb of Minh Mang (Hieu Lang) near Thien Mu Pagoda | Hue',
       metaDescription: 'Hieu Lang – Emperor Minh Mang’s tomb, a Hue heritage site near Thien Mu Pagoda. Balanced layout between lake and hill; ticket/hours unverified.',
       ogTitle: 'Tomb of Minh Mang (Hieu Lang) near Thien Mu Pagoda',
@@ -1431,12 +1464,15 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       ],
       sources: [
         '<a class="underline" href="https://whc.unesco.org/en/list/678/">UNESCO — Hue Monument Complex</a>',
-        '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>'
+        '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
+        `<a class="underline" href="${hueMonuments}">Department of Cultural Heritage — royal tombs (Vietnamese)</a>`,
+        `<a class="underline" href="${hueTickets}">Hue Monuments Conservation Centre — tomb admission</a>`
       ],
       updated: '2026-11-10'
     },
     'nearby/dong-ba-market': {
       path: 'nearby/dong-ba-market',
+      subject: nearbyPlaces.dongBa,
       metaTitle: 'Dong Ba Market near Thien Mu Pagoda | Food & Shopping Hue',
       metaDescription: 'Dong Ba Market – a traditional Hue market near Thien Mu Pagoda. Street food, specialties and shopping; hours unverified.',
       ogTitle: 'Dong Ba Market near Thien Mu Pagoda | Food & Shopping',
@@ -1461,12 +1497,14 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
       ],
       sources: [
         '<a class="underline" href="https://visithue.vn/ghe-tham-nhung-ngoi-chua-co-kinh-noi-tieng-o-hue/?pid=MjI5NDF8Y3NkbGRs0">Visit Hue — location and context</a>',
-        '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>'
+        '<a class="underline" href="https://csdlsdl.hue.gov.vn/dulichso/chuathienmu.htm">Hue — digital tourism archive</a>',
+        `<a class="underline" href="${dongBaSource}">HueTrip — Dong Ba Market address and history (Vietnamese)</a>`
       ],
       updated: '2026-11-10'
     },
     'nearby/perfume-river': {
       path: 'nearby/perfume-river',
+      subject: nearbyPlaces.perfumeRiver,
       metaTitle: 'Perfume River & Thien Mu Pagoda – Hue Landscape | Travel',
       metaDescription: 'The Perfume River flows past Thien Mu Pagoda: river views from a boat, the bank and sunset. Learn the river’s scenic value.',
       ogTitle: 'Perfume River & Thien Mu Pagoda – Hue Landscape',
@@ -1482,7 +1520,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Music', body: 'Hue folk music on the river on some occasions.' }
         ] },
         { type: 'callout', tone: 'info', title: 'Boats not assumed', body: 'Boat services need confirmation with a provider; see the river itinerary page.' },
-        { type: 'map', note: 'Confirm the riverbank by the pagoda name on the map.' }
+        { type: 'map', note: 'Find the Perfume River in Huế. If taking a boat, confirm the pier and meeting point with your operator.' }
       ],
       faqs: [
         ['Where is the river?', 'It flows through the center and past Ha Khe Hill by the pagoda.'],
@@ -1512,7 +1550,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { label: 'At the pagoda', value: 'Specific spot unverified' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Not verified', body: 'There is no official source for a vegetarian eatery at the pagoda. Ask management or look around the area.' },
-        { type: 'map', note: 'Find vegetarian spots around the pagoda by name on the map.' }
+        { type: 'map', note: 'Find vegetarian spots around the pagoda by name on the map.', query: 'Quán chay gần Chùa Thiên Mụ, Huế' }
       ],
       faqs: [
         ['Does the pagoda sell meals?', 'Unverified; ask management on arrival.'],
@@ -1527,6 +1565,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'food/hue-cuisine': {
       path: 'food/hue-cuisine',
+      subject: null,
       metaTitle: 'Hue Cuisine – Dishes to Try near Thien Mu Pagoda | Travel',
       metaDescription: 'Hue cuisine: bun bo Hue, banh beo, che, vegetarian food. Dish suggestions and unverified restaurant notes.',
       ogTitle: 'Hue Cuisine – Dishes to Try near Thien Mu Pagoda',
@@ -1542,7 +1581,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Hue che', body: 'Many kinds of sweet desserts.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Restaurants unverified', body: 'Specific restaurant names are not listed to avoid wrong claims. Look around Dong Ba Market and the center.' },
-        { type: 'map', note: 'Find eateries around the pagoda and Dong Ba Market on the map.' }
+        { type: 'map', note: 'Search for places to eat around Dong Ba Market.', query: 'Quán ăn gần Chợ Đông Ba, Huế' }
       ],
       faqs: [
         ['Which dish must I try?', 'Bun bo Hue, banh beo, che and vegetarian food.'],
@@ -1557,6 +1596,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'food/coffee-by-perfume-river': {
       path: 'food/coffee-by-perfume-river',
+      subject: null,
       metaTitle: 'Coffee by the Perfume River near Thien Mu Pagoda | Hue',
       metaDescription: 'Coffee by the Perfume River: a relaxed spot to view the pagoda and river. Specific cafes unverified; search by name on the map.',
       ogTitle: 'Coffee by the Perfume River near Thien Mu Pagoda',
@@ -1572,7 +1612,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Quiet', body: 'Avoid peak hours for calm.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Cafes unverified', body: 'No specific cafe names are listed to avoid wrong claims; search by name on the map.' },
-        { type: 'map', note: 'Find riverside cafes on the Perfume River on the map.' }
+        { type: 'map', note: 'Find riverside cafes on the Perfume River on the map.', query: 'Quán cà phê ven sông Hương, Huế' }
       ],
       faqs: [
         ['Are there river cafes?', 'Many along the river; search by name on the map.'],
@@ -1587,6 +1627,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'itineraries/half-day-hue': {
       path: 'itineraries/half-day-hue',
+      subject: null,
       metaTitle: 'Half-Day Hue Itinerary – Thien Mu Pagoda & Citadel | Travel',
       metaDescription: 'A half-day Hue plan: Thien Mu Pagoda, the Imperial City and the Perfume River. Suggested order and flexible timing.',
       ogTitle: 'Half-Day Hue Itinerary – Thien Mu Pagoda & Citadel',
@@ -1617,6 +1658,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'itineraries/hue-2-day-itinerary': {
       path: 'itineraries/hue-2-day-itinerary',
+      subject: null,
       metaTitle: '2-Day Hue Itinerary – Pagoda, Tombs & River | Travel',
       metaDescription: 'A 2-day Hue plan: Thien Mu Pagoda, Nguyen tombs, Imperial City and food. Suggested day split, flexible.',
       ogTitle: '2-Day Hue Itinerary – Pagoda, Tombs & River',
@@ -1632,7 +1674,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Food', body: 'Save a meal for vegetarian and bun bo Hue.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Tombs have separate tickets', body: 'The tombs have their own tickets (unverified); check the official source.' },
-        { type: 'map', note: 'Confirm the route between sites on the map.' }
+        { type: 'map', note: 'Confirm the route between sites on the map.', query: 'Huế, Việt Nam' }
       ],
       faqs: [
         ['Is 2 days enough?', 'Enough for the pagoda, tombs and main food.'],
@@ -1647,6 +1689,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'itineraries/sunset-itinerary': {
       path: 'itineraries/sunset-itinerary',
+      subject: null,
       metaTitle: 'Hue Sunset Itinerary – Thien Mu Pagoda & Perfume River | Travel',
       metaDescription: 'A Hue sunset plan: Thien Mu Pagoda, the Perfume River bank and night market. Suggested golden-hour viewing.',
       ogTitle: 'Hue Sunset Itinerary – Thien Mu Pagoda & Perfume River',
@@ -1677,6 +1720,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'itineraries/hue-day-trip-from-da-nang': {
       path: 'itineraries/hue-day-trip-from-da-nang',
+      subject: null,
       metaTitle: 'Hue Day Trip from Da Nang – Thien Mu Pagoda | Travel',
       metaDescription: 'A Hue day trip from Da Nang: drive, pagoda, citadel and return. Suggested timing and transport.',
       ogTitle: 'Hue Day Trip from Da Nang – Thien Mu Pagoda',
@@ -1692,7 +1736,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Afternoon', body: 'Return to Da Nang before evening.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Travel time', body: 'Travel time varies with traffic; no fixed schedule promised.' },
-        { type: 'map', note: 'Confirm the Da Nang–Hue route on the map.' }
+        { type: 'map', note: 'View the Da Nang–Hue route and adjust the pickup and drop-off points.', url: daNangHueDirections }
       ],
       faqs: [
         ['How long from Da Nang?', 'About 2–3 hours depending on road and traffic.'],
@@ -1707,6 +1751,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'stay/where-to-stay-in-hue': {
       path: 'stay/where-to-stay-in-hue',
+      subject: null,
       metaTitle: 'Where to Stay in Hue – Areas & Tips | Travel',
       metaDescription: 'Where to stay in Hue: city center, Perfume River bank or near the pagoda. Area suggestions, no specific hotel claims.',
       ogTitle: 'Where to Stay in Hue – Areas & Tips',
@@ -1722,7 +1767,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Near pagoda', body: 'Handy if the pagoda is the priority.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'No specific claims', body: 'The page does not list hotel names to avoid wrong claims. Compare on a booking platform.' },
-        { type: 'map', note: 'Find lodging areas by the pagoda name on the map.' }
+        { type: 'map', note: 'Compare lodging areas around Huế on the map.', query: 'Khách sạn ở Huế' }
       ],
       faqs: [
         ['Which area?', 'Center or river bank, by preference.'],
@@ -1737,6 +1782,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'stay/best-hotels-near-pagoda': {
       path: 'stay/best-hotels-near-pagoda',
+      subject: null,
       metaTitle: 'Hotels near Thien Mu Pagoda – Area Tips | Hue',
       metaDescription: 'Hotel areas near Thien Mu Pagoda: west bank of the Perfume River, central Hue. No specific hotel names claimed.',
       ogTitle: 'Hotels near Thien Mu Pagoda – Area Tips',
@@ -1752,7 +1798,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { label: 'Confirm', value: 'Compare prices on a platform' }
         ] },
         { type: 'callout', tone: 'warn', title: 'No specific claims', body: 'The page does not name hotels to avoid wrong claims. Compare yourself.' },
-        { type: 'map', note: 'Find lodging around the pagoda on the map.' }
+        { type: 'map', note: 'Find lodging around the pagoda on the map.', query: 'Khách sạn gần Chùa Thiên Mụ, Huế' }
       ],
       faqs: [
         ['Which area is closest?', 'West bank of the Perfume River, west of center.'],
@@ -1797,6 +1843,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
     },
     'stay/hue-travel-guide': {
       path: 'stay/hue-travel-guide',
+      subject: null,
       metaTitle: 'Hue Travel Guide – Overview & Combine Thien Mu Pagoda | Hue',
       metaDescription: 'Hue travel guide: timing, transport, key sights and how to include Thien Mu Pagoda. Overview for a first trip.',
       ogTitle: 'Hue Travel Guide – Overview & Combine Thien Mu Pagoda',
@@ -1812,7 +1859,7 @@ export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
           { title: 'Food', body: 'Bun bo, vegetarian meals and Hue che.' }
         ] },
         { type: 'callout', tone: 'info', title: 'Transport', body: 'Taxi, Grab, motorbike or river boat all work; confirm the pagoda entrance by name on the map.' },
-        { type: 'map', note: 'See the overall map of Hue sights.' }
+        { type: 'map', note: 'See the overall map of Hue sights.', query: 'Huế, Việt Nam' }
       ],
       faqs: [
         ['How many days in Hue?', '2–3 days covers pagoda, tombs and food.'],
