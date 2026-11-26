@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { ATTRACTION, HERO_IMAGE, GA_ID } from '../data/site';
+import { anHienDocs } from '../content/an-hien';
 import { guides } from '../content/guide';
 import { localeMeta, hreflangAlternates, pagePath, type Locale } from '../i18n';
 
@@ -9,6 +10,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const g = guides[locale];
+const gardenHouse = anHienDocs[locale];
 const meta = localeMeta[locale];
 
 const site = Astro.site;
@@ -244,6 +246,10 @@ const navItems = [
                 <p class="mt-1 text-black/60">{n.body}</p>
               </div>
             ))}
+          </div>
+          <div class="mt-4 border-b border-black/10 pb-4">
+            <h3 class="text-xl font-semibold"><a class="underline" href={pagePath(locale, gardenHouse.path)}>{gardenHouse.hero.title}</a></h3>
+            <p class="mt-1 text-black/60">{locale === 'vi' ? 'Nhà rường và vườn truyền thống ở số 58 Nguyễn Phúc Nguyên.' : 'Traditional timber house and garden at 58 Nguyễn Phúc Nguyên Street.'}</p>
           </div>
           {g.nearbyNote && <p class="mt-6 text-black/55" set:html={g.nearbyNote}></p>}
         </div>

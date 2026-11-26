@@ -1,4 +1,5 @@
-﻿import type { PageDoc, Locale } from './pages';
+﻿import type { Locale } from '../i18n';
+import type { PageDoc } from './pages';
 
 export const extraPageDocs: Record<Locale, Record<string, PageDoc>> = {
   vi: {

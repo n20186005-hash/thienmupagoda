@@ -1,4 +1,5 @@
 ﻿import type { Locale } from '../i18n';
+import { anHienDocs, anHienSlug } from './an-hien';
 import { extraPageDocs } from './pages-extra';
 
 export type PageSection =
@@ -8,7 +9,7 @@ export type PageSection =
   | { type: 'info'; title?: string; rows: { label: string; value: string }[] }
   | { type: 'steps'; kicker?: string; title?: string; items: { title: string; body: string }[] }
   | { type: 'callout'; tone?: 'info' | 'warn'; title?: string; body: string }
-  | { type: 'map'; note?: string };
+  | { type: 'map'; note?: string; url?: string };
 
 export interface PageDoc {
   path: string;
@@ -18,7 +19,8 @@ export interface PageDoc {
   ogDescription: string;
   breadcrumb: string;
   hero: { kicker: string; title: string; sub: string };
-  heroImage?: string;
+  heroImage?: string | null;
+  subject?: { name: string };
   sections: PageSection[];
   faqs?: [string, string][];
   sources?: string[];
@@ -27,7 +29,7 @@ export interface PageDoc {
 
 export const pageGroups = {
   top: ['entrance-fee', 'opening-hours', 'how-to-get-there', 'visitor-guide', 'phuoc-duyen-tower', 'history', 'parking', 'best-time-to-visit-hue', 'dress-code', 'photography-tips', 'facilities-restrooms', 'accessibility', 'maps-navigation', 'founder-nguyen-hoang', 'nguyen-dynasty', 'pagoda-architecture', 'the-old-car', 'the-bell', 'legend-of-thien-mu', 'religious-significance'],
-  nearby: ['hue-imperial-city', 'tomb-of-tu-duc', 'tomb-of-khai-dinh', 'tomb-of-minh-mang', 'dong-ba-market', 'perfume-river'],
+  nearby: ['hue-imperial-city', 'tomb-of-tu-duc', 'tomb-of-khai-dinh', 'tomb-of-minh-mang', 'dong-ba-market', 'perfume-river', anHienSlug],
   itineraries: ['perfume-river-boat-trip', 'half-day-hue', 'hue-2-day-itinerary', 'sunset-itinerary', 'hue-day-trip-from-da-nang'],
   food: ['vegetarian-food-at-pagoda', 'hue-cuisine', 'coffee-by-perfume-river'],
   stay: ['where-to-stay-in-hue', 'best-hotels-near-pagoda', 'is-thien-mu-worth-visiting', 'hue-travel-guide']
@@ -378,18 +380,18 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
         ] },
         { type: 'prose', title: 'Is there an admission charge?', html: 'General tourism sources often list visiting the pagoda as free. However, this page <b>has not verified</b> a current, official admission notice issued by the pagoda. Treat  free as reference information from tourism sources, not direct on-site confirmation.' },
         { type: 'cards', kicker: 'Separate costs', title: 'Costs to keep apart', items: [
-          { title: 'Tours and boats', body: 'A Perfume River boat or tour price is the provider's service, not temple admission. Ask about price, route and conditions first.' },
+          { title: 'Tours and boats', body: 'A Perfume River boat or tour price is the provider\'s service, not temple admission. Ask about price, route and conditions first.' },
           { title: 'Parking', body: 'Current parking locations, tariffs and availability were not verified. Ask your transport provider and follow on-site signs.' },
           { title: 'Guides', body: 'If you use a guide, agree on price and duration separately; it is not a pagoda entry fee.' },
           { title: 'Donations', body: 'Donations are voluntary and do not replace any service fee.' }
         ] },
         { type: 'callout', tone: 'warn', title: 'Current tariff unverified', body: 'Do not treat a tour, boat or parking price as temple admission. Confirm each service and its access conditions separately with the provider or pagoda, especially around ceremonies or holidays.' },
-        { type: 'map', note: 'Confirm the destination by the pagoda's name on the map, not a single assumed address.' }
+        { type: 'map', note: 'Confirm the destination by the pagoda\'s name on the map, not a single assumed address.' }
       ],
       faqs: [
         ['Is there an entrance fee?', 'General tourism information often describes the grounds as free, but no current pagoda-issued admission notice was verified. Confirm directly before visiting.'],
         ['Do I need to book?', 'Visiting the pagoda usually does not require booking. Separate boat or guide services may need arrangement with a provider.'],
-        ['Is the boat price included?', 'No. A Perfume River boat is the provider's separate service; it is not temple admission.'],
+        ['Is the boat price included?', 'No. A Perfume River boat is the provider\'s separate service; it is not temple admission.'],
         ['Is parking free?', 'Current parking tariff was not verified. Ask your transport provider and read on-site signs.'],
         ['Are donations accepted?', 'Yes, voluntary donation boxes exist, but this is optional and does not replace any service fee.']
       ],
@@ -444,7 +446,7 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
       ogTitle: 'How to Get to Thien Mu Pagoda – From Hue City',
       ogDescription: 'Ways to reach Thien Mu Pagoda from Hue Imperial City, the train station and the city centre: by road, motorbike, bicycle and Perfume River boat.',
       breadcrumb: 'Thien Mu Pagoda → Getting there',
-      hero: { kicker: 'Visitor guide · Hue', title: 'How to Get to Thien Mu Pagoda', sub: 'The pagoda sits on Hà Khê Hill beside the Perfume River, west of central Huế. Use the pagoda's name on the map and confirm the entrance; do not rely on a single assumed coordinate.' },
+      hero: { kicker: 'Visitor guide · Hue', title: 'How to Get to Thien Mu Pagoda', sub: 'The pagoda sits on Hà Khê Hill beside the Perfume River, west of central Huế. Use the pagoda\'s name on the map and confirm the entrance; do not rely on a single assumed coordinate.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
         { type: 'lead', body: 'The pagoda is a short distance west of central Huế, along the Perfume River. No fixed journey time or distance is promised from every point; confirm the entrance and drop-off with your provider.' },
@@ -456,15 +458,15 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
         { type: 'cards', kicker: 'Transport options', title: 'How to travel', items: [
           { title: 'Taxi / Grab', body: 'Most convenient; agree or check the app price and confirm the drop-off near the gate.' },
           { title: 'Motorbike / bicycle', body: 'Flexible, good via Trường Tiền Bridge and the riverside. Mind parking and safety.' },
-          { title: 'Perfume River boat', body: 'The pagoda's river landing appears in the digital tourism record; ask a provider about departures, price and conditions — do not assume daily operation.' }
+          { title: 'Perfume River boat', body: 'The pagoda\'s river landing appears in the digital tourism record; ask a provider about departures, price and conditions — do not assume daily operation.' }
         ] },
-        { type: 'callout', tone: 'info', title: 'Confirm the entrance', body: 'Maps lists Kim Long, Huế as a place reference, not a verified postal address or exact entrance. Search by the pagoda's name and confirm the destination with your transport provider.' },
-        { type: 'map', note: 'Open Google Maps by the pagoda's name to see the entrance and actual route.' }
+        { type: 'callout', tone: 'info', title: 'Confirm the entrance', body: 'Maps lists Kim Long, Huế as a place reference, not a verified postal address or exact entrance. Search by the pagoda\'s name and confirm the destination with your transport provider.' },
+        { type: 'map', note: 'Open Google Maps by the pagoda\'s name to see the entrance and actual route.' }
       ],
       faqs: [
         ['How do I get there from the Imperial City?', 'Head west across Trường Tiền Bridge and follow the Perfume River to Hà Khê Hill. Confirm the drop-off near the gate with your driver.'],
         ['From the train station?', 'The station is near the centre; take a taxi or motorbike southwest along the river. Agree on price before boarding.'],
-        ['Can I take a boat?', 'The pagoda's river landing is in the digital tourism record. Ask a provider about departures, price and conditions; do not assume daily operation.'],
+        ['Can I take a boat?', 'The pagoda\'s river landing is in the digital tourism record. Ask a provider about departures, price and conditions; do not assume daily operation.'],
         ['Should I ride a motorbike myself?', 'Yes, flexible via the bridge and riverside. Mind parking and traffic safety.']
       ],
       sources: [
@@ -492,18 +494,18 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
         ] },
         { type: 'steps', kicker: 'Suggested route', title: 'Visit order', items: [
           { title: 'Gate and courtyard', body: 'From the entrance, walk the courtyard and take in the layout facing the river.' },
-          { title: 'Phước Duyên Tower', body: 'The seven-tier, 21 m tower — the pagoda's symbol and main photo spot.' },
+          { title: 'Phước Duyên Tower', body: 'The seven-tier, 21 m tower — the pagoda\'s symbol and main photo spot.' },
           { title: 'Main hall', body: 'The worship space; dress modestly, speak quietly and avoid interrupting rituals.' },
           { title: 'River landing and steps', body: 'A viewpoint down to the Perfume River; mind the steps and safety.' }
         ] },
         { type: 'cards', kicker: 'Worth stopping', title: 'Highlights', items: [
-          { title: 'Phước Duyên Tower', body: 'A later structure, not from 1601; the pagoda's identifying symbol.' },
+          { title: 'Phước Duyên Tower', body: 'A later structure, not from 1601; the pagoda\'s identifying symbol.' },
           { title: 'Main hall', body: 'The centre of Buddhist life; respect the worship space.' },
           { title: 'Riverside terrace', body: 'A frame for architecture and the Perfume River.' }
         ] },
         { type: 'callout', tone: 'info', title: 'Give worship space priority', body: 'If you meet a ceremony or ritual, step back and keep order. Follow signs and do not touch offerings, bells, drums or ritual objects.' },
         { type: 'prose', title: 'Dress and conduct', html: 'Dress modestly, speak quietly and avoid noise. Ask before photographing people or restricted spaces. Do not touch altars, bells, drums or offerings.' },
-        { type: 'map', note: 'Confirm the destination by the pagoda's name; ask your provider about the suitable entrance.' }
+        { type: 'map', note: 'Confirm the destination by the pagoda\'s name; ask your provider about the suitable entrance.' }
       ],
       faqs: [
         ['How long does a visit take?', 'About 1–1.5 hours covers the tower, main hall and courtyard. Fixed hours were not verified; see the opening-hours page.'],
@@ -527,22 +529,22 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
       hero: { kicker: 'Architecture & history · Hue', title: 'Phuoc Duyen Tower', sub: 'The seven-tier, 21 m tower is the identifying symbol of Thien Mu Pagoda. It is a later structure, not from the 1601 founding — the visible tower should not be dated to 1601.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'Phước Duyên is an octagonal, seven-tier tower, 21 m tall, standing before the main hall. Hue tourism sources clearly distinguish the tower from the pagoda's founding date.' },
+        { type: 'lead', body: 'Phước Duyên is an octagonal, seven-tier tower, 21 m tall, standing before the main hall. Hue tourism sources clearly distinguish the tower from the pagoda\'s founding date.' },
         { type: 'info', title: 'Key facts', rows: [
           { label: 'Tiers', value: '7 tiers' },
           { label: 'Height', value: '21 m (per tourism record)' },
           { label: 'Shape', value: 'Octagonal' },
           { label: 'Period', value: 'Built after 1601 (not from 1601)' }
         ] },
-        { type: 'prose', title: 'History and architecture', html: 'The pagoda was founded in 1601 under Nguyễn Hoàng, while the Phước Duyên Tower is a later structure. The octagonal seven-tier, 21 m tower became the pagoda's representative image and frequently appears in Hue tourism material.' },
+        { type: 'prose', title: 'History and architecture', html: 'The pagoda was founded in 1601 under Nguyễn Hoàng, while the Phước Duyên Tower is a later structure. The octagonal seven-tier, 21 m tower became the pagoda\'s representative image and frequently appears in Hue tourism material.' },
         { type: 'cards', kicker: 'What to notice', title: 'Observing the tower', items: [
           { title: 'Seven tiers', body: 'Each tier carries Buddhist symbolism; observe the proportions and decoration.' },
           { title: 'Position', body: 'In front of the main hall, facing the Perfume River — the classic view.' },
           { title: 'Contrast', body: 'The tower against sky and river makes a signature Huế frame.' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Do not date it to 1601', body: 'Official tourism dates the pagoda's founding to 1601; the Phước Duyên Tower is a later building. Do not assign the 1601 date to the visible tower.' },
+        { type: 'callout', tone: 'warn', title: 'Do not date it to 1601', body: 'Official tourism dates the pagoda\'s founding to 1601; the Phước Duyên Tower is a later building. Do not assign the 1601 date to the visible tower.' },
         { type: 'prose', title: 'Photographing the tower', html: 'The classic angle is from the courtyard looking up at the tower with the river behind. Early morning and afternoon usually give good light. Avoid touching or climbing the structure.' },
-        { type: 'map', note: 'The tower is within the pagoda compound; confirm the entrance by the pagoda's name.' }
+        { type: 'map', note: 'The tower is within the pagoda compound; confirm the entrance by the pagoda\'s name.' }
       ],
       faqs: [
         ['How tall is Phuoc Duyen Tower?', 'About 21 m, seven tiers, per Hue tourism records.'],
@@ -575,7 +577,7 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
         ] },
         { type: 'steps', kicker: 'Timeline', title: 'From 1601 to today', items: [
           { title: '1601 – Founding', body: 'Per official tourism sources, the pagoda was founded in 1601 under Lord Nguyễn Hoàng.' },
-          { title: 'Later – Phước Duyên Tower', body: 'The seven-tier tower was built afterwards and became the pagoda's symbol (not from 1601).' },
+          { title: 'Later – Phước Duyên Tower', body: 'The seven-tier tower was built afterwards and became the pagoda\'s symbol (not from 1601).' },
           { title: 'Modern – Buddhist centre', body: 'The pagoda continues as a place of Buddhist life and a cultural visit in Huế.' }
         ] },
         { type: 'prose', title: 'Cultural role', html: 'Beyond its religious value, the pagoda is tied to the history and culture of Huế and often appears in tourism material about the Perfume River and the former imperial capital.' },
@@ -585,7 +587,7 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
       faqs: [
         ['When was the pagoda built?', 'Official tourism sources give 1601, associated with Lord Nguyễn Hoàng.'],
         ['Who founded it?', 'Associated with Lord Nguyễn Hoàng per tourism records.'],
-        ['Does the tower date to 1601?', 'No. The tower is a later structure built after the pagoda's founding.'],
+        ['Does the tower date to 1601?', 'No. The tower is a later structure built after the pagoda\'s founding.'],
         ['Is it still active?', 'Yes, it remains a Buddhist site beside the Perfume River.']
       ],
       sources: [
@@ -643,12 +645,12 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
       metaTitle: 'Perfume River & Thien Mu Pagoda Boat Trip – Hue Itinerary',
       metaDescription: 'A Perfume River boat trip from Hue to Thien Mu Pagoda: river landing, temple visit and return. Plan timing, access and what to confirm with boat providers.',
       ogTitle: 'Perfume River & Thien Mu Pagoda Boat Trip – Hue Itinerary',
-      ogDescription: 'A river route from Huế to the pagoda's landing, a visit and the return. Plan timing and what to ask providers.',
+      ogDescription: 'A river route from Huế to the pagoda\'s landing, a visit and the return. Plan timing and what to ask providers.',
       breadcrumb: 'Thien Mu Pagoda → Itineraries → Perfume River Boat',
-      hero: { kicker: 'Itineraries · Hue', title: 'Perfume River & Thien Mu Pagoda Boat Trip', sub: 'A route that combines river and temple: drift down the Perfume River to the pagoda's landing, visit, then return. Confirm boat schedule and conditions with a provider.' },
+      hero: { kicker: 'Itineraries · Hue', title: 'Perfume River & Thien Mu Pagoda Boat Trip', sub: 'A route that combines river and temple: drift down the Perfume River to the pagoda\'s landing, visit, then return. Confirm boat schedule and conditions with a provider.' },
       heroImage: '/images/thien-mu-pagoda-real.jpg',
       sections: [
-        { type: 'lead', body: 'Thien Mu Pagoda stands on the Perfume River, so a boat is a symbolic way to arrive. The pagoda's river landing appears in the digital tourism record, but boat service should be confirmed with a provider.' },
+        { type: 'lead', body: 'Thien Mu Pagoda stands on the Perfume River, so a boat is a symbolic way to arrive. The pagoda\'s river landing appears in the digital tourism record, but boat service should be confirmed with a provider.' },
         { type: 'steps', kicker: 'Suggested route', title: 'Huế to the pagoda by boat', items: [
           { title: 'Depart', body: 'Board at a central Huế riverside pier. Confirm time and price with the provider.' },
           { title: 'Down the river', body: 'Enjoy the Perfume River and both banks before reaching the pagoda.' },
@@ -660,17 +662,17 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
           { label: 'Pagoda landing', value: 'In the digital tourism record' },
           { label: 'Boat', value: 'Separate service — confirm first' }
         ] },
-        { type: 'callout', tone: 'warn', title: 'Boats are not assumed daily', body: 'The pagoda's landing appears in the digital tourism record, but daily boat operation is not confirmed. Ask a provider about departures, price, weather and accessibility.' },
+        { type: 'callout', tone: 'warn', title: 'Boats are not assumed daily', body: 'The pagoda\'s landing appears in the digital tourism record, but daily boat operation is not confirmed. Ask a provider about departures, price, weather and accessibility.' },
         { type: 'cards', kicker: 'Prepare', title: 'What to bring', items: [
           { title: 'Water & hat', body: 'Huế can be sunny; bring water and a hat.' },
-          { title: 'Modest clothing', body: 'For the pagoda's worship spaces.' },
+          { title: 'Modest clothing', body: 'For the pagoda\'s worship spaces.' },
           { title: 'Camera', body: 'The river and Phước Duyên Tower are very photogenic.' }
         ] },
         { type: 'prose', title: 'Photography on the river', html: 'From the boat you get the Phước Duyên Tower and the pagoda facing the river. Early morning and late afternoon usually give the best light.' },
-        { type: 'map', note: 'Confirm the boat pier and pagoda entrance by the pagoda's name on the map.' }
+        { type: 'map', note: 'Confirm the boat pier and pagoda entrance by the pagoda\'s name on the map.' }
       ],
       faqs: [
-        ['Is there a boat from Huế to the pagoda?', 'The pagoda's landing is in the digital tourism record. Ask a provider about departures, price and conditions; do not assume daily operation.'],
+        ['Is there a boat from Huế to the pagoda?', 'The pagoda\'s landing is in the digital tourism record. Ask a provider about departures, price and conditions; do not assume daily operation.'],
         ['How long does it take?', 'Depends on the boat route and pagoda visit; a fixed timetable was not verified.'],
         ['Is the boat price included in admission?', 'No. The boat is a separate service; pagoda visiting is usually free per tourism sources.'],
         ['Is it safe for children?', 'Ask the provider about life jackets and safety; mind the steps up to the pagoda.']
@@ -685,7 +687,7 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
 };
 
 for (const l of ['vi', 'en'] as Locale[]) {
-  Object.assign(pageDocs[l], extraPageDocs[l]);
+  Object.assign(pageDocs[l], extraPageDocs[l], { [anHienDocs[l].path]: anHienDocs[l] });
 }
 
 export function getPageDoc(locale: Locale, path: string): PageDoc | undefined {

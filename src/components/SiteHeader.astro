@@ -1,7 +1,7 @@
 ﻿---
 import { pagePath, type Locale } from '../i18n';
-interface Props { locale: Locale; path?: string; }
-const { locale, path } = Astro.props;
+interface Props { locale: Locale; path?: string; hasFaq: boolean; }
+const { locale, path, hasFaq } = Astro.props;
 const otherLocale: Locale = locale === 'vi' ? 'en' : 'vi';
 const switchHref = pagePath(otherLocale, path);
 const switchLabel = locale === 'vi' ? 'EN' : 'VI';
@@ -11,9 +11,9 @@ const navItems = [
   { href: homeHref, label: locale === 'vi' ? 'Trang chủ' : 'Home' },
   { href: pagePath(locale, 'history'), label: locale === 'vi' ? 'Lịch sử' : 'History' },
   { href: pagePath(locale, 'visitor-guide'), label: locale === 'vi' ? 'Tham quan' : 'Visit' },
-  { href: pagePath(locale, 'how-to-get-there'), label: locale === 'vi' ? 'Đường đi' : 'Getting there' },
-  { href: '#faq', label: 'FAQ' }
+  { href: pagePath(locale, 'how-to-get-there'), label: locale === 'vi' ? 'Đường đi' : 'Getting there' }
 ];
+if (hasFaq) navItems.push({ href: '#faq', label: 'FAQ' });
 ---
 <header class="sticky top-0 z-50 border-b border-black/10 bg-[#f5efe2]/92 backdrop-blur-xl">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
