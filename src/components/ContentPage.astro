@@ -5,7 +5,7 @@ import { localeMeta, pagePath, pageHreflang, type Locale } from '../i18n';
 import { getPageDoc, pageGroups } from '../content/pages';
 import { hueDestinations } from '../content/hue-destinations';
 import { huePhotoSources } from '../content/hue-photos';
-import { hueReviews, hueReviewAccessDate } from '../content/hue-reviews';
+import { hueReviews } from '../content/hue-reviews';
 import { kimLongLink, kimLongPath } from '../content/kim-long-route';
 import { hueArrivals } from '../content/hue-arrivals';
 import { heritageHours } from '../content/visitor-sources';
@@ -57,6 +57,10 @@ function mapUrl(section: { url?: string; query?: string }) {
 const vi = locale === 'vi';
 const isNearby = path.startsWith('nearby/');
 const reviews = hueReviews[path];
+const reviewMap = reviews
+  ? mapUrl({ query: reviews.place })
+  : mapUrl(doc.sections.find(section => section.type === 'map') ?? {});
+const reviewDate = reviews && new Intl.DateTimeFormat(vi ? 'vi-VN' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(reviews.accessed));
 const reviewText = reviews ? `${reviews.score.toLocaleString(vi ? 'vi-VN' : 'en-US')} / 5 · ${reviews.count.toLocaleString(vi ? 'vi-VN' : 'en-US')} ${vi ? 'lượt đánh giá' : 'reviews'}` : null;
 const manager = slug === 'an-hien-garden-house'
   ? { name: 'Silk Path', source: 'https://silkpathhotel.com/an-hien-garden-house/' }
@@ -297,8 +301,8 @@ const faqLd = faqs.length
     {isNearby && (
       <section class="mx-auto max-w-3xl px-5 py-10 md:py-14">
         <h2 class="text-3xl">{vi ? 'Đánh giá của khách' : 'Visitor reviews'}</h2>
-        {reviews && <p class="mt-4">★ {reviewText} · <a class="underline" href={reviews.source}>Google Travel</a> · <time datetime={hueReviewAccessDate}>{vi ? 'Xem ngày 08/12/2026' : 'Accessed 8 December 2026'}</time></p>}
-        <a class="mt-4 inline-block underline" href={mapUrl(doc.sections.find(section => section.type === 'map') ?? {})}>{vi ? 'Xem đánh giá trên Google Maps' : 'See visitor reviews on Google Maps'} ↗</a>
+        {reviews && <p class="mt-4">★ {reviewText} · <a class="underline" href={reviews.source}>Google Travel</a> · <time datetime={reviews.accessed}>{vi ? 'Xem ngày' : 'Accessed'} {reviewDate}</time></p>}
+        <a class="mt-4 inline-block underline" href={reviewMap}>{vi ? 'Xem đánh giá trên Google Maps' : 'See visitor reviews on Google Maps'} ↗</a>
         <h2 class="mt-8 text-3xl">{vi ? 'Ghé thêm quanh Huế' : 'More places around Huế'}</h2>
         <ul class="mt-4 space-y-2">
           {related.map(place => <li><a class="underline" href={pagePath(locale, place.path)}>{place.hero.title}</a></li>)}
