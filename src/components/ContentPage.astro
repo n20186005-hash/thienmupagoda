@@ -7,6 +7,8 @@ import { hueDestinations } from '../content/hue-destinations';
 import { huePhotoSources } from '../content/hue-photos';
 import { hueReviews, hueReviewAccessDate } from '../content/hue-reviews';
 import { kimLongLink, kimLongPath } from '../content/kim-long-route';
+import { hueArrivals } from '../content/hue-arrivals';
+import { heritageHours } from '../content/visitor-sources';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 
@@ -66,6 +68,9 @@ const relatedSlugs = group
   ? hueDestinations.filter(place => place[1] === group).map(place => place[0])
   : ['an-dinh-palace', 'trang-tien-bridge', 'gia-long-tomb', 'thanh-toan-bridge'];
 const legacyHeritage = /^(hue-imperial-city|tomb-of-(tu-duc|khai-dinh|minh-mang))$/.test(path.split('/')[1] ?? '') && isNearby;
+const arrivalDetails = isNearby ? hueArrivals[slug] : undefined;
+const seasonalHero = vi ? 'Quầy vé 06:30–17:30 mùa hè · 07:00–17:00 mùa đông' : 'Ticket counter 06:30–17:30 in summer · 07:00–17:00 in winter';
+const heroHours = doc.heroHours ?? (legacyHeritage ? seasonalHero : slug === 'an-hien-garden-house' ? 'Silk Path: 08:00–17:00' : undefined);
 const related = isNearby ? [...new Set([...relatedSlugs, ...pageGroups.nearby])].filter(candidate => candidate !== slug)
   .map(slug => `nearby/${slug}`)
   .map(candidate => getPageDoc(locale, candidate)!)
@@ -82,11 +87,31 @@ const breadcrumbLd = {
   ]
 };
 
-const faqLd = doc.faqs
+const faqs = [...(doc.faqs ?? [])];
+if (arrivalDetails && !doc.about) {
+  faqs.push(
+    [vi ? 'Nên hẹn gặp ở đâu?' : 'Where should I meet my group or driver?', arrivalDetails[locale]],
+    [vi ? 'Nên dành bao lâu cho điểm này?' : 'How much time should I set aside?', vi
+      ? `Dành ${arrivalDetails.minutes} phút tại điểm tham quan, cộng thêm thời gian di chuyển.`
+      : `Allow ${arrivalDetails.minutes} minutes at the site, plus travel time.`]
+  );
+}
+if (slug === 'an-hien-garden-house') {
+  faqs.push(...(vi ? [
+    ['Nếu chỉ ghé trong 30 phút thì xem gì?', 'Đi từ cổng qua bình phong và hồ rồi dành phần lớn thời gian cho nhà rường và gian thờ.'],
+    ['Nên đi An Hiên trước hay sau Thiên Mụ?', 'Từ trung tâm Huế, ghé An Hiên trước rồi đi về phía thượng nguồn đến Thiên Mụ và Văn Miếu.'],
+    ['Đường vào nhà có bậc không?', 'Nếu cần lối ít bậc, hỏi Silk Path về đoạn từ cổng qua sân và ngưỡng cửa nhà gỗ trước khi đến.']
+  ] : [
+    ['What should I see in a 30-minute visit?', 'Follow the path past the screen wall and pond, then spend most of the visit on the timber house and worship bay.'],
+    ['Should I visit before or after Thiên Mụ?', 'From central Huế, stop at An Hiên first and continue upstream to Thiên Mụ and Văn Miếu.'],
+    ['Are there steps or thresholds on the way in?', 'If you need a low-step route, ask Silk Path about the gate-to-courtyard path and the timber house threshold before visiting.']
+  ]) as [string, string][]);
+}
+const faqLd = faqs.length
   ? {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: doc.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+      mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
     }
   : null;
 ---
@@ -121,7 +146,7 @@ const faqLd = doc.faqs
   <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-HXM22WWPKP');</script>
 </head>
 <body>
-  <SiteHeader locale={locale} path={path} hasFaq={Boolean(doc.faqs?.length)} />
+  <SiteHeader locale={locale} path={path} hasFaq={Boolean(faqs.length)} />
 
   <main id="top">
     <section class="content-hero relative min-h-[58vh] bg-[#294d3a] text-white" style={heroImage ? `background-image:linear-gradient(90deg,rgba(15,21,17,.95),rgba(15,21,17,.45)),url('${heroImage}')` : undefined}>
@@ -132,6 +157,7 @@ const faqLd = doc.faqs
           <h1 class="mt-4 text-4xl leading-[1.05] font-semibold md:text-6xl">{doc.hero.title}</h1>
           <p class="mt-5 max-w-2xl text-lg text-white/86 md:text-2xl">{doc.hero.sub}</p>
           {reviewText && <p class="mt-4 text-sm font-semibold">★ {reviewText}</p>}
+          {heroHours && <p class="mt-3 text-sm font-semibold">{heroHours}</p>}
           {isNearby && <a class="mt-5 inline-block underline" href={mapUrl(doc.sections.find(section => section.type === 'map') ?? {})}>{vi ? 'Vị trí trên Google Maps' : 'Location on Google Maps'} ↗</a>}
         </div>
       </div>
@@ -174,6 +200,20 @@ const faqLd = doc.faqs
         <img src={legacyImage} alt={vi ? 'Chùa Thiên Mụ, Huế' : 'Thiên Mụ Pagoda, Huế'} loading="lazy" class="max-h-64 rounded-3xl object-contain" />
         <figcaption class="mt-2 text-sm text-black/60">{vi ? 'Chùa Thiên Mụ, Huế' : 'Thiên Mụ Pagoda, Huế'}</figcaption>
       </figure>
+    )}
+
+    {arrivalDetails && !doc.about && (
+      <section class="mx-auto max-w-3xl px-5 py-8">
+        <div class="card rounded-[1.5rem] p-7">
+          <h2 class="text-2xl">{vi ? 'Thông tin cơ bản và lối vào' : 'At a glance and where to enter'}</h2>
+          <dl class="mt-4 space-y-3">
+            <div><dt class="font-semibold">{vi ? 'Điểm tham quan' : 'Attraction'}</dt><dd>{doc.hero.title}</dd></div>
+            <div><dt class="font-semibold">{vi ? 'Dành bao lâu' : 'Suggested time'}</dt><dd>{arrivalDetails.minutes} {vi ? 'phút' : 'minutes'}</dd></div>
+            <div><dt class="font-semibold">{vi ? 'Lối đến và điểm hẹn' : 'Entrance and meeting point'}</dt><dd>{arrivalDetails[locale]}</dd></div>
+            {legacyHeritage && <div><dt class="font-semibold">{vi ? 'Lịch theo mùa' : 'Seasonal hours'}</dt><dd>{heritageHours[locale].summer} {heritageHours[locale].winter}</dd></div>}
+          </dl>
+        </div>
+      </section>
     )}
 
     {doc.sections.map((s, idx) => (
@@ -244,7 +284,7 @@ const faqLd = doc.faqs
           <section class="bg-[#7f2f2a] text-[#fff6e8]">
             <div class="mx-auto max-w-7xl px-5 py-12 md:py-16">
               <div class="rounded-[2rem] border border-white/30 p-7">
-                <h2 class="text-2xl">{locale === 'vi' ? 'Bản đồ tham khảo' : 'Map reference'}</h2>
+                <h2 class="text-2xl">{isNearby ? (vi ? 'Địa chỉ và chỉ đường' : 'Address and directions') : (vi ? 'Bản đồ tham khảo' : 'Map reference')}</h2>
                 {s.note && <p class="mt-4 leading-7 text-white/78">{s.note}</p>}
                 <a class="mt-6 inline-block rounded-full bg-[#f5efe2] px-6 py-3 font-semibold text-[#16231c]" href={mapUrl(s)} target="_blank" rel="noopener noreferrer">{locale === 'vi' ? 'Mở Google Maps' : 'Open Google Maps'} ↗</a>
               </div>
@@ -273,13 +313,13 @@ const faqLd = doc.faqs
       </section>
     )}
 
-    {doc.faqs && (
+    {Boolean(faqs.length) && (
       <section id="faq" class="bg-[#25392e] text-[#f7f0e4]">
         <div class="mx-auto max-w-4xl px-5 py-16 md:py-24">
           <p class="kicker !text-[#d7b477]">FAQ</p>
           <h2 class="mt-3 text-4xl md:text-5xl">{locale === 'vi' ? 'Câu hỏi thường gặp' : 'Frequently asked questions'}</h2>
           <div class="mt-8 divide-y divide-white/15">
-            {doc.faqs.map(([q, a]) => (
+            {faqs.map(([q, a]) => (
               <details class="py-5 group">
                 <summary class="cursor-pointer list-none text-xl font-semibold">{q}<span class="float-right text-white/50 group-open:rotate-45">＋</span></summary>
                 <p class="mt-3 max-w-3xl leading-7 text-white/65">{a}</p>

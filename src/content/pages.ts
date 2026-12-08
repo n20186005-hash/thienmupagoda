@@ -31,6 +31,7 @@ export interface PageDoc {
   breadcrumb: string;
   hero: { kicker: string; title: string; sub: string };
   heroImage?: string | null;
+  heroHours?: string;
   about?: { title: string; management: string; history: string; source?: string };
   subject?: PageSubject | null;
   sections: PageSection[];
