@@ -6,6 +6,7 @@ import { getPageDoc, pageGroups } from '../content/pages';
 import { hueDestinations } from '../content/hue-destinations';
 import { huePhotoSources, hueRemotePhotos } from '../content/hue-photos';
 import { hueReviews, hueReviewAccessDate } from '../content/hue-reviews';
+import { kimLongLink, kimLongPath } from '../content/kim-long-route';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 
@@ -252,6 +253,12 @@ const faqLd = doc.faqs
           {related.map(place => <li><a class="underline" href={pagePath(locale, place.path)}>{place.hero.title}</a></li>)}
         </ul>
         <a class="mt-4 inline-block underline" href={homeHref + '#nearby'}>{vi ? 'Tất cả điểm tham quan quanh Huế' : 'All places to visit around Huế'}</a>
+      </section>
+    )}
+
+    {['nearby/an-hien-garden-house', 'nearby/temple-of-literature', 'visitor-guide'].includes(path) && (
+      <section class="mx-auto max-w-3xl px-5 py-6">
+        <a class="font-semibold underline" href={pagePath(locale, kimLongPath)}>{kimLongLink[locale]}</a>
       </section>
     )}
 

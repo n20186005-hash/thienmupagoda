@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { ATTRACTION, HERO_IMAGE, GA_ID } from '../data/site';
 import { anHienDocs } from '../content/an-hien';
 import { pageDocs, pageGroups } from '../content/pages';
+import { kimLongLink, kimLongPath } from '../content/kim-long-route';
 import { guides } from '../content/guide';
 import { localeMeta, hreflangAlternates, pagePath, type Locale } from '../i18n';
 
@@ -262,6 +263,7 @@ const navItems = [
               })}
             </ul>
           </details>
+          <p class="mt-6"><a class="underline" href={pagePath(locale, kimLongPath)}>{kimLongLink[locale]}</a></p>
           {g.nearbyNote && <p class="mt-6 text-black/55" set:html={g.nearbyNote}></p>}
         </div>
       </div>

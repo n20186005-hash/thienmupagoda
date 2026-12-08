@@ -1,4 +1,5 @@
 ﻿import { hueDestinations } from './hue-destinations';
+import { kimLongDoc, kimLongPath, kimLongSlug } from './kim-long-route';
 import { hueGuideDocs } from './hue-guides';
 import type { Locale } from '../i18n';
 import { anHienDocs, anHienSlug } from './an-hien';
@@ -40,7 +41,7 @@ export interface PageDoc {
 export const pageGroups = {
   top: ['entrance-fee', 'opening-hours', 'how-to-get-there', 'visitor-guide', 'phuoc-duyen-tower', 'history', 'parking', 'best-time-to-visit-hue', 'dress-code', 'photography-tips', 'facilities-restrooms', 'accessibility', 'maps-navigation', 'founder-nguyen-hoang', 'nguyen-dynasty', 'pagoda-architecture', 'the-old-car', 'the-bell', 'legend-of-thien-mu', 'religious-significance'],
   nearby: ['hue-imperial-city', 'tomb-of-tu-duc', 'tomb-of-khai-dinh', 'tomb-of-minh-mang', 'dong-ba-market', 'perfume-river', anHienSlug, ...hueDestinations.map(([slug]) => slug)],
-  itineraries: ['perfume-river-boat-trip', 'half-day-hue', 'hue-2-day-itinerary', 'sunset-itinerary', 'hue-day-trip-from-da-nang'],
+  itineraries: ['perfume-river-boat-trip', 'half-day-hue', 'hue-2-day-itinerary', 'sunset-itinerary', 'hue-day-trip-from-da-nang', kimLongSlug],
   food: ['vegetarian-food-at-pagoda', 'hue-cuisine', 'coffee-by-perfume-river'],
   stay: ['where-to-stay-in-hue', 'best-hotels-near-pagoda', 'is-thien-mu-worth-visiting', 'hue-travel-guide']
 } as const;
@@ -682,6 +683,7 @@ export const pageDocs: Record<Locale, Record<string, PageDoc>> = {
 
 for (const l of ['vi', 'en'] as Locale[]) {
   Object.assign(pageDocs[l], extraPageDocs[l], { [anHienDocs[l].path]: anHienDocs[l] });
+  pageDocs[l][kimLongPath] = kimLongDoc(l);
   for (const doc of hueGuideDocs(l)) pageDocs[l][doc.path] = doc;
 }
 
