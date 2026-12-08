@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { ATTRACTION, HERO_IMAGE, GA_ID } from '../data/site';
 import { anHienDocs } from '../content/an-hien';
+import { pageDocs, pageGroups } from '../content/pages';
 import { guides } from '../content/guide';
 import { localeMeta, hreflangAlternates, pagePath, type Locale } from '../i18n';
 
@@ -46,6 +47,7 @@ const navItems = [
   { href: '#about', label: locale === 'vi' ? 'Giới thiệu' : 'About' },
   { href: '#visit', label: locale === 'vi' ? 'Tham quan' : 'Visit' },
   { href: '#transport', label: locale === 'vi' ? 'Di chuyển' : 'Getting there' },
+  { href: '#nearby', label: locale === 'vi' ? 'Điểm gần đây' : 'Nearby' },
   { href: '#reviews', label: locale === 'vi' ? 'Đánh giá' : 'Reviews' },
   { href: '#faq', label: 'FAQ' }
 ];
@@ -251,6 +253,15 @@ const navItems = [
             <h3 class="text-xl font-semibold"><a class="underline" href={pagePath(locale, gardenHouse.path)}>{gardenHouse.hero.title}</a></h3>
             <p class="mt-1 text-black/60">{locale === 'vi' ? 'Nhà rường và vườn truyền thống ở số 58 Nguyễn Phúc Nguyên.' : 'Traditional timber house and garden at 58 Nguyễn Phúc Nguyên Street.'}</p>
           </div>
+          <details class="mt-6 border-b border-black/10 pb-4">
+            <summary class="cursor-pointer text-xl font-semibold">{locale === 'vi' ? 'Các điểm tham quan quanh Huế' : 'Places to visit around Huế'}</summary>
+            <ul class="mt-4 grid gap-x-6 gap-y-2 md:grid-cols-2">
+              {pageGroups.nearby.filter(slug => `nearby/${slug}` !== gardenHouse.path).map(slug => {
+                const path = `nearby/${slug}`;
+                return <li><a class="underline" href={pagePath(locale, path)}>{pageDocs[locale][path].hero.title}</a></li>;
+              })}
+            </ul>
+          </details>
           {g.nearbyNote && <p class="mt-6 text-black/55" set:html={g.nearbyNote}></p>}
         </div>
       </div>

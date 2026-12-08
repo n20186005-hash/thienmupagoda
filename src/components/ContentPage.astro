@@ -2,7 +2,10 @@
 import '../styles/global.css';
 import { ATTRACTION, HERO_IMAGE, GA_ID } from '../data/site';
 import { localeMeta, pagePath, pageHreflang, type Locale } from '../i18n';
-import { getPageDoc } from '../content/pages';
+import { getPageDoc, pageGroups } from '../content/pages';
+import { hueDestinations } from '../content/hue-destinations';
+import { huePhotoSources, hueRemotePhotos } from '../content/hue-photos';
+import { hueReviews, hueReviewAccessDate } from '../content/hue-reviews';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
 
@@ -19,7 +22,12 @@ const alt = pageHreflang(root, path);
 
 const rootUrl = root;
 const entityId = `${root}/#attraction`;
-const heroImage = doc.heroImage === undefined ? HERO_IMAGE : doc.heroImage;
+const slug = path.startsWith('nearby/') ? path.slice('nearby/'.length) : '';
+const photoSource = huePhotoSources[slug];
+const photo = photoSource ? (hueRemotePhotos[slug] ?? `/images/hue/${slug}.webp`) : null;
+const legacyImage = doc.heroImage === undefined ? HERO_IMAGE : doc.heroImage;
+const heroImage = photo ?? legacyImage;
+const heroAlt = photo ? doc.hero.title : 'Thiên Mụ Pagoda, Huế';
 
 const subject = doc.subject === undefined
   ? { '@type': 'BuddhistTemple', '@id': entityId, name: ATTRACTION.name, address: { '@type': 'PostalAddress', addressLocality: 'Huế', addressCountry: 'VN' } }
@@ -43,6 +51,24 @@ function mapUrl(section: { url?: string; query?: string }) {
     : ATTRACTION.mapsUrl);
 }
 
+const vi = locale === 'vi';
+const isNearby = path.startsWith('nearby/');
+const reviews = hueReviews[path];
+const reviewText = reviews ? `${reviews.score.toLocaleString(vi ? 'vi-VN' : 'en-US')} / 5 · ${reviews.count.toLocaleString(vi ? 'vi-VN' : 'en-US')} ${vi ? 'lượt đánh giá' : 'reviews'}` : null;
+const manager = slug === 'an-hien-garden-house'
+  ? { name: 'Silk Path', source: 'https://silkpathhotel.com/an-hien-garden-house/' }
+  : slug === 'dong-ba-market'
+    ? { name: vi ? 'Ban Quản lý chợ Đông Ba' : 'Đông Ba Market Management Board', source: 'https://tuongtac.hue.gov.vn/phan-anh/thac-mac-ve-su-dung-via-he-truoc-cho-dong-ba-a172169.html' }
+    : null;
+const group = hueDestinations.find(place => place[0] === slug)?.[1];
+const relatedSlugs = group
+  ? hueDestinations.filter(place => place[1] === group).map(place => place[0])
+  : ['an-dinh-palace', 'trang-tien-bridge', 'gia-long-tomb', 'thanh-toan-bridge'];
+const legacyHeritage = /^(hue-imperial-city|tomb-of-(tu-duc|khai-dinh|minh-mang))$/.test(path.split('/')[1] ?? '') && isNearby;
+const related = isNearby ? [...new Set([...relatedSlugs, ...pageGroups.nearby])].filter(candidate => candidate !== slug)
+  .map(slug => `nearby/${slug}`)
+  .map(candidate => getPageDoc(locale, candidate)!)
+  .slice(0, 4) : [];
 const crumbs = doc.breadcrumb.split('→').map((s) => s.trim());
 const homeHref = pagePath(locale);
 
@@ -76,10 +102,10 @@ const faqLd = doc.faqs
   <meta property="og:description" content={doc.ogDescription} />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content={meta.ogLocale} />
-  {heroImage && <meta property="og:image" content={rootUrl + heroImage} />}
-  {heroImage && <meta property="og:image:alt" content="Photograph of Thiên Mụ Pagoda in Huế" />}
-  <meta name="twitter:card" content={heroImage ? "summary_large_image" : "summary"} /><meta name="twitter:title" content={doc.metaTitle}/><meta name="twitter:description" content={doc.ogDescription}/>{heroImage && <meta name="twitter:image" content={rootUrl + heroImage}/>}
-  {heroImage && <meta name="twitter:image:alt" content="Photograph of Thiên Mụ Pagoda in Huế"/>}
+  {heroImage && <meta property="og:image" content={new URL(heroImage, rootUrl).href} />}
+  {heroImage && <meta property="og:image:alt" content={heroAlt} />}
+  <meta name="twitter:card" content={heroImage ? "summary_large_image" : "summary"} /><meta name="twitter:title" content={doc.metaTitle}/><meta name="twitter:description" content={doc.ogDescription}/>{heroImage && <meta name="twitter:image" content={new URL(heroImage, rootUrl).href}/>}
+  {heroImage && <meta name="twitter:image:alt" content={heroAlt}/>}
   <meta name="theme-color" content="#294d3a" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
@@ -104,6 +130,8 @@ const faqLd = doc.faqs
           <p class="kicker !text-[#f4d7a5]">{doc.hero.kicker}</p>
           <h1 class="mt-4 text-4xl leading-[1.05] font-semibold md:text-6xl">{doc.hero.title}</h1>
           <p class="mt-5 max-w-2xl text-lg text-white/86 md:text-2xl">{doc.hero.sub}</p>
+          {reviewText && <p class="mt-4 text-sm font-semibold">★ {reviewText}</p>}
+          {isNearby && <a class="mt-5 inline-block underline" href={mapUrl(doc.sections.find(section => section.type === 'map') ?? {})}>{vi ? 'Vị trí trên Google Maps' : 'Location on Google Maps'} ↗</a>}
         </div>
       </div>
     </section>
@@ -113,6 +141,28 @@ const faqLd = doc.faqs
       <span class="px-2">→</span>
       <span>{crumbs[crumbs.length - 1]}</span>
     </nav>
+
+    {(legacyHeritage || manager) && (
+      <section class="mx-auto max-w-3xl px-5 py-6">
+        <div class="card rounded-[1.5rem] p-7">
+          <h2 class="font-semibold">{vi ? 'Đơn vị quản lý di tích' : 'Heritage management'}</h2>
+          <a class="mt-2 inline-block underline" href={manager?.source ?? "https://eticket.hueworldheritage.org.vn/"}>{manager?.name ?? (vi ? 'Trung tâm Bảo tồn Di tích Cố đô Huế' : 'Huế Monuments Conservation Centre')}</a>
+        </div>
+      </section>
+    )}
+    {photo && (
+      <figure class="mx-auto max-w-5xl px-5 py-6">
+        <img src={photo} alt={doc.hero.title} loading="lazy" decoding="async" class="max-h-[580px] w-full rounded-3xl object-contain" />
+        <figcaption class="mt-2 text-sm text-black/60"><a class="underline" href={photoSource}>{vi ? 'Nguồn ảnh' : 'Photo source'}</a></figcaption>
+      </figure>
+    )}
+
+    {photo && legacyImage && (
+      <figure class="mx-auto max-w-3xl px-5 py-6">
+        <img src={legacyImage} alt={vi ? 'Chùa Thiên Mụ, Huế' : 'Thiên Mụ Pagoda, Huế'} loading="lazy" class="max-h-64 rounded-3xl object-contain" />
+        <figcaption class="mt-2 text-sm text-black/60">{vi ? 'Chùa Thiên Mụ, Huế' : 'Thiên Mụ Pagoda, Huế'}</figcaption>
+      </figure>
+    )}
 
     {doc.sections.map((s, idx) => (
       <Fragment key={idx}>
@@ -191,6 +241,19 @@ const faqLd = doc.faqs
         )}
       </Fragment>
     ))}
+
+    {isNearby && (
+      <section class="mx-auto max-w-3xl px-5 py-10 md:py-14">
+        <h2 class="text-3xl">{vi ? 'Đánh giá của khách' : 'Visitor reviews'}</h2>
+        {reviews && <p class="mt-4">★ {reviewText} · <a class="underline" href={reviews.source}>Google Travel</a> · <time datetime={hueReviewAccessDate}>{vi ? 'Xem ngày 08/12/2026' : 'Accessed 8 December 2026'}</time></p>}
+        <a class="mt-4 inline-block underline" href={mapUrl(doc.sections.find(section => section.type === 'map') ?? {})}>{vi ? 'Xem đánh giá trên Google Maps' : 'See visitor reviews on Google Maps'} ↗</a>
+        <h2 class="mt-8 text-3xl">{vi ? 'Ghé thêm quanh Huế' : 'More places around Huế'}</h2>
+        <ul class="mt-4 space-y-2">
+          {related.map(place => <li><a class="underline" href={pagePath(locale, place.path)}>{place.hero.title}</a></li>)}
+        </ul>
+        <a class="mt-4 inline-block underline" href={homeHref + '#nearby'}>{vi ? 'Tất cả điểm tham quan quanh Huế' : 'All places to visit around Huế'}</a>
+      </section>
+    )}
 
     {doc.faqs && (
       <section id="faq" class="bg-[#25392e] text-[#f7f0e4]">
