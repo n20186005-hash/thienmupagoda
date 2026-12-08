@@ -38,9 +38,3 @@ export const huePhotoSources: Record<string, string> = {
   "voi-re-temple": "https://nld.com.vn/dia-phuong/doc-dao-long-chau-mieu-2012061510574310.htm",
   "vong-canh-hill": "https://saigoneer.com/vietnam-travel/25470-v%E1%BB%8Dng-c%E1%BA%A3nh%2C-the-picturesque-hill-in-hu%E1%BA%BF-that-even-emperors-cherished"
 };
-
-export const hueRemotePhotos: Record<string, string> = {
-  "bao-vinh-old-town": "https://khamphahue.com.vn/Portals/0/Hue24h/VanHoaNgheThuat/Nam2023/Thang4/Khamphahue_Pho-co-Bao-Vinh-dep.jpg?ver=2023-04-24-181950-540",
-  "thanh-toan-bridge": "https://upload.wikimedia.org/wikipedia/commons/2/25/C%E1%BA%A7u_ng%C3%B3i_Thanh_To%C3%A0n1.jpg",
-  "thieu-tri-tomb": "https://upload.wikimedia.org/wikipedia/commons/2/2f/L%C4%83ng_vua_Thi%E1%BB%87u_Tr%E1%BB%8B.JPG"
-};

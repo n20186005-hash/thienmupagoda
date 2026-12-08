@@ -1,4 +1,5 @@
 import type { Locale } from '../i18n';
+import { hueDetails } from './hue-details';
 import { hueDestinations } from './hue-destinations';
 import { hueMonuments, hueTickets } from './nearby-places';
 import { monumentFees } from './visitor-sources';
@@ -14,6 +15,19 @@ const localSources: Record<string, string> = {
   'ru-cha': 'https://vietnam.travel/node/1608',
   'hai-van-pass': 'https://vietnam.travel/vi/things-to-do/motorbiking-hoi-an-hue-over-hai-van-pass/',
   'hue-railway-station': 'https://ketnoidisan.dsvn.vn/'
+};
+
+const englishAreas: Record<string, string> = {
+  'an-dinh-palace': 'An Cựu River',
+  'hon-chen-temple': 'Mount Ngọc Trản',
+  'bao-quoc-pagoda': 'Hàm Long Hill',
+  'trang-tien-bridge': 'Perfume River, central Huế',
+  'gia-hoi-quarter': 'Bạch Đằng Street, east bank of the Đông Ba River',
+  'phuoc-tich-village': 'Ô Lâu River, Phong Điền',
+  'tinh-tam-lake': 'North of the Imperial City',
+  'tam-giang-lagoon': 'Quảng Lợi shore',
+  'lang-co-beach': 'Seaward side of Lăng Cô',
+  'hai-van-pass': 'Huế–Đà Nẵng boundary'
 };
 
 const adultFees: Record<string, number> = {
@@ -58,21 +72,19 @@ export function hueGuideDocs(locale: Locale) {
   const vi = locale === 'vi';
   return hueDestinations.map(([slug, group, area, viCopy, enCopy]): PageDoc => {
     const [name, intro, walk, localTip] = vi ? viCopy : enCopy;
+    const [history, photoSpot] = hueDetails[slug][locale];
     const [category, transport, access, etiquette] = profiles[group][locale];
     const adultFee = adultFees[slug];
     const ticket = adultFee && (vi
       ? `${adultFee.toLocaleString('vi-VN')} đồng/người lớn. Trẻ 7–12 tuổi miễn phí.`
       : `VND ${adultFee.toLocaleString('en-US')} per adult. Children aged 7–12 enter free.`);
-    const mapQuery = nameForMaps(viCopy[0], slug);
+    const locality = vi ? area : englishAreas[slug] ?? area;
+    const mapQuery = nameForMaps(viCopy[0], area, slug);
     const title = vi ? `${name} – Cách đi và tham quan từ Huế` : `${name} Visitor Guide – How to Get There from Huế`;
     const links = group === 'heritage'
       ? [hueMonuments, hueTickets, ...(adultFee ? [monumentFees] : [])]
       : [localSources[slug] ?? (group === 'culture' || group === 'city' ? culture : tourism)];
-    const manager = group === 'heritage'
-      ? (vi ? 'Trung tâm Bảo tồn Di tích Cố đô Huế' : 'Huế Monuments Conservation Centre')
-      : slug === 'hue-railway-station'
-        ? (vi ? 'Tổng công ty Đường sắt Việt Nam' : 'Vietnam Railways')
-        : undefined;
+    const management = visitorManagement(group, slug, locale);
     const stay = group === 'coast'
       ? (vi ? 'Ở trung tâm Huế nếu đi về trong ngày. Chọn Lăng Cô nếu muốn ghép thêm một buổi sáng ven biển.' : 'Stay in central Huế for a day trip, or in Lăng Cô to add a morning on the coast.')
       : (vi ? 'Chọn chỗ ở trung tâm Huế để dễ ghép điểm này với hành trình hai bờ sông Hương.' : 'Base yourself in central Huế to combine this stop with visits on both banks of the Perfume River.');
@@ -86,44 +98,105 @@ export function hueGuideDocs(locale: Locale) {
       breadcrumb: `Thiên Mụ → ${name}`,
       hero: { kicker: category, title: name, sub: intro },
       heroImage: null,
+      about: { title: vi ? `Về ${name}` : `About ${name}`, management: management.text, history, source: management.source },
       subject: { type: 'TouristAttraction', name, mapQuery },
       sections: [
-        ...(manager ? [{type: 'callout' as const, title: vi ? 'Đơn vị quản lý di tích' : 'Heritage management', body: manager}] : []),
-        { type: 'lead', body: intro },
+
         { type: 'callout', title: vi ? 'Mẹo lên lịch' : 'Planning your stop', body: localTip },
         { type: 'info', title: vi ? 'Thông tin tham quan' : 'Visitor information', rows: [
-          { label: vi ? 'Tìm trên bản đồ' : 'Map destination', value: mapQuery },
+          { label: vi ? 'Khu vực tại Huế' : 'Locality in Huế', value: locality },
           { label: vi ? 'Loại điểm đến' : 'Type of stop', value: category },
           { label: vi ? 'Giờ tham quan' : 'Visiting hours', value: access },
           ...(ticket ? [{ label: vi ? 'Vé lẻ' : 'Single-site admission', value: ticket }] : [])
         ] },
-        { type: 'callout', title: vi ? 'Cách đến' : 'Getting there', body: transport },
+        { type: 'callout', title: vi ? 'Cách đến từ trung tâm Huế' : 'Getting there from central Huế', body: vi
+          ? `${transport} Dùng điểm đến «${mapQuery}» khi đặt xe.`
+          : `${transport} Use “${mapQuery}” when booking transport.` },
         { type: 'steps', title: vi ? 'Gợi ý tham quan' : 'Suggested visit', items: [
           { title: vi ? 'Đến đúng điểm' : 'Find the right stop', body: vi ? `Tìm ${mapQuery} và chọn lối vào đang mở cho khách.` : `Search for ${mapQuery} and use the entrance open to visitors.` },
-          { title: vi ? 'Điểm quan sát và chụp ảnh' : 'What to look for and photograph', body: walk },
+          { title: vi ? 'Đi theo lối tham quan' : 'Follow the visitor route', body: walk },
           { title: vi ? 'Lưu ý tại chỗ' : 'On-site etiquette', body: etiquette }
         ] },
+        { type: 'callout', title: vi ? 'Góc chụp ảnh' : 'Photography viewpoint', body: photoSpot },
         { type: 'callout', title: vi ? 'Chỗ ở cho chuyến đi' : 'Where to base yourself', body: stay },
-        { type: 'map', note: vi ? `Khu vực: ${area}, Huế.` : `Local map reference: ${mapQuery}.` }
+        { type: 'map', note: vi ? `Khu vực: ${locality}, Huế.` : `Locality: ${locality}.` }
       ],
       faqs: vi ? [
         ['Điểm này có gì nổi bật?', intro],
         ['Nên bắt đầu tham quan ở đâu?', walk],
         ['Đi từ trung tâm Huế bằng cách nào?', transport],
         ['Xem giờ mở cửa và chi phí ở đâu?', ticket ? `${ticket} ${access}` : access],
-        ['Cần lưu ý gì khi đến?', etiquette]
+        ['Cần lưu ý gì khi đến?', etiquette],
+        ['Đứng ở đâu để chụp ảnh?', photoSpot],
+        ['Nên kết hợp với điểm nào hoặc sắp xếp thời gian ra sao?', localTip]
       ] : [
         ['What is this place known for?', intro],
         ['Where should I start my visit?', walk],
         ['How do I get there from central Huế?', transport],
         ['How do I check opening times and costs?', ticket ? `${ticket} ${access}` : access],
-        ['What should I keep in mind on arrival?', etiquette]
+        ['What should I keep in mind on arrival?', etiquette],
+        ['Where should I stand for a photo?', photoSpot],
+        ['How should I fit this stop into my trip?', localTip]
       ],
       sources: links.map((link) => `<a class="underline" href="${link}">${vi ? 'Thông tin du lịch và di sản Huế' : 'Huế visitor and heritage information'}</a>`)
     };
   });
 }
 
-function nameForMaps(name: string, slug: string) {
-  return slug === 'tam-giang-lagoon' ? 'Phá Tam Giang, Quảng Lợi, Huế' : `${name}, Huế, Việt Nam`;
+function nameForMaps(name: string, area: string, slug: string) {
+  const targets: Record<string, string> = {
+    'tam-giang-lagoon': 'Bến đò Quảng Lợi, Phá Tam Giang, Huế',
+    'hai-van-pass': 'Đỉnh đèo Hải Vân, Quốc lộ 1, Huế – Đà Nẵng',
+    'quoc-hoc-hue': 'Trường THPT Chuyên Quốc Học, 12 Lê Lợi, Huế',
+    'thanh-toan-bridge': 'Cầu ngói Thanh Toàn, làng Thanh Thủy Chánh, Huế',
+    'royal-antiquities-museum': 'Bảo tàng Cổ vật Cung đình Huế, 3 Lê Trực',
+    'temple-of-literature': 'Văn Miếu Huế (Văn Thánh), Nguyễn Phúc Nguyên, Huế',
+    'bach-ma-national-park': 'Cổng Vườn quốc gia Bạch Mã, Phú Lộc, Huế'
+  };
+  return targets[slug] ?? `${name}, ${area}, Huế, Việt Nam`;
+}
+
+function visitorManagement(group: keyof typeof profiles, slug: string, locale: Locale): {text: string; source?: string} {
+  const vi = locale === 'vi';
+  if (group === 'heritage' || slug === 'tinh-tam-lake') return {
+    text: vi ? 'Trung tâm Bảo tồn Di tích Cố đô Huế phụ trách bảo tồn và quản lý tham quan trong quần thể di tích.' : 'The Huế Monuments Conservation Centre oversees conservation and visitor management within the monument complex.',
+    source: 'https://whc.unesco.org/en/list/678/'
+  };
+  if (slug === 'hue-railway-station') return {
+    text: vi ? 'Ga phục vụ các chuyến của Đường sắt Việt Nam. Hỏi nhân viên ga về khu vực mở cho hành khách.' : 'Vietnam Railways serves the station. Ask station staff which areas are open to passengers.',
+    source: 'https://ketnoidisan.dsvn.vn/'
+  };
+  if (slug === 'bach-ma-national-park') return {
+    text: vi ? 'Vườn quốc gia Bạch Mã trực thuộc Cục Lâm nghiệp và Kiểm lâm. Hỏi nhân viên tại cổng về điều kiện vào rừng và lối đang mở.' : 'Bạch Mã National Park is administered under the Department of Forestry and Forest Protection. Ask park staff at the gate about entry and open trails.',
+    source: 'https://vnforest.gov.vn/wp-content/uploads/2025/06/CNNV-VQG-Bach-Ma.pdf'
+  };
+  if (slug === 'thuan-an-beach') return {
+    text: vi ? 'Ban quản lý bãi tắm Thuận An phụ trách khu tắm công cộng. Theo biển hướng dẫn và chỉ dẫn của nhân viên tại bãi.' : 'The Thuận An Beach Management Board oversees the public bathing area. Follow the beach signs and staff instructions.',
+    source: 'https://tuongtac.hue.gov.vn/phan-anh/kien-nghi-cam-dem-thuc-an-do-uong-xuong-bai-bien-thuan-an-a189293.html'
+  };
+  if (slug === 'phuoc-tich-village') return {
+    text: vi ? 'Ban Quản lý Làng cổ Phước Tích phụ trách di tích đền thờ Bà ở xóm Hạ Hòa. Xin phép chủ nhà trước khi vào sân vườn hoặc nhà rường đang sử dụng.' : 'The Phước Tích Ancient Village Management Board is listed for the Lady’s temple in Hạ Hòa hamlet. Ask residents before entering occupied houses or gardens.',
+    source: 'https://phongphu.hue.gov.vn/Portals/43/Uploads/H57.104/Nam2026/Thang5/DU_THAO_QUY_CHE_QUAN_LY_KIEN_TRUC_THANH_PHO_HUE.pdf#page=167'
+  };
+  if (slug === 'quoc-hoc-hue') return {
+    text: vi ? 'Đây là khuôn viên đang hoạt động của Trường THPT chuyên Quốc Học – Huế. Nhà trường quyết định việc vào trong khuôn viên.' : 'This is the working campus of Quốc Học–Huế High School for the Gifted. The school controls access to its grounds.'
+  };
+  if (group === 'culture') return {
+    text: vi ? 'Đây là chùa đang sinh hoạt. Theo hướng dẫn của nhà chùa về giờ lễ, lối tham quan và việc chụp ảnh.' : 'This is an active temple. Follow the resident temple community’s guidance on services, visitor areas and photography.'
+  };
+  if (group === 'village' || slug === 'gia-hoi-quarter') return {
+    text: vi ? 'Lối đi công cộng và các nhà dân có quy định tiếp cận riêng. Chủ nhà quyết định việc vào nhà hoặc vườn đang sử dụng.' : 'Public lanes and occupied properties have separate access arrangements. Residents decide whether visitors may enter their homes or gardens.',
+    source: localSources[slug]
+  };
+  if (slug === 'hai-van-pass') return {
+    text: vi ? 'Đèo là một đoạn Quốc lộ 1 nối Huế và Đà Nẵng. Việc tham quan Hải Vân Quan phối hợp giữa hai địa phương và có lối tiếp cận riêng.' : 'The pass is part of National Highway 1 between Huế and Đà Nẵng. The two localities coordinate access at Hải Vân Gate, which has its own visitor approach.',
+    source: 'https://vnexpress.net/hai-van-quan-van-dong-cua-sau-trung-tu-4767727.html'
+  };
+  if (slug === 'trang-tien-bridge') return {
+    text: vi ? 'Trường Tiền là cầu giao thông công cộng. Khi đi bộ, theo phần đường dành cho người đi bộ và biển điều tiết tại hai đầu cầu.' : 'Trường Tiền is a public road bridge. Use the pedestrian walkway and follow traffic notices posted at either end.'
+  };
+  return {
+    text: vi ? 'Làm theo biển tại lối vào công cộng. Nếu thuê thuyền, xe hoặc dịch vụ tại chỗ, thống nhất điểm đón và phạm vi phục vụ với từng đơn vị.' : 'Follow signs at the public access point. For boats, transport or other services, agree on the pickup and service area with the individual operator.',
+    source: localSources[slug]
+  };
 }

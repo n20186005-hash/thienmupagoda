@@ -4,7 +4,7 @@ import { ATTRACTION, HERO_IMAGE, GA_ID } from '../data/site';
 import { localeMeta, pagePath, pageHreflang, type Locale } from '../i18n';
 import { getPageDoc, pageGroups } from '../content/pages';
 import { hueDestinations } from '../content/hue-destinations';
-import { huePhotoSources, hueRemotePhotos } from '../content/hue-photos';
+import { huePhotoSources } from '../content/hue-photos';
 import { hueReviews, hueReviewAccessDate } from '../content/hue-reviews';
 import { kimLongLink, kimLongPath } from '../content/kim-long-route';
 import SiteHeader from './SiteHeader.astro';
@@ -25,7 +25,7 @@ const rootUrl = root;
 const entityId = `${root}/#attraction`;
 const slug = path.startsWith('nearby/') ? path.slice('nearby/'.length) : '';
 const photoSource = huePhotoSources[slug];
-const photo = photoSource ? (hueRemotePhotos[slug] ?? `/images/hue/${slug}.webp`) : null;
+const photo = photoSource ? `/images/hue/${slug}.webp` : null;
 const legacyImage = doc.heroImage === undefined ? HERO_IMAGE : doc.heroImage;
 const heroImage = photo ?? legacyImage;
 const heroAlt = photo ? doc.hero.title : 'Thiên Mụ Pagoda, Huế';
@@ -142,6 +142,17 @@ const faqLd = doc.faqs
       <span class="px-2">→</span>
       <span>{crumbs[crumbs.length - 1]}</span>
     </nav>
+
+    {doc.about && (
+      <section class="mx-auto max-w-5xl px-5 py-6" aria-labelledby="about-attraction">
+        <div class="card rounded-[1.5rem] p-7 md:p-9">
+          <h2 id="about-attraction" class="text-3xl">{doc.about.title}</h2>
+          <p class="mt-4 font-semibold">{doc.about.management}</p>
+          <p class="mt-3 leading-7 text-black/70">{doc.about.history}</p>
+          {doc.about.source && <a class="mt-3 inline-block underline" href={doc.about.source}>{vi ? 'Nguồn thông tin quản lý' : 'Management reference'}</a>}
+        </div>
+      </section>
+    )}
 
     {(legacyHeritage || manager) && (
       <section class="mx-auto max-w-3xl px-5 py-6">
