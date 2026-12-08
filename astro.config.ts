@@ -12,7 +12,7 @@ const site = (process.env.SITE_URL?.trim()) || 'https://www.thienmupagoda.com';
 export default defineConfig({
   site,
   output: 'server',
-  adapter: cloudflare({configPath:'./wrangler.jsonc'}),
+  adapter: cloudflare({configPath: './wrangler.jsonc', prerenderEnvironment: 'node'}),
   integrations: [
     sitemap({
       filter:(url)=>!url.endsWith('/404')&&!url.endsWith('/404/'),

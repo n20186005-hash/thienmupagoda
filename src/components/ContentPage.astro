@@ -163,7 +163,7 @@ const faqLd = faqs.length
       </div>
     </section>
 
-    <nav class="mx-auto max-w-7xl px-5 py-4 text-sm text-black/55" aria-label="breadcrumb">
+    <nav class="mx-auto max-w-7xl px-5 py-4 text-sm text-black/55" aria-label={vi ? "Đường dẫn điều hướng" : "Breadcrumb"}>
       <a class="underline" href={homeHref}>{crumbs[0]}</a>
       <span class="px-2">→</span>
       <span>{crumbs[crumbs.length - 1]}</span>

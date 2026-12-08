@@ -14,7 +14,7 @@ const homeHref = locale === 'vi' ? '/' : '/en/';
       <p>{g.footerText}</p>
       <p class="max-w-xl md:text-right">{g.footerDisclaimer}</p>
     </div>
-    <nav class="mt-6 flex flex-wrap gap-4" aria-label="footer">
+    <nav class="mt-6 flex flex-wrap gap-4" aria-label={locale === "vi" ? "Liên kết chân trang" : "Footer links"}>
       <a class="underline" href={homeHref}>{locale === 'vi' ? 'Trang chủ' : 'Home'}</a>
       <a class="underline" href={locale === 'vi' ? '/en/' : '/'}>{locale === 'vi' ? 'English' : 'Tiếng Việt'}</a>
     </nav>
