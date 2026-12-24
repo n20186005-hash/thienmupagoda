@@ -250,7 +250,7 @@ export const guides: Record<Locale, Guide> = {
       "<a class=\"underline\" href=\"https://nchmf.gov.vn/\">Cơ quan khí tượng Việt Nam: dự báo và cảnh báo</a>"
     ],
     "footerText": "Nguồn và ảnh chụp thông tin được đối chiếu ngày 2026-11-10.",
-    "footerDisclaimer": "Cẩm nang du lịch và phổ biến kiến thức độc lập, phi lợi nhuận, không chính thức; không đại diện nhà chùa, chính quyền, cơ quan di sản hay Google."
+    "footerDisclaimer": "Cẩm nang du lịch và phổ biến kiến thức độc lập, không chính thức; không đại diện nhà chùa, chính quyền, cơ quan di sản hay Google."
   },
   "en": {
     "metaTitle": "Thien Mu Pagoda Hue: tickets, opening hours, how to get there & history (1601)",
@@ -425,7 +425,7 @@ export const guides: Record<Locale, Guide> = {
       "<a class=\"underline\" href=\"https://nchmf.gov.vn/\">Vietnam meteorological centre: forecasts and warnings</a>"
     ],
     "footerText": "Sources and manual snapshot reviewed on 2026-11-10.",
-    "footerDisclaimer": "An independent, unofficial, nonprofit tourism and educational guide; it does not represent the pagoda, government, heritage authority or Google.",
+    "footerDisclaimer": "An independent, unofficial tourism and educational guide; it does not represent the pagoda, government, heritage authority or Google.",
     "nearbyNote": ""
   }
 };
